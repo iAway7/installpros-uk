@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Download } from "lucide-react";
 import { PageHeader as Header } from "@/components/system/page-header";
 import { Button } from "@/components/system/button";
 import { PageHeader, Section, Preview, Code, BestPractices, Rule, Mono, Table } from "../../_components/docs";
@@ -26,20 +26,20 @@ export default function PageHeaderPage() {
         <Preview>
           <div className="theme-product w-full">
             <Header
-              title="Experiments"
-              description="Run A/B tests on the landing page and read the results."
+              title="Leads"
+              description="Every quote request from your landing page."
               actions={
-                <Button size="sm">
-                  <Plus /> New experiment
+                <Button variant="outline" size="sm">
+                  <Download /> Export CSV
                 </Button>
               }
             />
           </div>
         </Preview>
         <Code>{`<PageHeader
-  title="Experiments"
-  description="Run A/B tests on the landing page and read the results."
-  actions={<Button size="sm"><Plus /> New experiment</Button>}
+  title="Leads"
+  description="Every quote request from your landing page."
+  actions={<Button variant="outline" size="sm"><Download /> Export CSV</Button>}
 />`}</Code>
       </Section>
 
@@ -62,7 +62,7 @@ export default function PageHeaderPage() {
       <BestPractices
         when={[
           "Once per page, at the top. Sections inside the page use <code>text-title</code> on an <code>h2</code>.",
-          "Actions only when they change the whole page: a date range, a create button. A control for one card belongs to that card.",
+          "Actions only when they act on the whole page: a date range, an export of the list. A control for one card belongs to that card.",
         ]}
         behavior={[
           "Actions wrap below the title on narrow screens rather than squeezing it.",

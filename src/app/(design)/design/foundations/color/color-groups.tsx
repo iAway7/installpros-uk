@@ -8,8 +8,8 @@ const GROUPS: { title: string; note: string; match: (n: string) => boolean }[] =
   { title: "Surfaces", note: "Page, cards and the off-white used for section blocks.", match: (n) => ["--background", "--card", "--secondary", "--muted", "--border", "--sidebar"].includes(n) },
   { title: "Text", note: "Two values carry every piece of copy on the site.", match: (n) => ["--foreground", "--muted-foreground"].includes(n) },
   { title: "Brand", note: "Red in Editorial, near-black in Product. The tints are never used for body text.", match: (n) => n.startsWith("--primary") || n.startsWith("--brand") || n === "--accent" },
-  { title: "Selection & fields", note: "Deliberately neutral, see the rule below.", match: (n) => n.startsWith("--selection") || n.startsWith("--field") || n === "--ring" || n === "--input" },
-  { title: "Status", note: "One value per meaning.", match: (n) => n.startsWith("--error") || n.startsWith("--success") || n.startsWith("--warning") || n.startsWith("--destructive") },
+  { title: "Selection & fields", note: "Deliberately neutral, see the rule above.", match: (n) => n.startsWith("--selection") || n.startsWith("--field") || n === "--ring" || n === "--input" },
+  { title: "Status", note: "One value per meaning, plus a lighter green for the dark hero.", match: (n) => n.startsWith("--error") || n.startsWith("--success") || n.startsWith("--warning") || n.startsWith("--destructive") },
   { title: "Charts", note: "The one place colour is used for data. The main series is the mid blue, the comparison the light one.", match: (n) => n.startsWith("--chart") },
   { title: "Third-party", note: "Brand marks we do not own and must not restyle.", match: (n) => ["--gold", "--whatsapp"].includes(n) },
 ];

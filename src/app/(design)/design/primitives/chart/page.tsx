@@ -1,5 +1,5 @@
 import { TrendChart } from "@/components/system/chart";
-import { ConversionChart } from "@/components/dashboard/conversion-chart";
+import { RateChartDemo } from "./demo";
 import { PageHeader, Section, Preview, Code, BestPractices, Rule, Mono, Table } from "../../_components/docs";
 
 export const metadata = { title: "Chart" };
@@ -26,7 +26,12 @@ const WEEKS = [
   { week: "2026-07-27", visitors: 2105, leads: 70 },
   { week: "2026-08-03", visitors: 2240, leads: 81 },
   { week: "2026-08-10", visitors: 980, leads: 31 },
-].map((w) => ({ ...w, rate: w.leads / w.visitors }));
+].map((w) => ({
+  date: w.week,
+  pct: Math.round((w.leads / w.visitors) * 1000) / 10,
+  leads: w.leads,
+  visitors: w.visitors,
+}));
 
 export default function ChartPage() {
   return (
@@ -71,10 +76,10 @@ export default function ChartPage() {
         </Rule>
       </Section>
 
-      <Section title="A rate" note="Marketing's weekly conversion. A line, because a filled area would suggest a volume.">
+      <Section title="A rate" note="A weekly visitor-to-lead rate. A line, because a filled area would suggest a volume.">
         <Preview>
           <div className="theme-product w-full">
-            <ConversionChart data={WEEKS} />
+            <RateChartDemo data={WEEKS} />
           </div>
         </Preview>
         <Code>{`<TrendChart

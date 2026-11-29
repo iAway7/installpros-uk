@@ -60,7 +60,7 @@ export default function TabsPage() {
 
       <BestPractices
         when={[
-          "Sibling views of the same thing: <em>Overview</em>, <em>Leads</em>, <em>Settings</em> inside the dashboard.",
+          "Sibling views of the same thing, like the two tables under the dashboard map: <em>By district</em> and <em>Broadband gaps</em>.",
           "For navigation between unrelated pages, use a sub-menu. Tabs promise the views share a URL parent and a data model.",
           "Cap at 5–7 on desktop and 3–4 on mobile. Past that, consolidate or move the secondary views behind a <code>Menu</code>.",
         ]}

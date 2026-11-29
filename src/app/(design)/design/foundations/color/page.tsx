@@ -14,8 +14,9 @@ export default function ColorPage() {
       <Section title="The rule that matters">
         <Rule>
           <strong>Brand red is for the primary button and the section eyebrow.</strong> Selected options, checked boxes
-          and focus rings use <Mono>--selection</Mono> (<Mono>#171717</Mono>), the same near-black as body text. A red focus ring on
-          a red button is unreadable, and a page where five things are red has no call to action.
+          and focus rings use <Mono>--selection</Mono>: <Mono>#171717</Mono> in Editorial, the same near-black as body
+          text, and <Mono>#18181B</Mono> in Product. A red focus ring on a red button is unreadable, and a page where
+          five things are red has no call to action.
         </Rule>
       </Section>
 
@@ -23,18 +24,20 @@ export default function ColorPage() {
 
       <Section
         title="The dark hero"
-        note="The hero sits on a photograph, so a handful of tokens resolve differently there. In Figma this is the On Dark mode; in code it is handled per component."
+        note="Editorial only. The hero sits on a photograph, so its text changes colour there. Each hero component sets this with classes; there is no hero mode."
       >
         <Table
           head={["Token", "On light", "On the hero"]}
           rows={[
             [<Mono key="a">--foreground</Mono>, "#171717", "white"],
-            [<Mono key="b">--muted-foreground</Mono>, "#666666", "white 80%"],
-            [<Mono key="c">--field</Mono>, "#D4D4D4", "white 50%"],
-            [<Mono key="d">--success</Mono>, "#15803D", "#22C55E"],
-            [<Mono key="e">--error</Mono>, "#DC2626", "#FF5A5A"],
+            [<Mono key="b">--muted-foreground</Mono>, "#666666", "white, 60% to 95%"],
+            [<Mono key="d">--success</Mono>, "#157F3C", <span key="d2">#21C45D, <Mono>--success-bright</Mono></span>],
           ]}
         />
+        <Rule>
+          Form fields on the hero stay white boxes with the usual <Mono>--field</Mono> border, and error
+          text keeps <Mono>--error</Mono>.
+        </Rule>
       </Section>
 
       <Section
@@ -55,7 +58,7 @@ export default function ColorPage() {
           without checking the element next to it.
         </Rule>
         <Rule>
-          Some differences are on purpose. White text on the dark hero goes from 50% to 95% because
+          Some differences are on purpose. White text on the dark hero goes from 60% to 95% because
           it is a hierarchy: the headline is brighter than the small print.
         </Rule>
         <Rule>

@@ -8,7 +8,7 @@ export default function CardPage() {
     <>
       <PageHeader
         title="Card"
-        lead="The surface the dashboard is built out of. A bordered box at 16px radius with 24px of padding, which is the ratio cards follow across the system."
+        lead="The surface the dashboard is built out of. A bordered box with 24px of padding and a radius 4px over the theme's own: 14px in the dashboard, 16px on the landing pages."
       />
 
       <Section title="With a header" note="The usual shape: title, optional description, content.">
@@ -83,7 +83,7 @@ export default function CardPage() {
         behavior={[
           "CardContent pads itself correctly with or without a header. Do not write p-6 back onto it. That was a workaround for a bug that is fixed.",
           "Use p-0 when the content should reach the border, like a table or a map.",
-          "Keep 24px of padding. The 16px radius is calibrated against it; changing one without the other looks wrong.",
+          "Keep 24px of padding. The radius is calibrated against it; changing one without the other looks wrong.",
           "There is no CardFooter. It had zero uses across 37 cards and was deleted.",
         ]}
         content={[

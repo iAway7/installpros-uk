@@ -11,24 +11,48 @@ export default function TokensPage() {
         lead="Foundations are the decisions. Tokens are how those decisions reach a component. This page is about the plumbing, where a token lives, what it is allowed to be named, and how a value gets from globals.css into a button."
       />
 
-      <Section title="Two layers, not three" note="Most systems over-engineer this. Ours has a primitive layer and a semantic layer, and that is it.">
+      <Section title="Three layers" note="All three live in globals.css. The two densities override what they need.">
         <Table
           head={["Layer", "Lives in", "Example", "Who may use it"]}
           rows={[
-            ["Primitive", "Figma only", "red/700 = #C70505", "Semantic tokens. Never a component."],
-            ["Semantic", <Mono key="a">.theme-editorial</Mono>, "--primary → brand red", "Components, via Tailwind classes."],
+            ["Primitive", <Mono key="a">:root</Mono>, "--red-600 = #C70505", "Semantic tokens. Never a component."],
+            [
+              "Semantic",
+              <span key="b">
+                <Mono>:root</Mono>, overridden in <Mono>.theme-product</Mono> and <Mono>.theme-editorial</Mono>
+              </span>,
+              "--primary: brand red on the landing pages, near-black on the dashboard",
+              "Components, via Tailwind classes.",
+            ],
+            [
+              "Component",
+              <span key="c">
+                <Mono>:root</Mono>, overridden in <Mono>.theme-product</Mono>
+              </span>,
+              "--button-case: uppercase on the landing pages, as typed on the dashboard",
+              "Whatever draws a button: the Button component and links styled as one.",
+            ],
           ]}
         />
         <p className="mt-4 max-w-2xl text-[15px] leading-[1.6] text-neutral-500">
-          The primitive layer exists in Figma because designers need a palette to alias from. In code it would be dead
-          weight, nothing should ever reference a raw ramp value, so it is not shipped.
+          Primitives are the raw ramps (<Mono>--gray-*</Mono>, <Mono>--red-*</Mono>, <Mono>--zinc-*</Mono> and the
+          rest). They carry no meaning, so semantic tokens alias them, as in <Mono>--primary: var(--red-600)</Mono>, and
+          nothing outside globals.css reads them directly.
+        </p>
+        <p className="mt-3 max-w-2xl text-[15px] leading-[1.6] text-neutral-500">
+          The shadcn names (<Mono>--background</Mono>, <Mono>--primary</Mono>, <Mono>--border</Mono> and the rest) have
+          a default in <Mono>:root</Mono> that a density can override. The system&apos;s own names, such as{" "}
+          <Mono>--selection</Mono>, <Mono>--field</Mono> and <Mono>--error</Mono>, are declared in the two density
+          blocks only. <Mono>--sidebar</Mono> exists only in <Mono>.theme-product</Mono>, and the hero overlays only in{" "}
+          <Mono>.theme-editorial</Mono>.
         </p>
       </Section>
 
       <Section title="Format" note="HSL triplets without the wrapper, so Tailwind can apply opacity modifiers.">
         <Code>{`/* globals.css */
-.theme-editorial {
-  --primary: 0 95% 40%;     /* NOT hsl(0 95% 40%) */
+:root {
+  --red-600: 0 95.1% 40%;       /* NOT hsl(0 95.1% 40%) */
+  --primary: var(--red-600);
 }
 
 /* tailwind.config.ts */
@@ -44,27 +68,39 @@ className="bg-primary/10"   /* the /10 only works because of the format */`}</Co
 
       <Section title="Naming" note="shadcn convention, kept on purpose.">
         <Rule>
-          <Mono>--primary</Mono> is the <strong>brand red</strong>, not the primary text colour. This is the opposite of
-          what some design systems mean by the word, and it is the single most common mistake when copying tokens in from
-          elsewhere. Text is <Mono>--foreground</Mono> and <Mono>--muted-foreground</Mono>.
+          <Mono>--primary</Mono> is the <strong>brand colour</strong>, not the primary text colour: red on the landing
+          pages, near-black on the dashboard. This is the opposite of what some design systems mean by the word, and it
+          is the single most common mistake when copying tokens in from elsewhere. Text is <Mono>--foreground</Mono>{" "}
+          and <Mono>--muted-foreground</Mono>.
         </Rule>
       </Section>
 
       <Section title="Generated, not typed" note="This site reads the theme rather than describing it.">
-        <Code>{`node scripts/extract-tokens.mjs`}</Code>
+        <Code>{`npm run tokens   # node scripts/extract-tokens.mjs`}</Code>
         <p className="mt-4 max-w-2xl text-[15px] leading-[1.6] text-neutral-500">
-          Parses the <Mono>.theme-editorial</Mono> block, converts HSL to hex and writes{" "}
-          <Mono>_data/tokens.ts</Mono>. Run it after touching the theme. There are currently{" "}
-          <strong>{THEME_TOKENS.length} tokens</strong>, of which {THEME_TOKENS.filter((t) => t.hex).length} are colours.
+          Reads <Mono>:root</Mono>, <Mono>.theme-product</Mono> and <Mono>.theme-editorial</Mono>, resolves each token
+          to hex in both densities and writes <Mono>_data/tokens.ts</Mono>. Every build runs it first. There are
+          currently <strong>{THEME_TOKENS.length} semantic tokens</strong>. Of those,{" "}
+          {THEME_TOKENS.filter((t) => t.productHex).length} are colours on the dashboard and{" "}
+          {THEME_TOKENS.filter((t) => t.hex).length} on the landing pages.
         </p>
       </Section>
 
       <Section title="Adding a token">
         <ol className="list-decimal space-y-2 pl-5 text-[15px] leading-[1.7] text-neutral-600">
-          <li>Add the CSS variable to <Mono>.theme-editorial</Mono> in globals.css, with a comment saying what it is for.</li>
+          <li>
+            Declare it in globals.css, pointing at a primitive, with a comment saying what it is for. Put it in{" "}
+            <Mono>:root</Mono> when both halves share the value, and in <Mono>.theme-product</Mono> (dashboard) or{" "}
+            <Mono>.theme-editorial</Mono> (landing pages) where a half needs its own.
+          </li>
           <li>Register it in <Mono>tailwind.config.ts</Mono> under <Mono>colors</Mono> so a utility class exists.</li>
           <li>Run the extractor so this site picks it up.</li>
-          <li>Add the matching variable in Figma with the same name and set its code syntax to <Mono>var(--your-token)</Mono>.</li>
+          <li>
+            Add the matching variable to the Figma file of each half that uses it: the dashboard file, the landing-page
+            file, or both when the token exists in both densities. Name it in Figma&apos;s group syntax (
+            <Mono>brand/hover</Mono> for <Mono>--brand-hover</Mono>) and set its code syntax to{" "}
+            <Mono>var(--your-token)</Mono>.
+          </li>
         </ol>
         <div className="mt-6">
           <Rule>

@@ -1,3 +1,5 @@
+import { USAGE, type Half } from "../_data/usage";
+
 export interface NavItem { href: string; label: string }
 export interface NavGroup { group: string; items: NavItem[] }
 
@@ -15,54 +17,9 @@ export const NAV: NavGroup[] = [
     ],
   },
   { group: "Design tokens", items: [{ href: "/design/tokens", label: "Token architecture" }] },
-  {
-    // Alphabetical. Nineteen entries in creation order was unscannable, and a
-    // component list is something you arrive at knowing the name.
-    group: "Primitives",
-    items: [
-      { href: "/design/primitives/accordion", label: "Accordion" },
-      { href: "/design/primitives/badge", label: "Badge & Pill" },
-      { href: "/design/primitives/breadcrumbs", label: "Breadcrumbs" },
-      { href: "/design/primitives/button", label: "Button" },
-      { href: "/design/primitives/calendar", label: "Calendar" },
-      { href: "/design/primitives/card", label: "Card" },
-      { href: "/design/primitives/chart", label: "Chart" },
-      { href: "/design/primitives/choicebox", label: "Choicebox" },
-      { href: "/design/primitives/combobox", label: "Combobox" },
-      { href: "/design/primitives/copy-button", label: "Copy button" },
-      { href: "/design/primitives/empty-state", label: "Empty state" },
-      { href: "/design/primitives/error", label: "Error" },
-      { href: "/design/primitives/feedback", label: "Feedback" },
-      { href: "/design/primitives/fieldset", label: "Fieldset" },
-      { href: "/design/primitives/filters", label: "Filters" },
-      { href: "/design/primitives/info-tip", label: "Info tip" },
-      { href: "/design/primitives/input", label: "Input" },
-      { href: "/design/primitives/label", label: "Label" },
-      { href: "/design/primitives/menu", label: "Menu" },
-      { href: "/design/primitives/middle-truncate", label: "Middle truncate" },
-      { href: "/design/primitives/modal", label: "Modal" },
-      { href: "/design/primitives/note", label: "Note" },
-      { href: "/design/primitives/page-header", label: "Page header" },
-      { href: "/design/primitives/pagination", label: "Pagination" },
-      { href: "/design/primitives/popover", label: "Popover" },
-      { href: "/design/primitives/progress", label: "Progress" },
-      { href: "/design/primitives/project-banner", label: "Project banner" },
-      { href: "/design/primitives/radio", label: "Radio" },
-      { href: "/design/primitives/search-input", label: "Search input" },
-      { href: "/design/primitives/select", label: "Select" },
-      { href: "/design/primitives/selection", label: "Selection" },
-      { href: "/design/primitives/skeleton", label: "Skeleton" },
-      { href: "/design/primitives/stat", label: "Stat" },
-      { href: "/design/primitives/status-dot", label: "Status dot" },
-      { href: "/design/primitives/switch", label: "Switch" },
-      { href: "/design/primitives/table", label: "Table" },
-      { href: "/design/primitives/tabs", label: "Tabs" },
-      { href: "/design/primitives/textarea", label: "Textarea" },
-      { href: "/design/primitives/toast", label: "Toast" },
-    ],
-  },
-  { group: "Composites", items: [{ href: "/design/composites", label: "Cards & blocks" }] },
-  { group: "Patterns", items: [{ href: "/design/patterns", label: "Page patterns" }] },
+  // Components grouped by the half they belong to (_data/usage.ts), then
+  // alphabetical: a component list is something you arrive at knowing the name.
+  ...componentGroups(),
   {
     group: "System",
     items: [
@@ -75,10 +32,24 @@ export const NAV: NavGroup[] = [
     group: "Conventions",
     items: [
       { href: "/design/conventions/naming", label: "Naming" },
-      { href: "/design/conventions/structure", label: "Folder structure" },
-      { href: "/design/migration", label: "Migration plan" },
     ],
   },
 ];
 
 export const FLAT: NavItem[] = NAV.flatMap((g) => g.items);
+
+function componentGroups(): NavGroup[] {
+  const pages: NavItem[] = [
+    ["accordion", "Accordion"], ["badge", "Badge & Pill"], ["breadcrumbs", "Breadcrumbs"], ["button", "Button"],
+    ["calendar", "Calendar"], ["card", "Card"], ["chart", "Chart"], ["choicebox", "Choicebox"], ["combobox", "Combobox"],
+    ["copy-button", "Copy button"], ["empty-state", "Empty state"], ["error", "Error"], ["feedback", "Feedback"],
+    ["fieldset", "Fieldset"], ["filters", "Filters"], ["info-tip", "Info tip"], ["input", "Input"], ["label", "Label"],
+    ["menu", "Menu"], ["middle-truncate", "Middle truncate"], ["modal", "Modal"], ["note", "Note"],
+    ["page-header", "Page header"], ["pagination", "Pagination"], ["popover", "Popover"], ["progress", "Progress"],
+    ["project-banner", "Project banner"], ["radio", "Radio"], ["search-input", "Search input"], ["select", "Select"],
+    ["selection", "Selection"], ["skeleton", "Skeleton"], ["stat", "Stat"], ["status-dot", "Status dot"],
+    ["switch", "Switch"], ["table", "Table"], ["tabs", "Tabs"], ["textarea", "Textarea"], ["toast", "Toast"],
+  ].map(([slug, label]) => ({ href: `/design/primitives/${slug}`, label }));
+  const groups: [string, Half][] = [["Components · both halves", "both"], ["Components · dashboard", "dashboard"], ["Components · landing pages", "landing"]];
+  return groups.map(([group, half]) => ({ group, items: pages.filter((p) => USAGE[p.href]?.half === half) }));
+}

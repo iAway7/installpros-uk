@@ -12,7 +12,10 @@ export default function ButtonPage() {
         lead="Everything below is the real Button, the same import the funnel uses. Change the component and this page changes with it."
       />
 
-      <Section title="Variants" note="Primary is the only one that should appear more than once per screen sparingly.">
+      <Section
+        title="Variants"
+        note="Five variants: default (primary), secondary, outline, ghost and link. Primary is for the one main action on a screen. Ghost and link are shown under In the dashboard."
+      >
         <Preview>
           <Button>Get my free quote</Button>
           <Button variant="secondary">Back</Button>
@@ -25,7 +28,7 @@ export default function ButtonPage() {
 <Button variant="outline">Talk on WhatsApp</Button>`}</Code>
       </Section>
 
-      <Section title="Sizes">
+      <Section title="Sizes" note="Heights come from the control tokens, so they change with density.">
         <Preview>
           <Button size="sm">Small</Button>
           <Button>Default</Button>
@@ -33,11 +36,14 @@ export default function ButtonPage() {
         </Preview>
         <div className="mt-4">
           <Table
-            head={["Size", "Height", "Use"]}
+            head={["Size", "Landing pages", "Dashboard", "Use"]}
             rows={[
-              [<Mono key="a">sm</Mono>, "36px", "Desktop-only, below the 44px touch minimum"],
-              [<Mono key="b">default</Mono>, "48px", "Everything"],
-              [<Mono key="c">lg</Mono>, "56px", "Pairs with the 56px lead-form input"],
+              [<Mono key="a">sm</Mono>, "36px", "36px", "Below the 44px touch minimum. Toolbars and dense rows."],
+              [<Mono key="b">default</Mono>, "48px", "44px", "Everything"],
+              [<Mono key="c">lg</Mono>, "56px", "48px", "Pairs with the lg input, which is the same height"],
+              [<Mono key="d">icon</Mono>, "40px square", "40px square", "An icon-only action"],
+              [<Mono key="e">icon-sm</Mono>, "36px square", "36px square", "An icon-only action inside a row or panel header"],
+              [<Mono key="f">inline</Mono>, "no box", "no box", "A link-variant button inside a line of text"],
             ]}
           />
         </div>
@@ -52,15 +58,15 @@ export default function ButtonPage() {
           </Button>
         </Preview>
         <p className="mt-4 max-w-2xl text-[15px] leading-[1.6] text-neutral-500">
-          Hover darkens the fill to <Mono>--brand-hover</Mono> (#9E0404) rather than dropping opacity, so the button
-          keeps its weight over any background. Focus draws a 2px ring in <Mono>--selection</Mono>, not red, a red ring
-          on a red button cannot be seen.
+          Hover darkens the fill to <Mono>--brand-hover</Mono> (#AA0909 on the landing pages, zinc-800 in the
+          dashboard) rather than dropping opacity, so the button keeps its weight over any background. Focus draws a
+          2px ring in <Mono>--selection</Mono>, not red: a red ring on a red button cannot be seen.
         </p>
       </Section>
 
       <Section
         title="In the dashboard"
-        note="Product density: 44px default, sentence case. Two sizes and a variant exist for what a dense app needs."
+        note="Dashboard density: 44px default, 13px semibold, sentence case, no tracking. Two sizes and a variant exist for what a dense app needs."
       >
         <Preview>
           <div className="theme-product flex flex-wrap items-center gap-3">
@@ -98,10 +104,9 @@ export default function ButtonPage() {
           ]}
         />
         <Rule>
-          These replaced fourteen hand-written <Mono>&lt;button&gt;</Mono>s in the dashboard: a filled
-          Refresh, an outlined CSV export, three icon buttons and nine underlined text actions, each
-          with its own padding. Added as new keys only: every existing variant and size produces the
-          same classes it did, checked combination by combination, so the funnel&apos;s buttons do not move.
+          These cover what the dashboard needs from a button: a filled Refresh, an outlined CSV
+          export, icon buttons and underlined text actions. Each is its own key, so no other variant
+          or size picks up their classes and the landing-page buttons stay as they are.
         </Rule>
       </Section>
 
@@ -114,9 +119,10 @@ export default function ButtonPage() {
 
       <Section title="The label">
         <Rule>
-          <strong>12px, Bold, uppercase, +0.5px tracking.</strong> This is the only 12px uppercase style in the system
-          besides the eyebrow. It was documented as 12px for months while a Tailwind override silently rendered it at
-          16px, if you are touching the button, check what it actually computes to in the browser.
+          <strong>Landing pages: 12px, bold, uppercase, -0.2px tracking. Dashboard: 13px, semibold, sentence case, no
+          tracking.</strong> Four tokens set it, <Mono>--button-size</Mono>, <Mono>--button-weight</Mono>,{" "}
+          <Mono>--button-case</Mono> and <Mono>--button-tracking</Mono>, so the same Button speaks differently in each
+          density. If you touch the button, check what it computes to in the browser.
         </Rule>
       </Section>
 
@@ -130,18 +136,18 @@ export default function ButtonPage() {
           "Hover darkens the fill to <code>--brand-hover</code> rather than dropping opacity, so the button holds its weight over the photo in the hero.",
           "Disable only when the action is genuinely impossible right now, an incomplete step, a submit already in flight. A disabled button with no explanation reads as broken.",
           "During submit the label swaps to a spinner plus &ldquo;Submitting…&rdquo; instead of the button disappearing, so the layout does not jump.",
-          "Do not hand-roll one. The two CTAs that were <code>&lt;a&gt;</code> tags with copied classes drifted to 14px while every real button rendered 16px.",
+          "Do not hand-roll one. An <code>&lt;a&gt;</code> with copied classes drifts from the real button as soon as a token changes. Use <code>asChild</code> instead.",
         ]}
         content={[
           "Name what happens: <code>Get My Free Quote</code>, <code>Check Availability</code>. Not <code>Submit</code>, not <code>Continue</code> where something more specific is true.",
-          "Labels render uppercase from the style, so write them in normal case in the JSX, <code>text-transform</code> is presentation, not content.",
-          "Keep them short. At 12px uppercase with +0.5px tracking, a long label stops reading as a button and starts reading as a sentence.",
+          "On the landing pages labels render uppercase from the style, so write them in normal case in the JSX: <code>text-transform</code> is presentation, not content.",
+          "Keep them short. In 12px uppercase, a long label stops reading as a button and starts reading as a sentence.",
         ]}
         accessibility={[
           "Focus draws a 2px ring in <code>--selection</code>, never red. A red ring on a red button cannot be seen.",
           "An icon-only button needs an <code>aria-label</code> naming the action and its target, &ldquo;Previous reviews&rdquo;, not &ldquo;Previous&rdquo;.",
           "Do not put an <code>aria-label</code> on a button that already has visible text; it overrides the label and the screen reader says something different from what is on screen.",
-          "48px tall by default, comfortably over the 44px touch minimum. <code>size=\"sm\"</code> is 36px and is desktop-only for that reason.",
+          "The default is 48px on the landing pages and 44px in the dashboard, both at or over the 44px touch minimum. <code>size=\"sm\"</code> is 36px in both, below it, so keep it off touch-first screens.",
         ]}
       />
     </>

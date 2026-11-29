@@ -66,7 +66,7 @@ export default function SelectionPage() {
         </p>
       </Section>
 
-      <Section title="Consent checkbox" note="Shown on the final step of both lead forms.">
+      <Section title="Consent checkbox" note="The optional marketing opt-in, on the last step of every lead form.">
         {/* The live wording first, because this is the only page where it can
             be read without walking a funnel to its last step, and it is legal
             copy: the channels named in it are what PECR asks for, and the
@@ -114,10 +114,8 @@ export default function SelectionPage() {
         <div className="space-y-4">
           <Rule>
             <strong>Never pre-checked, and never required.</strong> Consent initialises to <Mono>false</Mono>, and
-            submit does not wait for it: the tick is recorded and the form goes through either way. This page used to
-            say the submit was blocked until it was ticked, which was true of an older form and is the opposite of
-            what the rule protects: consent that is a condition of getting the quote is not freely given, and a
-            pre-ticked box is not consent at all.
+            submit does not wait for it: the tick is recorded and the form goes through either way. Consent that is a
+            condition of getting the quote is not freely given, and a pre-ticked box is not consent at all.
           </Rule>
           <Rule>
             <strong>Selection is neutral, never brand red.</strong> Checked boxes and selected cards use{" "}
@@ -129,12 +127,12 @@ export default function SelectionPage() {
       <BestPractices
         when={[
           "<code>FormOption</code> for the install-type step, where each card commits the step on its own.",
-          "<code>ConsentCheckbox</code> for an acknowledgment the user must actively affirm. It is the only checkbox on the funnel and it is deliberately the last thing before submit.",
+          "<code>ConsentCheckbox</code> for the optional marketing opt-in. It is the only checkbox on the landing pages and sits on the last step, next to submit.",
           "For a generic multi-select with descriptions, reach for <code>Choicebox</code> instead, it is the generalised version of this pattern.",
         ]}
         behavior={[
-          "Consent is never pre-ticked and blocks submit twice, in <code>canProceed()</code> and again in <code>submit()</code>. A pre-ticked GDPR box is not consent.",
-          "The consent error appears on a blocked submit, not on blur, ticking and unticking should not flash red.",
+          "Consent is never pre-ticked and never blocks submit. The form goes through ticked or not, and the tick is saved with the lead as <code>marketing_consent</code>.",
+          "The <code>error</code> state is for a checkbox that is truly required. No lead form passes it, because the opt-in never blocks. If you use it, show it on submit, not on blur.",
           "Selection uses <code>--selection</code>, never brand red, so the CTA below stays the only red thing on the step.",
           "On the dark hero the checkbox inverts to white and the terms link goes white too, because brand red on that background only reaches 3.4:1.",
         ]}
@@ -146,9 +144,9 @@ export default function SelectionPage() {
         accessibility={[
           "<code>FormOption</code> is a real radio group and <code>name</code> is required. It used to be a <code>&lt;button&gt;</code> with <code>aria-pressed</code>, which announced four unrelated on/off switches for a question where only one can be on.",
           "Two radio groups on one page must not share a <code>name</code>. Choosing in either would clear the other.",
-          "The consent checkbox sets <code>aria-invalid</code> and <code>aria-describedby</code> when it errors, and the message carries <code>role=\"alert\"</code>.",
-          "The whole label row is the click target, so the real target is 44px+ even though the box itself is 20px.",
-          "Selected state is a border plus a ring plus a filled indicator, never colour alone.",
+          "With <code>error</code> on, the consent checkbox sets <code>aria-invalid</code> and points <code>aria-describedby</code> at the message under it.",
+          "The whole label row is the click target, not just the 20px box.",
+          "Selected state is a darker border plus a filled, ticked indicator, never colour alone.",
         ]}
       />
     </>

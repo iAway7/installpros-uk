@@ -5,11 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { NAV } from "./nav";
-import { DensityToggle } from "./density";
 
 /**
  * The docs navigation below 1024px, where the sidebar is hidden. A sticky bar
- * with the name, the density switch and a Menu button that opens the same
+ * with the name and a Menu button that opens the same
  * list as the sidebar. Closes when a link is followed.
  */
 export function MobileNav() {
@@ -38,7 +37,6 @@ export function MobileNav() {
 
       {open && (
         <nav id="docs-mobile-menu" aria-label="Design system" className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto pb-8">
-          <DensityToggle className="mb-6 mt-2" />
           <div className="space-y-6">
             {NAV.map((g) => (
               <div key={g.group}>

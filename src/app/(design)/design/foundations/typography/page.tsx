@@ -16,22 +16,25 @@ interface Spec {
 }
 
 /**
- * The ramp. Sizes are written mobile → desktop where they change at 768px.
- * The `className` on each row is what actually renders the sample, so the
- * specimen and the spec can never disagree.
+ * The ramp. Sizes are written mobile → desktop where they change at 768px;
+ * Stat is fluid instead. Rows that have a class of their own in globals.css
+ * (.stat-xl, .h1-hero, .h2-section, .h2-form, .eyebrow) render the sample
+ * with it, so those specimens are the real thing. The chip numbers are
+ * worked out from the same CSS by hand.
  */
 const RAMP: Spec[] = [
-  { name: "Stat", role: "big stat numbers, fluid, clamp(44px, 4.2vw, 60px)", size: "44 → 60", weight: "ExtraLight 200", line: "44 → 60", track: "-1.8 → -2.4", className: "text-[44px] md:text-[60px] font-extralight leading-[44px] md:leading-[60px] tracking-[-1.8px] md:tracking-[-2.4px]" },
-  { name: "H1", role: "hero headline", size: "40 → 64", weight: "SemiBold 600", line: "42 → 67", track: "-1.2 → -1.9", className: "text-[40px] md:text-[64px] font-semibold leading-[42px] md:leading-[67px] tracking-[-1.2px] md:tracking-[-1.9px]" },
-  { name: "H2", role: "major section headers", size: "32 → 52", weight: "SemiBold 600", line: "34 → 55", track: "-1.1 → -1.8", className: "text-[32px] md:text-[52px] font-semibold leading-[34px] md:leading-[55px] tracking-[-1.1px] md:tracking-[-1.8px]" },
-  { name: "H3", role: "form-step questions, CTA heading", size: "24 → 30", weight: "Bold 700", line: "26 → 33", track: "-0.7 → -0.9", className: "text-[24px] md:text-[30px] font-bold leading-[26px] md:leading-[33px] tracking-[-0.7px] md:tracking-[-0.9px]" },
-  { name: "H4", role: "card titles, FAQ questions", size: "18", weight: "SemiBold 600", line: "23", track: "0", className: "text-[18px] font-semibold leading-[23px]" },
+  { name: "Stat", role: "big stat numbers, .stat-xl, fluid: clamp(36px, 4.2vw, 48px)", size: "36 → 48", weight: "ExtraLight 200", line: "36 → 48", track: "-1.4 → -1.9", className: "stat-xl" },
+  { name: "H1", role: "hero headline, .h1-hero", size: "40 → 64", weight: "SemiBold 600", line: "42 → 67", track: "-1.2 → -1.9", className: "h1-hero" },
+  { name: "H2", role: "section headings and the CTA heading, .h2-section", size: "32 → 52", weight: "SemiBold 600", line: "34 → 55", track: "-1.1 → -1.8", className: "h2-section" },
+  { name: "H3", role: "form-step questions, .h2-form", size: "24 → 32", weight: "Bold 700", line: "26 → 35", track: "-0.7 → -1.0", className: "h2-form" },
+  { name: "H4", role: "feature card titles, text-lead font-semibold", size: "18", weight: "SemiBold 600", line: "27", track: "0", className: "text-lead font-semibold" },
+  { name: "H4 bold", role: "equipment card titles, text-lg font-bold leading-tight", size: "18", weight: "Bold 700", line: "22.5", track: "0", className: "text-lg font-bold leading-tight" },
   { name: "Body-L", role: "section lead copy", size: "16 → 18", weight: "Regular 400", line: "26 → 29", track: "0", className: "text-[16px] md:text-[18px] leading-[26px] md:leading-[29px]" },
   { name: "Body", role: "default paragraphs", size: "16", weight: "Regular 400", line: "24", track: "0", className: "text-[16px] leading-[24px]" },
   { name: "Body-S", role: "card copy", size: "14", weight: "Regular 400", line: "22", track: "0", className: "text-[14px] leading-[22px]" },
-  { name: "Caption", role: "stat labels, legal, microcopy", size: "13", weight: "Regular 400", line: "18", track: "0", className: "text-[13px] leading-[18px]" },
-  { name: "Input", role: "lead form fields", size: "16 → 22", weight: "Regular 400", line: "22 → 31", track: "0", className: "text-[16px] md:text-[22px] leading-[22px] md:leading-[31px]" },
-  { name: "Eyebrow", role: "section label, always brand red", size: "12", weight: "SemiBold 600", line: "16", track: "+2.9", className: "text-[12px] font-semibold uppercase leading-[16px] tracking-[2.9px] text-[#C70505]", upper: true },
+  { name: "Caption", role: "stat labels, legal, microcopy", size: "13", weight: "Regular 400", line: "19.5", track: "0", className: "text-[13px] leading-[19.5px]" },
+  { name: "Input", role: "lead form fields", size: "16 → 22", weight: "Regular 400", line: "24 → 33", track: "0", className: "text-[16px] md:text-[22px] leading-[24px] md:leading-[33px]" },
+  { name: "Eyebrow", role: "section label, brand red, .eyebrow", size: "12", weight: "SemiBold 600", line: "18", track: "+2.9", className: "eyebrow leading-[18px]", upper: true },
   { name: "Button", role: "the one button label", size: "12", weight: "Bold 700", line: "16", track: "-0.2", className: "text-[12px] font-bold uppercase leading-[16px] tracking-[-0.2px]", upper: true },
 ];
 
@@ -51,7 +54,7 @@ export default function TypographyPage() {
     <>
       <PageHeader
         title="Typography"
-        lead="Two typefaces, one scale. Product (the dashboard) is set in Geist, Editorial (the marketing pages) in Be Vietnam Pro. Every size below comes from a token, so the switch at the top of the page changes both the face and the numbers."
+        lead="Two typefaces, one scale. Product (the dashboard) is set in Geist, Editorial (the marketing pages) in Be Vietnam Pro. Every size in the type scale comes from a token, so the switch at the top of the page changes both the face and the numbers."
       />
 
       <Section
@@ -72,9 +75,11 @@ export default function TypographyPage() {
         note="Editorial only. The large headlines on the landing pages are set one by one, not from the scale: a 64px headline is a decision for one element, not a size anyone else should reach for."
       >
         <Rule>
-          There is one heading per level, four levels. The site used to have three different section
-          headings that differed by half a pixel. If a design needs a fifth, the answer is usually a
-          different component, not a new style.
+          H1 to H3 have one class each: <Mono>.h1-hero</Mono>, <Mono>.h2-section</Mono> and{" "}
+          <Mono>.h2-form</Mono>. H4 has two: feature cards use <Mono>text-lead font-semibold</Mono>, and
+          equipment cards and most cards on the security, CCTV, VoIP, managed and connectivity pages use{" "}
+          <Mono>text-lg font-bold leading-tight</Mono>. If a design needs a fifth level, the answer is
+          usually a different component, not a new style.
         </Rule>
       </Section>
 
@@ -96,12 +101,13 @@ export default function TypographyPage() {
         ))}
       </div>
 
-      <Section title="Weights" note="Three weights, each with a job. Plus one special case.">
+      <Section title="Weights" note="Four weights, each with a job. Plus one special case.">
         <ul className="space-y-2 text-[15px] leading-[1.7] text-neutral-600">
-          <li><Mono>600 SemiBold</Mono>: titles. H1 through H4 and the eyebrow.</li>
           <li><Mono>400 Regular</Mono>: everything you read. All body sizes, captions, inputs.</li>
-          <li><Mono>700 Bold</Mono>: actions. The button label, and nothing else.</li>
-          <li><Mono>200 ExtraLight</Mono>: Display-XL only. Big numbers need the thin stroke to stop looking like a shout.</li>
+          <li><Mono>500 Medium</Mono>: FAQ questions and short labels in small text.</li>
+          <li><Mono>600 SemiBold</Mono>: titles. H1, H2, feature card titles and the eyebrow.</li>
+          <li><Mono>700 Bold</Mono>: the button label, the form-step question (H3) and the bold card titles.</li>
+          <li><Mono>200 ExtraLight</Mono>: Stat only. Big numbers need the thin stroke to stop looking like a shout.</li>
         </ul>
       </Section>
       </DensityOnly>
@@ -109,9 +115,9 @@ export default function TypographyPage() {
       <DensityOnly density="product">
         <Section title="Weights" note="Three weights. The dashboard never shouts: no uppercase buttons, no thin display numbers.">
           <ul className="space-y-2 text-[15px] leading-[1.7] text-neutral-600">
-            <li><Mono>400 Regular</Mono>: everything you read, table cells included.</li>
-            <li><Mono>500 Medium</Mono>: form labels, menu items, the word in a status pill.</li>
-            <li><Mono>600 SemiBold</Mono>: page titles, card titles, the number on a Stat, and button labels.</li>
+            <li><Mono>400 Regular</Mono>: everything you read, table cells and menu items included.</li>
+            <li><Mono>500 Medium</Mono>: table headers, the selected tab, the word in a status pill.</li>
+            <li><Mono>600 SemiBold</Mono>: page titles, card titles, form labels, the number on a Stat, and button labels.</li>
           </ul>
         </Section>
       </DensityOnly>

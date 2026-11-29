@@ -26,7 +26,7 @@ export default function ProgressPage() {
         <Code>{`<Progress label="Uploading property photos" value={64} showValue />`}</Code>
       </Section>
 
-      <Section title="Steps" note="For the lead form, where the steps are not equal in effort.">
+      <Section title="Steps" note="For a multi-step form, where the steps are not equal in effort.">
         <Preview className="!block">
           <div className="max-w-md">
             <StepProgress current={step} total={4} />
@@ -58,7 +58,7 @@ export default function ProgressPage() {
         accessibility={[
           "<code>role=\"progressbar\"</code> with <code>aria-valuenow</code>, <code>aria-valuemin</code> and <code>aria-valuemax</code>, so assistive tech can read the position.",
           "<code>label</code> is required and becomes <code>aria-label</code>, a bar with no name announces a number with no subject.",
-          "<code>StepProgress</code> wraps its segments in a group labelled <em>step 2 of 4</em>. The segments themselves are <code>aria-hidden</code> decoration.",
+          "<code>StepProgress</code> wraps its segments in a group labelled <em>Progress: step 2 of 4</em>. The segments themselves are <code>aria-hidden</code> decoration.",
         ]}
       />
     </>

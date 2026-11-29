@@ -45,7 +45,7 @@ export default function StatusDotPage() {
         accessibility={[
           "The dot is <code>aria-hidden</code>. Colour is reinforcement, never the message.",
           "Omitting the label needs a very good reason and an <code>aria-label</code> in its place, a bare dot announces nothing.",
-          "Warning uses <code>--gold</code>, which fails contrast as text. It is fine on a 7px dot next to a dark label; it is not fine as the label colour.",
+          "Warning uses <code>--warning</code> (amber-800) on the 7px dot. The label stays in <code>--foreground</code> whatever the state.",
         ]}
       />
     </>

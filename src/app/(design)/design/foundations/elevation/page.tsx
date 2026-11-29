@@ -6,7 +6,7 @@ const LAYERS = [
   {
     name: "Resting",
     token: "shadow-sm",
-    role: "cards, buttons, tabs",
+    role: "cards, the selected tab",
     note: "One hairline. Not really an elevation step: it keeps a white surface from disappearing into a white page.",
     cls: "shadow-sm",
   },
@@ -27,8 +27,8 @@ const LAYERS = [
   {
     name: "Overlay",
     token: "shadow-overlay",
-    role: "modal, slide-over panel",
-    note: "Cast onto a 40% black scrim, which is why the shadow is barely visible here and why the modal and the drawer could disagree for months without anyone noticing.",
+    role: "modal, slide-over panel, command palette, mobile nav",
+    note: "Cast onto a 40% black scrim, so on screen the scrim does most of the separating and the shadow barely shows.",
     cls: "shadow-overlay",
   },
 ];
@@ -38,10 +38,10 @@ export default function ElevationPage() {
     <>
       <PageHeader
         title="Elevation & borders"
-        lead="Two ways a surface separates from what is behind it. Four shadow layers named by job, and two border widths that say what kind of control something is."
+        lead="Two ways a surface separates from what is behind it: three shadows named by job, and borders that are 1.5px on a text field and 1px everywhere else."
       />
 
-      <Section title="The four layers">
+      <Section title="The layers" note="Three named shadows. Resting is Tailwind's own shadow-sm, not a token.">
         <div className="space-y-8">
           {LAYERS.map((l) => (
             <div key={l.name}>
@@ -59,21 +59,19 @@ export default function ElevationPage() {
         </div>
       </Section>
 
-      <Section title="Why they needed names">
+      <Section title="Why they have names">
         <Rule>
-          There were six shadow values across 23 uses and none of them had a name, so a new dropdown
-          got whatever its author reached for. That is how the old select ended up one step lighter
-          than the menu and the combobox doing the same job. The values did not change much; the
-          naming is the fix.
+          A shadow is picked by its job, not by eye. A new dropdown takes <Mono>shadow-popover</Mono>,
+          so the select, the menu and the combobox, which do the same job, cast the same shadow.
         </Rule>
         <Rule>
-          Elevation is not a ladder to climb. Four layers is the whole set, and a fifth would mean
-          the hierarchy is being drawn with shadows instead of layout. If something needs to sit
-          above an overlay, that is usually a sign it should have replaced it.
+          Elevation is not a ladder to climb. Three named layers is the whole set, and a fourth would
+          mean the hierarchy is being drawn with shadows instead of layout. If something needs to sit
+          above an overlay, that is usually a sign it should replace it.
         </Rule>
       </Section>
 
-      <Section title="Border widths" note="Two, and the width carries meaning.">
+      <Section title="Border widths" note="Two widths. 1.5px marks a text field. Everything else, selectable controls included, is 1px.">
         <Preview>
           <div className="flex flex-wrap items-center gap-6">
             <div className="rounded-lg border-[length:var(--border-field)] border-field bg-white px-5 py-3 text-body text-foreground">

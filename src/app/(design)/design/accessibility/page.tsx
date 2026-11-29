@@ -10,17 +10,16 @@ export default function AccessibilityPage() {
         lead="Target is WCAG 2.1 AA. This page records what the system guarantees, and, just as usefully, what it currently does not."
       />
 
-      <Section title="Contrast" note="Measured against the surface each colour actually sits on.">
+      <Section title="Contrast" note="Landing-page values, measured against the surface each colour actually sits on.">
         <Table
           head={["Pair", "Ratio", "Verdict"]}
           rows={[
-            ["--foreground #171717 on white", "17.3:1", "✅ AAA"],
-            ["--muted-foreground #666666 on white", "5.6:1", "✅ AA"],
-            ["--primary #C70505 on white", "5.9:1", "✅ AA"],
-            ["White on --primary", "6.1:1", "✅ AA"],
-            ["--error #DC2626 on white", "4.8:1", "✅ AA"],
-            ["--success #15803D on white", "4.9:1", "✅ AA"],
-            ["--brand-soft #FF5A5A on white", "2.9:1", "❌ decorative only, never text"],
+            ["--foreground #171717 on white", "17.9:1", "✅ AAA"],
+            ["--muted-foreground #666666 on white", "5.7:1", "✅ AA"],
+            ["--primary #C70505 on white, and white on it", "6.1:1", "✅ AA"],
+            ["--error #DC2828 on white", "4.8:1", "✅ AA"],
+            ["--success #157F3C on white", "5.1:1", "✅ AA"],
+            ["--brand-soft #FF5C5C on white", "3.0:1", "❌ decorative only, never text"],
           ]}
         />
         <div className="mt-6">
@@ -29,28 +28,30 @@ export default function AccessibilityPage() {
             why it is named &quot;soft&quot; and not &quot;light&quot;, a name should make the wrong use feel wrong.
           </Rule>
         </div>
+        <p className="mt-4 max-w-2xl text-[15px] leading-[1.6] text-neutral-500">
+          On the dashboard the text neutrals are zinc: <Mono>--muted-foreground</Mono> #71717B is 4.8:1 on white.
+        </p>
       </Section>
 
-      <Section title="Focus" note="Two utilities, 25 controls, nothing hand-written.">
-        <Code>{`.focus-ring        /* 20 uses: the default */
-.focus-ring-solid  /* 5 uses: small controls on a plain background */`}</Code>
+      <Section title="Focus" note="Two shared utilities, so the indicator is the same shape on every control.">
+        <Code>{`.focus-ring        /* soft: fields, calendar cells, tabs */
+.focus-ring-solid  /* solid, offset: buttons, cards, small boxes */`}</Code>
         <p className="mt-4 max-w-2xl text-[15px] leading-[1.6] text-neutral-500">
-          These used to be written out by hand in eleven files, and not identically: some rings were
-          2px and some 1px, some at 15% opacity and some at 40%, with the offset varying too. That
-          matters more than it sounds. A keyboard user needs the indicator to be the same shape on
-          every control, or the pattern stops being recognisable, and copied by hand it meant
-          changing focus was an eleven-file job that could miss one.
+          A keyboard user needs the focus indicator to look the same everywhere, or the pattern stops
+          being recognisable. So it lives in two utilities in globals.css, not in each component.
         </p>
         <p className="mt-3 max-w-2xl text-[15px] leading-[1.6] text-neutral-500">
-          <Mono>.focus-ring</Mono> is the default: a soft ring at 15% that sits on the control&apos;s
-          own border. <Mono>.focus-ring-solid</Mono> is for small controls (a radio, a checkbox)
-          where a soft ring on a 20px circle is too faint to find; it uses the full colour and steps
-          the ring off the control so it stays visible.
+          <Mono>.focus-ring</Mono> is a soft ring at 15% for controls that already have their own
+          border. <Mono>.focus-ring-solid</Mono> is the full colour with a 2px offset, for controls
+          that sit on something, like a filled button, a card or a 20px checkbox, where a soft ring is
+          too faint to find. Where the real input is visually hidden, as in the selection cards, the
+          card mirrors its focus with <Mono>peer-focus-visible</Mono>.
         </p>
         <p className="mt-4 max-w-2xl text-[15px] leading-[1.6] text-neutral-500">
-          <Mono>--ring</Mono> resolves to <Mono>--selection</Mono> (#171717), not brand red. A red ring on a red button
-          is invisible. <Mono>focus-visible</Mono> rather than <Mono>focus</Mono>, so mouse users do not see a ring they
-          did not ask for.
+          Both draw in <Mono>--selection</Mono> (#171717 on the landing pages, #18181B on the
+          dashboard), not brand red. A red ring on a red button is invisible.{" "}
+          <Mono>focus-visible</Mono> rather than <Mono>focus</Mono>, so mouse users do not see a ring
+          they did not ask for.
         </p>
       </Section>
 
@@ -62,16 +63,19 @@ export default function AccessibilityPage() {
             <Mono>role=&quot;alert&quot;</Mono>, and the field points at it with <Mono>aria-describedby</Mono>.
           </li>
           <li>
-            <strong className="text-neutral-900">Consent is never pre-ticked</strong> and blocks submit until checked.
+            <strong className="text-neutral-900">The consent box is never pre-ticked and never blocks.</strong> It is
+            an optional marketing opt-in: the form submits whether it is ticked or not, and the choice is recorded with
+            the lead.
           </li>
           <li>
-            <strong className="text-neutral-900">Selection cards use <Mono>aria-pressed</Mono></strong>, since each one
-            commits the step rather than belonging to a radio group.
+            <strong className="text-neutral-900">Selection cards are a native radio group.</strong> Each card wraps a
+            real <Mono>&lt;input type=&quot;radio&quot;&gt;</Mono> that shares the question&apos;s name, because every
+            question is pick one: arrow keys move between the options, and only one can be checked.
           </li>
         </ul>
       </Section>
 
-      <Section title="Touch targets">
+      <Section title="Touch targets" note="Landing-page sizes. On the dashboard the default button is 44px and the large input 48px.">
         <Table
           head={["Control", "Height", "Verdict"]}
           rows={[
@@ -94,7 +98,8 @@ export default function AccessibilityPage() {
       <Section title="Known gaps" note="Recorded rather than quietly ignored.">
         <ul className="space-y-3 text-[15px] leading-[1.7] text-neutral-600">
           <li>
-            The before/after comparison is drag-only on desktop. There is no keyboard equivalent for moving the divider.
+            On the dashboard charts, <Mono>--chart-1</Mono> (#8EC5FF) is 1.8:1 on white, under the 3:1 a graphic
+            needs. It only carries the context series, which always has a legend entry and its values in the tooltip.
           </li>
           <li>
             Trust-bar microcopy runs to 8.5px (&quot;As featured in&quot;). It is decorative, but it is genuinely small.

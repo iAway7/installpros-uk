@@ -12,7 +12,7 @@ export default function BadgePage() {
         lead="Two small labels with different jobs. A Badge names what something is and does not change. A Pill shows what state something is in right now."
       />
 
-      <Section title="Badge" note="Uppercase, static. Already used on the equipment cards.">
+      <Section title="Badge" note="Uppercase, static.">
         <Preview>
           <Badge>Supply &amp; Fit</Badge>
           <Badge>All-metal</Badge>
@@ -58,18 +58,16 @@ export default function BadgePage() {
           </div>
         </Preview>
         <Rule>
-          The word keeps the text colour and only the dot carries the hue. The dashboard&apos;s own pills
-          used to tint both (success and error text on a 10% tint of themselves measure 4.44 and
-          4.13:1, under AA), and <Mono>contacted</Mono> sat on <Mono>--accent</Mono>, which vanished
-          when Product&apos;s accent became the soft hover grey. <Mono>muted</Mono> is for what is over
-          or not started: lost, draft, not enough data.
+          On a Pill the word keeps the text colour and only the dot carries the hue, so every status
+          reads at full contrast. An outlined Badge is different: its word takes the variant colour.{" "}
+          <Mono>muted</Mono> is for what is over or not started: lost, draft, not enough data.
         </Rule>
       </Section>
 
       <BestPractices
         when={[
           "<strong>Badge</strong> for a fixed attribute of a thing: <em>Supply &amp; Fit</em>, <em>All-metal</em>, <em>Add-on</em>. It never changes for a given item.",
-          "<strong>Pill</strong> for a state that moves through a lifecycle: a lead going from <em>New</em> to <em>Booked</em> to <em>Installed</em>. This is the one the leads table wants.",
+          "<strong>Pill</strong> for a state that moves through a lifecycle: a lead going from <em>New</em> to <em>Booked</em> to <em>Installed</em>. This is the one for lead status.",
           "Neither is a button. If it does something when clicked, it is a button or a filter chip, and it should look like one.",
         ]}
         behavior={[
@@ -85,7 +83,7 @@ export default function BadgePage() {
         accessibility={[
           "The Pill dot is <code>aria-hidden</code>, colour and a dot are decoration, the word is the information.",
           "Never encode meaning in colour alone. A red pill that just says the item&rsquo;s name is unreadable to anyone who cannot see the red.",
-          "<code>--gold</code> on white fails contrast as text. The warning variants use it for the dot and the border; the label stays <code>--foreground</code>.",
+          "Warning is <code>--warning</code> (amber-800), not <code>--gold</code>, which fails as text on white. The outlined Badge puts the word in <code>--warning</code> with a 30% border, the filled Badge puts white text on it, and the Pill keeps the word in <code>--foreground</code> with only the dot in amber.",
         ]}
       />
     </>

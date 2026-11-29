@@ -56,7 +56,7 @@ export async function hogql(query: string): Promise<HogQLResult> {
 /** Paths that are not "the landing page": the internal dashboard, auth, and
  *  the pages a visitor only reaches after submitting. Counting those would
  *  inflate the denominator with our own team and with already-converted leads. */
-const NON_LANDING_PREFIXES = ["/dashboard", "/auth", "/thank-you", "/upload-property-images"] as const;
+const NON_LANDING_PREFIXES = ["/dashboard", "/auth", "/thank-you", "/upload-property-images", "/design"] as const;
 
 function landingWhere(): string {
   const excl = NON_LANDING_PREFIXES.map((p) => `NOT startsWith(properties.page_path, '${p}')`).join(" AND ");

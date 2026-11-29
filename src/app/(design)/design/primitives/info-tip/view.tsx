@@ -36,14 +36,14 @@ export default function InfoTipPage() {
             </div>
             <div className="flex items-center justify-end gap-1.5">
               <span className="text-body font-semibold text-foreground">Right column</span>
-              <InfoTip align="end" text="Hangs from the right edge so it is not clipped." />
+              <InfoTip align="end" text="Hangs from the right edge and opens inwards." />
             </div>
           </div>
         </Preview>
         <Rule>
-          <Mono>align=&quot;end&quot;</Mono> is not cosmetic. The lead panel is{" "}
-          <Mono>max-w-md</Mono> and its scroll container clips horizontally, so a bubble on a
-          right-hand field disappears at the default alignment.
+          The bubble is <Mono>position: fixed</Mono> and stays inside the viewport, so nothing
+          clips it. <Mono>align=&quot;end&quot;</Mono> lines its right edge up with the marker, so
+          on a right-hand field it opens back over the panel instead of running past its edge.
         </Rule>
       </Section>
 
@@ -63,7 +63,7 @@ export default function InfoTipPage() {
         ]}
         behavior={[
           "Hover and keyboard focus open it. On touch a tap toggles it, because there is no hover on a phone and this panel is used on phones.",
-          "Use align=\"end\" in a right-hand column or inside anything that clips horizontally.",
+          "Use align=\"end\" in a right-hand column, so the bubble opens inwards.",
         ]}
         content={[
           "One sentence. If it needs two, the label is probably wrong.",

@@ -35,7 +35,7 @@ export default function SearchInputPage() {
 
       <BestPractices
         when={[
-          "Filtering a list already on the page, the leads table, the FAQ hub.",
+          "Filtering a list that is already on the page, such as a table of leads or a list of questions.",
           "When the value must come from a known list and be selected, use <code>Combobox</code>. Search filters; a combobox picks.",
           "Below about ten items, skip it. A search box over a list you can already see is furniture.",
         ]}

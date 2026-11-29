@@ -56,7 +56,7 @@ export default function ComboboxPage() {
         content={[
           "The placeholder is an inline hint naming the scope: <code>Search services…</code>, <code>Start typing your address…</code>. Never a bare <code>Search…</code>, and never the label restated.",
           "Option text matches canonical naming, <em>Starlink</em>, <em>WiFi 6</em>, and keeps one register across the list.",
-          "The empty state names the query: <em>No services match &ldquo;marine&rdquo;</em> reads better than <em>No results</em> and tells the user their typing was received.",
+          "The empty state is a fixed line, <em>No matches</em> by default. Pass <code>emptyMessage</code> to name the scope, such as <em>No services match</em>.",
         ]}
         accessibility={[
           "<code>role=\"combobox\"</code> with <code>aria-expanded</code> and <code>aria-controls</code> on the input, <code>role=\"listbox\"</code> on the list.",

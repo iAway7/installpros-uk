@@ -8,7 +8,7 @@ export default function BreadcrumbsPage() {
     <>
       <PageHeader
         title="Breadcrumbs"
-        lead="Shows where a page sits in the hierarchy. Used on the FAQ hub and the service pages, never on the funnel itself, which is deliberately a one-way street."
+        lead="Shows where a page sits in the hierarchy. The dashboard top bar uses it to name the section and page you are on. Never on the funnel, which is deliberately a one-way street."
       />
 
       <Section title="Default">
@@ -32,7 +32,7 @@ export default function BreadcrumbsPage() {
 
       <BestPractices
         when={[
-          "Use on content pages that sit inside a hierarchy, the FAQ hub, service pages, anything reachable from more than one route.",
+          "Use where a page sits inside a hierarchy. In the dashboard that is a page inside a nav group, such as <em>Conversion</em> then <em>Targets</em>, or a Settings tab, such as <em>Settings</em> then <em>Webhooks</em>.",
           "Never on the lead funnel. The funnel is a single path with a step indicator; a breadcrumb there invites people to leave it.",
           "If the hierarchy is one level deep, a back link is clearer than a breadcrumb with two items.",
         ]}

@@ -3,13 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { FeedbackInline } from "@/components/system/feedback";
 import { FLAT } from "./nav";
 
-/**
- * Was-this-helpful plus prev/next. Uses our own Feedback component rather than
- * a bespoke widget: the docs site eating its own dog food is the point.
- */
+/** Previous and next page, in menu order. */
 export function DocsFooter() {
   const path = usePathname();
   const i = FLAT.findIndex((n) => n.href === path);
@@ -18,12 +14,8 @@ export function DocsFooter() {
 
   return (
     <footer className="mt-20 border-t border-neutral-200 pt-10">
-      <div className="theme-editorial flex justify-center">
-        <FeedbackInline question="Was this page useful?" />
-      </div>
-
       {(prev || next) && (
-        <nav className="mt-12 flex items-stretch justify-between gap-4" aria-label="Pagination">
+        <nav className="flex items-stretch justify-between gap-4" aria-label="Pagination">
           {prev ? (
             <Link href={prev.href} className="group flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-neutral-200 p-5 transition-colors hover:border-neutral-400">
               <ArrowLeft className="h-4 w-4 shrink-0 text-neutral-400" />

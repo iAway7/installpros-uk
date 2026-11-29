@@ -1,4 +1,4 @@
-import { FlaskConical, Users } from "lucide-react";
+import { Inbox, Users } from "lucide-react";
 import { EmptyState } from "@/components/system/empty-state";
 import { Button } from "@/components/system/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/system/card";
@@ -35,10 +35,10 @@ export default function EmptyStatePage() {
         <Preview>
           <div className="theme-product w-full max-w-2xl">
             <EmptyState
-              icon={<FlaskConical />}
-              title="No experiments yet"
-              description="Create your first A/B test, for example two hero headlines, then set it running."
-              action={<Button size="sm">Create experiment</Button>}
+              icon={<Inbox />}
+              title="No matching leads"
+              description="Try clearing your search or filter."
+              action={<Button variant="outline" size="sm">Clear filters</Button>}
             />
           </div>
         </Preview>
@@ -49,7 +49,7 @@ export default function EmptyStatePage() {
           <div className="theme-product w-full max-w-md">
             <Card>
               <CardHeader>
-                <CardTitle>Search Console</CardTitle>
+                <CardTitle>Visitors vs form submits</CardTitle>
               </CardHeader>
               <CardContent className="p-0">
                 <EmptyState variant="inline" description="No data in this period." />
@@ -68,12 +68,12 @@ export default function EmptyStatePage() {
 
       <BestPractices
         when={[
-          "<code>page</code> when the view itself has nothing yet: no leads, no experiments, a filter that matches nothing.",
+          "<code>page</code> when the view itself has nothing yet: no leads, no leads to map, a filter that matches nothing.",
           "<code>inline</code> when the view has content and one block has no data for the period. A full page-sized empty state inside a card is shouting.",
           "Not for errors. A failed load is a different message with a different fix, and should say so.",
         ]}
         behavior={[
-          "One action at most, and only when it resolves the emptiness, like &ldquo;Create experiment&rdquo;, &ldquo;Clear filters&rdquo;.",
+          "One action at most, and only when it resolves the emptiness, like &ldquo;Clear filters&rdquo;.",
           "A filter that matches nothing names the filter as the reason, so the way out is obvious.",
         ]}
         content={[

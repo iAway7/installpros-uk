@@ -15,7 +15,7 @@ export default function MenuPage() {
     <>
       <PageHeader
         title="Menu"
-        lead="Dropdown opened by a button. Built for the dashboard, row actions on the leads table are the reason it exists."
+        lead="Dropdown opened by a button. It is for row actions in a table, or a set of related commands that would crowd the layout as buttons."
       />
 
       <Section title="Default">

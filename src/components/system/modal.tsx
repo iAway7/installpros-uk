@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 export interface ModalAction {
@@ -55,6 +55,10 @@ export function Modal({
   className?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  // One id per instance: a fixed "modal-title" made every modal on a page
+  // announce the first one's title.
+  const titleId = useId();
+  const descId = useId();
 
   useEffect(() => {
     const el = ref.current;
@@ -88,8 +92,8 @@ export function Modal({
   return (
     <dialog
       ref={ref}
-      aria-labelledby="modal-title"
-      aria-describedby={description ? "modal-description" : undefined}
+      aria-labelledby={titleId}
+      aria-describedby={description ? descId : undefined}
       onClick={(e) => { if (e.target === ref.current) onClose(); }}
       className={cn(
         "w-full overflow-hidden bg-card p-0 text-foreground",
@@ -103,11 +107,11 @@ export function Modal({
       )}
     >
       <div className="px-6 py-5">
-        <h2 id="modal-title" className="text-lead font-semibold leading-tight tracking-[-0.2px]">
+        <h2 id={titleId} className="text-lead font-semibold leading-tight tracking-[-0.2px]">
           {title}
         </h2>
         {description && (
-          <p id="modal-description" className="mt-2 text-body text-muted-foreground">
+          <p id={descId} className="mt-2 text-body text-muted-foreground">
             {description}
           </p>
         )}

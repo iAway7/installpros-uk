@@ -77,9 +77,9 @@ export default function DensityPage() {
           louder than the table they filter. Editorial fields are 16px everywhere.
         </Rule>
         <Rule>
-          The border widths are shared too. A field is 1.5px and a selectable control is 2px in both
-          densities. If Product ever wants a finer field it can retune the token, but there is no
-          reason to yet, and a difference with no reason is drift.
+          The border widths are shared too. A text field is 1.5px, and selectable controls and cards
+          are 1px, in both densities. If Product ever wants a finer field it can retune the token, but
+          there is no reason to yet, and a difference with no reason is drift.
         </Rule>
       </Section>
 

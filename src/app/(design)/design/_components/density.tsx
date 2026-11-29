@@ -1,62 +1,71 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { usageFor, type Half } from "../_data/usage";
 
 /**
- * Which density the docs show: Product (the dashboard) or Editorial (the
- * funnel). One switch for the whole site, so every preview and every colour
- * swatch answers the same question at once. Product by default: this site is
- * the dashboard's design system first.
+ * Which density a docs page shows. A component page shows the half its
+ * component belongs to (see _data/usage.ts), so the dashboard's Table always
+ * renders in Product and the landing pages' Note always in Editorial. Pages
+ * that explain both halves, the foundations, offer a switch in their header.
  *
- * Remembered per browser. Storage can throw (private windows, blocked site
- * data), so every read and write is guarded and the page works without it.
+ * The switch choice is remembered per browser. Storage can throw (private
+ * windows, blocked site data), so every read and write is guarded.
  */
 export type Density = "product" | "editorial";
 
 const KEY = "ds-density";
-const DensityContext = createContext<{ density: Density; setDensity: (d: Density) => void }>({
+
+const DensityContext = createContext<{ density: Density; setDensity: (d: Density) => void; half: Half | null }>({
   density: "product",
   setDensity: () => {},
+  half: null,
 });
 
+const HALF_TO_DENSITY: Record<Exclude<Half, "both">, Density> = { dashboard: "product", landing: "editorial" };
+
 export function DensityProvider({ children }: { children: ReactNode }) {
-  const [density, setDensityState] = useState<Density>("product");
+  const [chosen, setChosen] = useState<Density>("product");
+  const half = usageFor(usePathname())?.half ?? null;
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem(KEY);
-      if (saved === "product" || saved === "editorial") setDensityState(saved);
+      if (saved === "product" || saved === "editorial") setChosen(saved);
     } catch {}
   }, []);
 
   const setDensity = (d: Density) => {
-    setDensityState(d);
+    setChosen(d);
     try {
       localStorage.setItem(KEY, d);
     } catch {}
   };
 
-  return <DensityContext.Provider value={{ density, setDensity }}>{children}</DensityContext.Provider>;
+  // A page tied to one half ignores the switch; "both" and untied pages follow it.
+  const density = half && half !== "both" ? HALF_TO_DENSITY[half] : chosen;
+  return <DensityContext.Provider value={{ density, setDensity, half }}>{children}</DensityContext.Provider>;
 }
 
 export const useDensity = () => useContext(DensityContext);
 
-/** A wrapper that renders its children in the chosen density. */
-export function DensityScope({ children, className = "" }: { children: ReactNode; className?: string }) {
+/** A wrapper that renders its children in the page's density, or in the one passed. */
+export function DensityScope({ children, className = "", density: forced }: { children: ReactNode; className?: string; density?: Density }) {
   const { density } = useDensity();
-  return <div className={`theme-${density} ${className}`}>{children}</div>;
+  return <div className={`theme-${forced ?? density} ${className}`}>{children}</div>;
 }
 
 const OPTIONS: { value: Density; label: string }[] = [
-  { value: "product", label: "Product" },
-  { value: "editorial", label: "Editorial" },
+  { value: "product", label: "Dashboard" },
+  { value: "editorial", label: "Landing pages" },
 ];
 
-/** Two-option segmented control. A radio group, so arrow keys move between the two. */
+/** Two-option segmented control for pages that explain both halves. A radio group, so arrow keys move between the two. */
 export function DensityToggle({ className = "" }: { className?: string }) {
   const { density, setDensity } = useDensity();
   return (
-    <div role="radiogroup" aria-label="Density shown in previews" className={`inline-flex rounded-lg bg-neutral-100 p-0.5 ${className}`}>
+    <div role="radiogroup" aria-label="Half shown on this page" className={`inline-flex rounded-lg bg-neutral-100 p-0.5 ${className}`}>
       {OPTIONS.map((o) => {
         const on = density === o.value;
         return (
@@ -89,9 +98,8 @@ export function DensityToggle({ className = "" }: { className?: string }) {
 }
 
 /**
- * Shows its children only in one density. For sections that do not exist in
- * the other half of the product, like the website's display headlines, so the
- * switch changes what the page is about, not just the numbers on it.
+ * Shows its children only in one density. For sections that exist in one half
+ * only, like the landing pages' display headlines.
  */
 export function DensityOnly({ density: only, children }: { density: Density; children: ReactNode }) {
   const { density } = useDensity();
