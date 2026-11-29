@@ -28,7 +28,7 @@ export default function LabelPage() {
           <div className="max-w-sm space-y-5">
             <div>
               <Label htmlFor="demo-phone" required>Phone number</Label>
-              <Input id="demo-phone" placeholder="07123 456789" />
+              <Input id="demo-phone" placeholder="07700 900123" />
             </div>
             <div>
               <Label htmlFor="demo-notes" hint="Optional">Access notes</Label>

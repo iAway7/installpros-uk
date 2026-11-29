@@ -6,8 +6,8 @@ import { PageHeader, Section, Preview, Code, BestPractices, Rule, Mono, Table } 
 export const metadata = { title: "Table" };
 
 const LEADS: { name: string; city: string; service: string; date: string; status: LeadStatus }[] = [
-  { name: "Steven Cochrane", city: "Oxford", service: "Residential", date: "5 Oct, 23:10", status: "new" },
-  { name: "Jack Raven", city: "South Norfolk", service: "Residential", date: "5 Oct, 22:26", status: "contacted" },
+  { name: "Hannah Moss", city: "Harrogate", service: "Residential", date: "5 Oct, 18:40", status: "new" },
+  { name: "Owen Hartley", city: "Ludlow", service: "Residential", date: "5 Oct, 16:05", status: "contacted" },
   { name: "Priya Shah", city: "Leeds", service: "Business", date: "4 Oct, 14:02", status: "quoted" },
   { name: "Tom Ellis", city: "Bath", service: "Static caravan", date: "3 Oct, 09:41", status: "booked" },
 ];
@@ -64,7 +64,7 @@ export default function TablePage() {
   </TableHead>
   <TableBody>
     <TableRow>
-      <TableCell>Steven Cochrane</TableCell>
+      <TableCell>Hannah Moss</TableCell>
       <TableCell><Pill variant="brand">New</Pill></TableCell>
     </TableRow>
   </TableBody>

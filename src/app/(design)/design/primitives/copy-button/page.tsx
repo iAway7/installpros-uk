@@ -21,8 +21,8 @@ export default function CopyButtonPage() {
       <Section title="Next to a value">
         <Preview>
           <div className="flex items-center gap-3">
-            <code className="rounded-md bg-secondary px-3 py-2 text-[15px] text-foreground">admin@installpros.co.uk</code>
-            <CopyButton value="admin@installpros.co.uk" label="Copy email address" />
+            <code className="rounded-md bg-secondary px-3 py-2 text-[15px] text-foreground">hello@example.com</code>
+            <CopyButton value="hello@example.com" label="Copy email address" />
           </div>
         </Preview>
       </Section>
