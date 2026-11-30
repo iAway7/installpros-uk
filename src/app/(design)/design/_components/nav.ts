@@ -17,7 +17,7 @@ export const NAV: NavGroup[] = [
     ],
   },
   { group: "Design tokens", items: [{ href: "/design/tokens", label: "Token architecture" }] },
-  // Components grouped by the half they belong to (_data/usage.ts), then
+  // Components grouped by the density they ship in (_data/usage.ts), then
   // alphabetical: a component list is something you arrive at knowing the name.
   ...componentGroups(),
   {
@@ -50,6 +50,6 @@ function componentGroups(): NavGroup[] {
     ["selection", "Selection"], ["skeleton", "Skeleton"], ["stat", "Stat"], ["status-dot", "Status dot"],
     ["switch", "Switch"], ["table", "Table"], ["tabs", "Tabs"], ["textarea", "Textarea"], ["toast", "Toast"],
   ].map(([slug, label]) => ({ href: `/design/primitives/${slug}`, label }));
-  const groups: [string, Half][] = [["Components · both halves", "both"], ["Components · dashboard", "dashboard"], ["Components · landing pages", "landing"]];
+  const groups: [string, Half][] = [["Components · shared", "both"], ["Components · Product", "dashboard"], ["Components · Editorial", "landing"]];
   return groups.map(([group, half]) => ({ group, items: pages.filter((p) => USAGE[p.href]?.half === half) }));
 }

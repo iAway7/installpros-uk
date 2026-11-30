@@ -6,9 +6,9 @@ import { usageFor, HALF_LABEL } from "../_data/usage";
 import { DensityToggle, DensityScope, useDensity } from "./density";
 
 /**
- * The line under every page title that says which half the page belongs to
- * and whether a live screen uses the component. Foundation pages explain both
- * halves, so they get the switch instead.
+ * The line under every page title that says which density the component ships
+ * in and whether a live screen uses it. Foundation pages explain both
+ * densities, so they get the switch instead.
  */
 export function PageMeta() {
   const path = usePathname();
@@ -26,7 +26,7 @@ export function PageMeta() {
 
   return (
     <dl className="mt-6 grid max-w-2xl gap-x-6 gap-y-1 text-[14px] leading-[1.6] sm:grid-cols-[auto_1fr]">
-      <dt className="text-neutral-400">Half</dt>
+      <dt className="text-neutral-400">Density</dt>
       <dd className="text-neutral-700">{HALF_LABEL[usage.half]}</dd>
       <dt className="text-neutral-400">In production</dt>
       <dd className="text-neutral-700">{usage.usedIn ?? "Built and documented, not used on a live screen yet."}</dd>
@@ -35,9 +35,9 @@ export function PageMeta() {
 }
 
 /**
- * The box around a live preview. On a page that belongs to both halves it
- * renders the same preview twice, once per density, so the difference is the
- * only thing that changes.
+ * The box around a live preview. When the component ships in both densities
+ * it renders the same preview twice, once per density, so the difference is
+ * the only thing that changes.
  */
 export function PreviewBoxes({ box, children }: { box: string; children: ReactNode }) {
   const { half } = useDensity();
@@ -47,7 +47,7 @@ export function PreviewBoxes({ box, children }: { box: string; children: ReactNo
       {(["product", "editorial"] as const).map((d) => (
         <div key={d} className="min-w-0">
           <div className="mb-2 text-[12px] font-medium uppercase tracking-[0.08em] text-neutral-400">
-            {d === "product" ? "Dashboard" : "Landing pages"}
+            {d === "product" ? "Product" : "Editorial"}
           </div>
           <DensityScope density={d} className={box}>
             {children}

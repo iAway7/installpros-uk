@@ -12,7 +12,6 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { Breadcrumbs, type Crumb } from "@/components/system/breadcrumbs";
 import {
   FUNNEL_PATH,
   LANDINGS_PATH,
@@ -24,8 +23,8 @@ import {
 import { cn } from "@/lib/utils";
 
 /**
- * The dashboard's navigation, in one place: the sidebar, the phone drawer, the
- * breadcrumb in the top bar and the "Go to" list in the search all read this.
+ * The dashboard's navigation, in one place: the sidebar and the phone drawer
+ * read the groups, and the account menu in the top bar reads Settings.
  *
  * It was nine links in a flat column, with only the first two reachable on a
  * phone. The pages fall into what they answer: the leads themselves, and how
@@ -67,12 +66,8 @@ export const NAV_GROUPS: NavGroup[] = [
   },
 ];
 
+/** Settings is not in the sidebar: it sits in the account menu, with Sign out. */
 export const SETTINGS_LINK: NavLink = { href: "/dashboard/settings", label: "Settings", icon: Settings };
-
-/** Every destination, flat, for the search's "Go to" list. */
-export const NAV_LINKS: NavLink[] = [...NAV_GROUPS.flatMap((g) => g.items), SETTINGS_LINK];
-
-const SETTINGS_TABS: Record<string, string> = { "": "APIs", webhooks: "Webhooks", team: "Team" };
 
 /** "/dashboard/funnel/" and "/dashboard/funnel" are the same page. */
 function usePath(): string {
@@ -135,7 +130,7 @@ export function NavItem({ link, to, touch }: { link: NavLink; to?: string; touch
   );
 }
 
-/** The grouped links. Settings sits apart, pinned under them by the shell. */
+/** The grouped links. */
 export function DashboardNav({ touch, className }: { touch?: boolean; className?: string }) {
   const hrefs = useStickyHrefs();
   return (
@@ -156,34 +151,4 @@ export function DashboardNav({ touch, className }: { touch?: boolean; className?
       ))}
     </nav>
   );
-}
-
-/** Settings, on its own under the groups. A component because the layout is
- *  rendered on the server and cannot hand a link (it holds an icon) across. */
-export function SettingsNavItem({ touch }: { touch?: boolean }) {
-  return <NavItem link={SETTINGS_LINK} touch={touch} />;
-}
-
-/** Where the current page sits, for the top bar: "Conversion > Targets". */
-function crumbsFor(path: string): Crumb[] {
-  if (isActive(SETTINGS_LINK.href, path)) {
-    const tab = path.slice(SETTINGS_LINK.href.length + 1).split("/")[0];
-    return [
-      { label: SETTINGS_LINK.label, href: tab ? SETTINGS_LINK.href : undefined },
-      { label: SETTINGS_TABS[tab] ?? tab },
-    ];
-  }
-  for (const group of NAV_GROUPS) {
-    const link = group.items.find((l) => isActive(l.href, path));
-    if (link) return group.label ? [{ label: group.label }, { label: link.label }] : [{ label: link.label }];
-  }
-  // A page that is not in the nav (Experiments): name it from its path.
-  const last = path.split("/").filter(Boolean).pop() ?? "";
-  return last && last !== "dashboard" ? [{ label: last[0].toUpperCase() + last.slice(1).replace(/-/g, " ") }] : [];
-}
-
-export function TopBarCrumbs({ className }: { className?: string }) {
-  const crumbs = crumbsFor(usePath());
-  if (crumbs.length === 0) return null;
-  return <Breadcrumbs items={crumbs} className={className} />;
 }

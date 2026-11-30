@@ -27,7 +27,7 @@ const LAYERS = [
   {
     name: "Overlay",
     token: "shadow-overlay",
-    role: "modal, slide-over panel, command palette, mobile nav",
+    role: "modal, slide-over panel, mobile nav",
     note: "Cast onto a 40% black scrim, so on screen the scrim does most of the separating and the shadow barely shows.",
     cls: "shadow-overlay",
   },

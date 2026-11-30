@@ -6,7 +6,7 @@
  * "half" picks the density the previews render in: dashboard is .theme-product,
  * landing is .theme-editorial, both shows the two side by side.
  * "usedIn" is null when no live screen uses the component yet. Checked against
- * the imports outside /design on 29 November 2026; update it when that changes.
+ * the imports outside /design on 30 November 2026; update it when that changes.
  */
 export type Half = "dashboard" | "landing" | "both";
 
@@ -18,7 +18,7 @@ export interface PageUsage {
 export const USAGE: Record<string, PageUsage> = {
   "/design/primitives/accordion": { half: "landing", usedIn: null },
   "/design/primitives/badge": { half: "dashboard", usedIn: "Lead statuses on Leads and in the lead panel, Targets and Settings." },
-  "/design/primitives/breadcrumbs": { half: "dashboard", usedIn: "The dashboard top bar." },
+  "/design/primitives/breadcrumbs": { half: "dashboard", usedIn: null },
   "/design/primitives/button": { half: "both", usedIn: "Every dashboard page, sign-in, and the quote forms on the landing pages." },
   "/design/primitives/calendar": { half: "dashboard", usedIn: "Inside the date filter on Funnel and Targets." },
   "/design/primitives/card": { half: "dashboard", usedIn: "Most dashboard pages and sign-in." },
@@ -34,7 +34,7 @@ export const USAGE: Record<string, PageUsage> = {
   "/design/primitives/info-tip": { half: "dashboard", usedIn: "The lead panel and Map." },
   "/design/primitives/input": { half: "both", usedIn: "Sign-in, Leads, Settings, and the quote forms on the landing pages." },
   "/design/primitives/label": { half: "dashboard", usedIn: "Sign-in, Settings and the new experiment form." },
-  "/design/primitives/menu": { half: "dashboard", usedIn: null },
+  "/design/primitives/menu": { half: "dashboard", usedIn: "The account menu in the dashboard top bar." },
   "/design/primitives/middle-truncate": { half: "dashboard", usedIn: "Webhooks in Settings." },
   "/design/primitives/modal": { half: "dashboard", usedIn: null },
   "/design/primitives/note": { half: "landing", usedIn: null },
@@ -66,9 +66,9 @@ export const USAGE: Record<string, PageUsage> = {
 };
 
 export const HALF_LABEL: Record<Half, string> = {
-  dashboard: "Dashboard",
-  landing: "Landing pages",
-  both: "Dashboard and landing pages",
+  dashboard: "Product",
+  landing: "Editorial",
+  both: "Product and Editorial",
 };
 
 /** The usage entry for a path, ignoring a trailing slash. */

@@ -1,5 +1,6 @@
 "use client";
 
+import { LogOut, Settings } from "lucide-react";
 import { Menu } from "@/components/system/menu";
 import { PageHeader, Section, Preview, Code, BestPractices } from "../../_components/docs";
 
@@ -15,7 +16,7 @@ export default function MenuPage() {
     <>
       <PageHeader
         title="Menu"
-        lead="Dropdown opened by a button. It is for row actions in a table, or a set of related commands that would crowd the layout as buttons."
+        lead="Dropdown opened by a button. It is for the account menu, row actions in a table, or a set of related commands that would crowd the layout as buttons."
       />
 
       <Section title="Default">
@@ -52,8 +53,51 @@ export default function MenuPage() {
         </Preview>
       </Section>
 
+      <Section title="Account" note="The dashboard top bar. An avatar is the trigger, and who is signed in sits above the items.">
+        <Preview className="!justify-end">
+          <Menu
+            label="Account, Sam Carter"
+            align="end"
+            variant="ghost"
+            size="icon-sm"
+            triggerClassName="rounded-full"
+            header={
+              <>
+                <p className="truncate text-body font-medium text-foreground">Sam Carter</p>
+                <p className="text-label text-muted-foreground">Admin</p>
+              </>
+            }
+            items={[
+              { label: "Settings", icon: Settings, href: "#" },
+              { label: "Sign out", icon: LogOut, onSelect: () => {} },
+            ]}
+          >
+            <span
+              aria-hidden
+              className="flex size-8 items-center justify-center rounded-full bg-foreground/[0.07] text-label font-semibold text-foreground"
+            >
+              SC
+            </span>
+          </Menu>
+        </Preview>
+        <Code>{`<Menu
+  label="Account, Sam Carter"
+  variant="ghost"
+  size="icon-sm"
+  align="end"
+  header={<><p>Sam Carter</p><p>Admin</p></>}
+  items={[
+    { label: "Settings", icon: Settings, href: "/dashboard/settings" },
+    { label: "Sign out", icon: LogOut, onSelect: signOut },
+  ]}
+>
+  <span className="rounded-full">SC</span>
+</Menu>`}</Code>
+      </Section>
+
       <BestPractices
         when={[
+          "The account menu: Settings and Sign out behind the avatar in the dashboard top bar.",
           "Row actions in a table, or a set of related commands that would crowd the layout as buttons.",
           "Two actions or fewer: show them as buttons. A menu that hides two items costs a click and saves nothing.",
           "For choosing a value rather than running a command, use <code>Combobox</code> or a select. A menu performs; a select picks.",
@@ -71,6 +115,7 @@ export default function MenuPage() {
         ]}
         accessibility={[
           "The trigger carries <code>aria-haspopup=\"menu\"</code>, <code>aria-expanded</code> and <code>aria-controls</code>; the list is <code>role=\"menu\"</code> with <code>role=\"menuitem\"</code> children.",
+          "An avatar trigger keeps <code>label</code> as its accessible name, such as <em>Account, Sam Carter</em>. The header above the items sits outside the menu role.",
           "Escape returns focus to the trigger. Leaving focus stranded on a closed menu is the most common keyboard bug in this pattern.",
           "Items that navigate render as <code>&lt;a&gt;</code>, items that act render as <code>&lt;button&gt;</code>. Middle-click and open-in-new-tab keep working.",
         ]}

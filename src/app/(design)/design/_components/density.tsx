@@ -57,15 +57,15 @@ export function DensityScope({ children, className = "", density: forced }: { ch
 }
 
 const OPTIONS: { value: Density; label: string }[] = [
-  { value: "product", label: "Dashboard" },
-  { value: "editorial", label: "Landing pages" },
+  { value: "product", label: "Product" },
+  { value: "editorial", label: "Editorial" },
 ];
 
 /** Two-option segmented control for pages that explain both halves. A radio group, so arrow keys move between the two. */
 export function DensityToggle({ className = "" }: { className?: string }) {
   const { density, setDensity } = useDensity();
   return (
-    <div role="radiogroup" aria-label="Half shown on this page" className={`inline-flex rounded-lg bg-neutral-100 p-0.5 ${className}`}>
+    <div role="radiogroup" aria-label="Density shown on this page" className={`inline-flex rounded-lg bg-neutral-100 p-0.5 ${className}`}>
       {OPTIONS.map((o) => {
         const on = density === o.value;
         return (

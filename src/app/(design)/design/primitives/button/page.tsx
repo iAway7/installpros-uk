@@ -36,7 +36,7 @@ export default function ButtonPage() {
         </Preview>
         <div className="mt-4">
           <Table
-            head={["Size", "Landing pages", "Dashboard", "Use"]}
+            head={["Size", "Editorial", "Product", "Use"]}
             rows={[
               [<Mono key="a">sm</Mono>, "36px", "36px", "Below the 44px touch minimum. Toolbars and dense rows."],
               [<Mono key="b">default</Mono>, "48px", "44px", "Everything"],
@@ -58,8 +58,8 @@ export default function ButtonPage() {
           </Button>
         </Preview>
         <p className="mt-4 max-w-2xl text-[15px] leading-[1.6] text-neutral-500">
-          Hover darkens the fill to <Mono>--brand-hover</Mono> (#AA0909 on the landing pages, zinc-800 in the
-          dashboard) rather than dropping opacity, so the button keeps its weight over any background. Focus draws a
+          Hover darkens the fill to <Mono>--brand-hover</Mono> (#AA0909 in Editorial, zinc-800 in
+          Product) rather than dropping opacity, so the button keeps its weight over any background. Focus draws a
           2px ring in <Mono>--selection</Mono>, not red: a red ring on a red button cannot be seen.
         </p>
       </Section>
@@ -119,7 +119,7 @@ export default function ButtonPage() {
 
       <Section title="The label">
         <Rule>
-          <strong>Landing pages: 12px, bold, uppercase, -0.2px tracking. Dashboard: 13px, semibold, sentence case, no
+          <strong>Editorial: 12px, bold, uppercase, -0.2px tracking. Product: 13px, semibold, sentence case, no
           tracking.</strong> Four tokens set it, <Mono>--button-size</Mono>, <Mono>--button-weight</Mono>,{" "}
           <Mono>--button-case</Mono> and <Mono>--button-tracking</Mono>, so the same Button speaks differently in each
           density. If you touch the button, check what it computes to in the browser.
@@ -140,14 +140,14 @@ export default function ButtonPage() {
         ]}
         content={[
           "Name what happens: <code>Get My Free Quote</code>, <code>Check Availability</code>. Not <code>Submit</code>, not <code>Continue</code> where something more specific is true.",
-          "On the landing pages labels render uppercase from the style, so write them in normal case in the JSX: <code>text-transform</code> is presentation, not content.",
+          "In Editorial labels render uppercase from the style, so write them in normal case in the JSX: <code>text-transform</code> is presentation, not content.",
           "Keep them short. In 12px uppercase, a long label stops reading as a button and starts reading as a sentence.",
         ]}
         accessibility={[
           "Focus draws a 2px ring in <code>--selection</code>, never red. A red ring on a red button cannot be seen.",
           "An icon-only button needs an <code>aria-label</code> naming the action and its target, &ldquo;Previous reviews&rdquo;, not &ldquo;Previous&rdquo;.",
           "Do not put an <code>aria-label</code> on a button that already has visible text; it overrides the label and the screen reader says something different from what is on screen.",
-          "The default is 48px on the landing pages and 44px in the dashboard, both at or over the 44px touch minimum. <code>size=\"sm\"</code> is 36px in both, below it, so keep it off touch-first screens.",
+          "The default is 48px in Editorial and 44px in Product, both at or over the 44px touch minimum. <code>size=\"sm\"</code> is 36px in both, below it, so keep it off touch-first screens.",
         ]}
       />
     </>

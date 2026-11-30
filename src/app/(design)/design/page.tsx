@@ -41,12 +41,12 @@ export default function DesignHome() {
             controls. A component takes its sizes from the density around it, so there is one copy of each.
           </Rule>
           <Rule>
-            <strong>Two Figma files, one per half.</strong> The dashboard file holds Product, the landing-page file
-            holds Editorial.
+            <strong>Two Figma files, one per density.</strong> Product for the dashboard, Editorial for the landing
+            pages.
           </Rule>
           <Rule>
-            <strong>Each component page says where it belongs.</strong> It shows the half the component is part of and
-            whether a live screen uses it yet.
+            <strong>Each component page says where it belongs.</strong> It shows the density the component ships in
+            and whether a live screen uses it yet.
           </Rule>
         </div>
       </section>
@@ -55,7 +55,7 @@ export default function DesignHome() {
         <h2 className="text-[22px] font-semibold tracking-[-0.02em]">How this is organised</h2>
         <p className="mt-2 max-w-2xl text-[15px] leading-[1.6] text-neutral-500">
           Foundations and tokens are the decisions. Components are built from them. The rest is the set of rules that
-          keeps both halves consistent.
+          keeps both densities consistent.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {[

@@ -8,7 +8,7 @@ export default function CardPage() {
     <>
       <PageHeader
         title="Card"
-        lead="The surface the dashboard is built out of. A bordered box with 24px of padding and a radius 4px over the theme's own: 14px in the dashboard, 16px on the landing pages."
+        lead="The surface the dashboard is built out of. A bordered box with 24px of padding and a radius 4px over the density's own: 14px in Product, 16px in Editorial."
       />
 
       <Section title="With a header" note="The usual shape: title, optional description, content.">

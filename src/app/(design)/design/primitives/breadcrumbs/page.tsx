@@ -8,7 +8,7 @@ export default function BreadcrumbsPage() {
     <>
       <PageHeader
         title="Breadcrumbs"
-        lead="Shows where a page sits in the hierarchy. The dashboard top bar uses it to name the section and page you are on. Never on the funnel, which is deliberately a one-way street."
+        lead="Shows where a page sits in the hierarchy, for pages two or more levels down. No screen needs it yet: every dashboard page is one level down, and its title says where you are. Never on the funnel, which is deliberately a one-way street."
       />
 
       <Section title="Default">
