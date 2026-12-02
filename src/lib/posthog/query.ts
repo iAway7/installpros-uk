@@ -104,9 +104,8 @@ export interface SegmentFilter {
 }
 
 /** Landing pages worth funnelling separately: the live quote page, plus each
- *  Ads segment landing. The old /starlink-installation and the -2 vehicles
- *  variant are left out: both still answer, neither takes Ads traffic, so
- *  they only lengthened the filter. */
+ *  Ads segment landing. The old /starlink-installation is left out: it still
+ *  answers but takes no Ads traffic, so it only lengthened the filter. */
 export const FUNNEL_PAGES = [
   "/install-quote",
   "/commercial-starlink-installation",
@@ -128,7 +127,6 @@ export const FUNNEL_PAGES = [
  *  the history and one holding everything since. */
 const PAGE_ALIASES: Record<string, readonly string[]> = {
   "/starlink-installation-for-vehicles": ["/starlink-installation-for-cars"],
-  "/starlink-installation-for-vehicles-2": ["/starlink-installation-for-cars-2"],
 };
 
 /** SQL for "this landing page", folding in any path it used to live at. */

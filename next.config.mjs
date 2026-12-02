@@ -139,8 +139,12 @@ const nextConfig = {
       // path in our own notes. The trailing-slash twins are here because
       // skipTrailingSlashRedirect is on below, so nothing normalises them for
       // us and Will's own site links with a trailing slash.
-      { source: "/starlink-installation-for-cars-2", destination: "/starlink-installation-for-vehicles-2", permanent: true },
-      { source: "/starlink-installation-for-cars-2/", destination: "/starlink-installation-for-vehicles-2", permanent: true },
+      // The weather-hero variant (-2) was removed on 2 December 2026: it never
+      // produced a lead and took no Ads traffic. Its paths go to the vehicle page.
+      { source: "/starlink-installation-for-vehicles-2", destination: "/starlink-installation-for-vehicles", permanent: true },
+      { source: "/starlink-installation-for-vehicles-2/", destination: "/starlink-installation-for-vehicles", permanent: true },
+      { source: "/starlink-installation-for-cars-2", destination: "/starlink-installation-for-vehicles", permanent: true },
+      { source: "/starlink-installation-for-cars-2/", destination: "/starlink-installation-for-vehicles", permanent: true },
       { source: "/starlink-installation-for-cars", destination: "/starlink-installation-for-vehicles", permanent: true },
       { source: "/starlink-installation-for-cars/", destination: "/starlink-installation-for-vehicles", permanent: true },
     ];

@@ -217,15 +217,11 @@ export const COMMERCIAL_PAGE = "/commercial-starlink-installation";
 
 export const VEHICLES_PAGE = "/starlink-installation-for-vehicles";
 
-/** The weather-hero variant of the vehicle page: same audience, same ads,
- *  same baseline. */
-export const VEHICLES_VARIANT_PAGE = "/starlink-installation-for-vehicles-2";
-
 /** Which baseline a landing is measured against. */
 export function programmeFor(page: string): { baseline: Programme; target: Programme } {
   if (page === COMMERCIAL_PAGE) return { baseline: COMMERCIAL_BASELINE, target: COMMERCIAL_TARGET };
   if (page === SECURITY_PAGE) return { baseline: SECURITY_BASELINE, target: SECURITY_TARGET };
-  if (page === VEHICLES_PAGE || page === VEHICLES_VARIANT_PAGE) return { baseline: VEHICLES_BASELINE, target: VEHICLES_TARGET };
+  if (page === VEHICLES_PAGE) return { baseline: VEHICLES_BASELINE, target: VEHICLES_TARGET };
   if (page === HIKVISION_PAGE) return { baseline: {}, target: {} };
   return { baseline: BASELINE, target: TARGET };
 }

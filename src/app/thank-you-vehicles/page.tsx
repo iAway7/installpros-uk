@@ -9,8 +9,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * Post-submit page for the vehicle funnel, serving both the vehicles landing
- * and its weather-hero variant, which pass the same install type.
+ * Post-submit page for the vehicle funnel.
  *
  * It asks for photos like the residential one, but different photos: the
  * landing's own promise is "Fixed quote from two photos", so this is where

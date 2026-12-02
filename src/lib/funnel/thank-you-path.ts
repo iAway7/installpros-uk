@@ -22,8 +22,7 @@
 const BY_INSTALL_TYPE: Record<string, string> = {
   residential: "/thank-you-residential",
   commercial: "/thank-you-commercial",
-  // Both vehicle landings pass this, the standard one and the weather-hero
-  // variant. They make the same promise, so they get the same page.
+  // The vehicle landing.
   mobile_rv: "/thank-you-vehicles",
   // The Ajax page. The generic /thank-you asks for roof photos, which is a
   // Starlink question.
