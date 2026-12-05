@@ -1,25 +1,33 @@
 /**
  * Filters that survive the sidebar.
  *
- * Funnel, Targets and Landing pages keep their filters in the URL, and a nav
- * link is a bare path, so every trip through the sidebar reset them: pick the
- * Ajax landing on Targets, click Funnel, and the funnel was back on every page
- * at once. Two rules fix that, both applied to the nav links only:
+ * Overview, Funnel, Targets and Landing pages keep their filters in the URL,
+ * and a nav link is a bare path, so every trip through the sidebar reset them:
+ * pick the Ajax landing on Targets, click Funnel, and the funnel was back on
+ * every page at once. Three rules fix that, all applied to the nav links only:
  *
  *   1. Each of those pages remembers its last query string, for as long as the
  *      tab stays open, and its nav link carries it.
  *   2. Between Funnel and Targets the landing page follows you: the link to
  *      the other one carries the landing you are looking at now.
+ *   3. The date range follows you between all four. They share one picker and
+ *      one set of parameters (date-range.ts), so "last 7 days" means the same
+ *      days everywhere. A page with no range in its URL opens on its own
+ *      default, which is why no range is carried as no range: Targets opens
+ *      on "since launch", the others on the last 28 days.
  *
- * Dates do not cross over. Funnel counts rolling windows ("last 28 days") and
- * Targets counts from a fixed date, so there is no honest way to turn one
- * into the other; each page keeps its own.
+ * Until December 2026 dates did not cross over: Funnel counted rolling
+ * windows and Targets counted from a fixed date, and there was no honest way
+ * to turn one into the other. The shared picker removed that difference.
  *
  * Pure, with the storage passed in, so the rules can be checked outside a
  * browser. The URL stays the source of truth: nothing here changes what a page
  * shows for a given address.
  */
 
+import { DATE_PARAMS } from "./date-range";
+
+export const OVERVIEW_PATH = "/dashboard";
 export const FUNNEL_PATH = "/dashboard/funnel";
 export const TARGETS_PATH = "/dashboard/targets";
 export const LANDINGS_PATH = "/dashboard/landings";
@@ -28,7 +36,7 @@ export const LANDINGS_PATH = "/dashboard/landings";
  *  in the URL. The Targets page reads it from here so the two cannot drift. */
 export const TARGETS_DEFAULT_PAGE = "/install-quote";
 
-export const STICKY_PATHS: readonly string[] = [FUNNEL_PATH, TARGETS_PATH, LANDINGS_PATH];
+export const STICKY_PATHS: readonly string[] = [OVERVIEW_PATH, FUNNEL_PATH, TARGETS_PATH, LANDINGS_PATH];
 
 /** The pages that filter by landing, with what an absent `page` means on
  *  each: null is "every landing". */
@@ -71,10 +79,19 @@ export function stickyHref(store: Store, target: string, pathname: string, searc
   }
   const params = new URLSearchParams(remembered);
 
+  const current = new URLSearchParams(search);
   if (target in LANDING_DEFAULT && here in LANDING_DEFAULT) {
-    const page = new URLSearchParams(search).get("page") ?? LANDING_DEFAULT[here];
+    const page = current.get("page") ?? LANDING_DEFAULT[here];
     if (page) params.set("page", page);
     else params.delete("page");
+  }
+
+  if (STICKY_PATHS.includes(here)) {
+    for (const name of DATE_PARAMS) {
+      const v = current.get(name);
+      if (v) params.set(name, v);
+      else params.delete(name);
+    }
   }
 
   const qs = params.toString();

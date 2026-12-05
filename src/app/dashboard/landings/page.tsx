@@ -1,33 +1,32 @@
-import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { fetchAll } from "@/lib/supabase/fetch-all";
 import { Card, CardContent } from "@/components/system/card";
 import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from "@/components/system/table";
-import { aggregateLandings, totals, RANGES, type LandingLeadRow } from "@/lib/dashboard/landings";
+import { aggregateLandings, totals, type LandingLeadRow } from "@/lib/dashboard/landings";
 import { Stat } from "@/components/system/stat";
 import { EmptyState } from "@/components/system/empty-state";
 import { PageHeader } from "@/components/system/page-header";
+import { DateRangePicker } from "@/components/system/date-range-picker";
+import { resolveRange, type RangeParams } from "@/lib/dashboard/date-range";
 
 export const dynamic = "force-dynamic";
 
 export default async function LandingsPage({
   searchParams,
 }: {
-  searchParams: { days?: string };
+  searchParams: RangeParams;
 }) {
-  const days = Number(searchParams.days ?? 30);
-  const range = RANGES.find((r) => r.days === days) ?? RANGES[1];
+  const range = resolveRange(searchParams);
 
   const supabase = createClient();
-  const since = range.days > 0 ? new Date(Date.now() - range.days * 86400000).toISOString() : null;
-  const query = () => {
-    const q = supabase
+  const query = () =>
+    supabase
       .from("leads")
       .select("landing_page, lead_score, gclid, traffic_source, device_type, created_at")
       .eq("is_test", false)
+      .gte("created_at", new Date(range.start).toISOString())
+      .lt("created_at", new Date(range.end).toISOString())
       .order("created_at", { ascending: false });
-    return since ? q.gte("created_at", since) : q;
-  };
 
   const { data } = await fetchAll(query);
   const rows = (data as unknown as LandingLeadRow[] | null) ?? [];
@@ -39,23 +38,7 @@ export default async function LandingsPage({
       <PageHeader
         title="Landing pages"
         description="Leads by the page they arrived on. This is the number to hold against Google Ads."
-        actions={
-          <div className="flex gap-1 rounded-lg bg-secondary p-1 text-body-sm font-medium">
-            {RANGES.map((r) => (
-              <Link
-                key={r.days}
-                href={`/dashboard/landings?days=${r.days}`}
-                className={
-                  r.days === range.days
-                    ? "rounded-md bg-background px-3 py-1.5 shadow-sm"
-                    : "rounded-md px-3 py-1.5 text-muted-foreground hover:text-foreground"
-                }
-              >
-                {r.label}
-              </Link>
-            ))}
-          </div>
-        }
+        actions={<DateRangePicker range={range} compare={false} />}
       />
 
       <div className="grid gap-3 sm:grid-cols-3">

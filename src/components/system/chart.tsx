@@ -20,6 +20,8 @@ export interface TrendSeries {
   rightAxis?: boolean;
   /** Dots on every point. For sparse series (weekly), where the line alone hides how few points there are. */
   dots?: boolean;
+  /** Dashed and unfilled: the same measure over the previous period, laid under the current one. */
+  dashed?: boolean;
 }
 
 export interface TrendPoint {
@@ -48,6 +50,7 @@ export function TrendChart({
   unit,
   tooltipLabel,
   tooltipValue,
+  axisLabel,
 }: {
   data: TrendPoint[];
   series: TrendSeries[];
@@ -58,9 +61,11 @@ export function TrendChart({
   tooltipLabel?: (row: TrendPoint) => string;
   /** Tooltip value for one series on one row. Defaults to the number as is. */
   tooltipValue?: (value: number | null, seriesKey: string, row: TrendPoint) => string;
+  /** X-axis tick for a row. Defaults to MM-DD. */
+  axisLabel?: (row: TrendPoint) => string;
 }) {
   const uid = useId().replace(/:/g, "");
-  const rows = data.map((d) => ({ ...d, label: d.date.slice(5) }));
+  const rows = data.map((d) => ({ ...d, label: axisLabel ? axisLabel(d) : d.date.slice(5) }));
   const hasRight = series.some((s) => s.rightAxis);
   const colorOf = (s: TrendSeries, i: number) => s.color ?? CHART_SERIES[i % CHART_SERIES.length];
 
@@ -105,7 +110,7 @@ export function TrendChart({
               value: s.name,
               type: "plainline" as const,
               color: colorOf(s, i),
-              payload: { strokeDasharray: "0" },
+              payload: { strokeDasharray: s.dashed ? "4 3" : "0" },
             }))}
           />
         )}
@@ -120,11 +125,12 @@ export function TrendChart({
             name: s.name,
             stroke: color,
             strokeWidth: i === 0 ? 2 : 1.5,
+            strokeDasharray: s.dashed ? "4 3" : undefined,
             dot: s.dots ? { r: 3, fill: color, strokeWidth: 0 } : false,
             activeDot: CHART_ACTIVE_DOT,
             connectNulls: false,
           };
-          return s.kind === "line" ? (
+          return s.kind === "line" || s.dashed ? (
             <Line key={s.key} {...common} />
           ) : (
             <Area key={s.key} {...common} fill={`url(#${uid}-${s.key})`} />

@@ -15,25 +15,21 @@ import {
 } from "@/lib/posthog/query";
 import { EmptyState } from "@/components/system/empty-state";
 import { PageHeader } from "@/components/system/page-header";
+import { DateRangePicker } from "@/components/system/date-range-picker";
+import { resolveRange, type DateRange, type RangeParams } from "@/lib/dashboard/date-range";
 
 export const dynamic = "force-dynamic";
 
-const DAY_OPTIONS = [0, 7, 14, 28, 90]; // 0 = today
-
-function periodLabel(days: number): string {
-  return days === 0 ? "today" : `last ${days} days`;
-}
 const DEVICES = ["mobile", "tablet", "desktop"];
 
-interface SearchParams {
-  days?: string;
+interface SearchParams extends RangeParams {
   device?: string;
   source?: string;
   page?: string;
 }
 
 export default async function FunnelPage({ searchParams }: { searchParams: SearchParams }) {
-  const days = DAY_OPTIONS.includes(Number(searchParams.days)) ? Number(searchParams.days) : 28;
+  const range = resolveRange(searchParams);
   const device = DEVICES.includes(searchParams.device ?? "") ? searchParams.device : undefined;
   const source = searchParams.source?.slice(0, 60) || undefined;
   // Without this the A/B pair is summed into one funnel and the experiment
@@ -41,11 +37,11 @@ export default async function FunnelPage({ searchParams }: { searchParams: Searc
   const page = (FUNNEL_PAGES as readonly string[]).includes(searchParams.page ?? "")
     ? searchParams.page
     : undefined;
-  const filter = { days, device, source, page };
+  const filter = { start: range.start, end: range.end, prev: range.prev, device, source, page };
 
   if (!posthogConfigured()) {
     return (
-      <Shell days={days} device={device} source={source} page={page} sources={[]}>
+      <Shell range={range} device={device} source={source} page={page} sources={[]}>
         <Card>
           <CardContent className="flex flex-col items-center gap-3 p-10 text-center">
             <Filter className="h-9 w-9 text-muted-foreground" />
@@ -65,13 +61,13 @@ export default async function FunnelPage({ searchParams }: { searchParams: Searc
     fetchFunnel(filter),
     fetchFunnelPrevious(filter),
     fetchFormQuestionFunnel(filter),
-    fetchDailyRates(filter),
-    fetchSources(days),
+    fetchDailyRates(filter, range.hourly),
+    fetchSources(range.days),
   ]);
 
   if (!funnel.ok) {
     return (
-      <Shell days={days} device={device} source={source} page={page} sources={sources}>
+      <Shell range={range} device={device} source={source} page={page} sources={sources}>
         <Card>
           <CardContent className="text-body-sm text-destructive">
             Couldn&apos;t query PostHog{funnel.error ? `: ${funnel.error}` : ""}. Check the API key, project id and host.
@@ -82,17 +78,17 @@ export default async function FunnelPage({ searchParams }: { searchParams: Searc
   }
 
   return (
-    <Shell days={days} device={device} source={source} page={page} sources={sources}>
+    <Shell range={range} device={device} source={source} page={page} sources={sources}>
       {/* Funnel bars */}
       <Card>
-        <CardHeader><CardTitle>Funnel: {periodLabel(days)}{page ? ` · ${page}` : ""}{device ? ` · ${device}` : ""}{source ? ` · ${source}` : ""}</CardTitle></CardHeader>
+        <CardHeader><CardTitle>Funnel: {range.key === "custom" ? range.label : range.label.toLowerCase()}{page ? ` · ${page}` : ""}{device ? ` · ${device}` : ""}{source ? ` · ${source}` : ""}</CardTitle></CardHeader>
         <CardContent className="space-y-3">
           {funnel.steps.every((s) => s.users === 0) ? (
             <p className="py-6 text-center text-body-sm text-muted-foreground">
               No events in this period{device || source ? " for this segment" : ""}. Events flow in once the site has traffic.
             </p>
           ) : (
-            <FunnelBars steps={funnel.steps} prev={prev} />
+            <FunnelBars steps={funnel.steps} prev={range.compare ? prev : []} />
           )}
         </CardContent>
       </Card>
@@ -118,13 +114,14 @@ export default async function FunnelPage({ searchParams }: { searchParams: Searc
 
       {/* Submit-rate trend */}
       <Card>
-        <CardHeader><CardTitle>Visitors vs form submits (daily)</CardTitle></CardHeader>
+        <CardHeader><CardTitle>Visitors vs form submits ({range.hourly ? "hourly" : "daily"})</CardTitle></CardHeader>
         <CardContent>
           {daily.length === 0 ? (
             <EmptyState variant="inline" description="No data in this period." />
           ) : (
             <TrendChart
               data={daily.map((d) => ({ date: d.day, visitors: d.visitors, submits: d.submits }))}
+              axisLabel={range.hourly ? (row) => `${row.date.slice(11, 13)}:00` : undefined}
               series={[
                 { key: "submits", name: "Form submits" },
                 { key: "visitors", name: "Visitors", rightAxis: true },
@@ -194,16 +191,19 @@ function FunnelBars({ steps, prev = [] }: { steps: FunnelStepResult[]; prev?: nu
 
 /** Page chrome + filter bar (GET form → server component refetch). */
 function Shell({
-  days, device, source, page, sources, children,
+  range, device, source, page, sources, children,
 }: {
-  days: number; device?: string; source?: string; page?: string; sources: string[]; children: React.ReactNode;
+  range: DateRange; device?: string; source?: string; page?: string; sources: string[]; children: React.ReactNode;
 }) {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <PageHeader title="Funnel" description="Where visitors drop off on the way to becoming leads." />
+      <PageHeader
+        title="Funnel"
+        description="Where visitors drop off on the way to becoming leads."
+        actions={<DateRangePicker range={range} />}
+      />
 
       <div className="flex flex-wrap items-end gap-3">
-        <SelectFilter name="days" label="Period" value={String(days)} options={DAY_OPTIONS.map((d): [string, string] => [String(d), d === 0 ? "Today" : `Last ${d} days`])} />
         <SelectFilter
           name="device"
           label="Device"
@@ -223,7 +223,7 @@ function Shell({
           options={[["", "All landing pages"], ...FUNNEL_PAGES.map((p): [string, string] => [p, p])]}
         />
         {(device || source || page) && (
-          <Link href="/dashboard/funnel" className="pb-2 text-body-sm text-muted-foreground hover:text-foreground hover:underline">
+          <Link href={clearHref(range)} className="pb-2 text-body-sm text-muted-foreground hover:text-foreground hover:underline">
             Clear
           </Link>
         )}
@@ -235,3 +235,16 @@ function Shell({
 }
 
 
+
+/** "Clear" drops the segment filters, not the dates. */
+function clearHref(range: DateRange): string {
+  const p = new URLSearchParams();
+  if (range.key === "custom") {
+    p.set("from", range.from);
+    p.set("to", range.to);
+  } else {
+    p.set("range", range.key);
+  }
+  if (!range.compare) p.set("compare", "off");
+  return `/dashboard/funnel?${p.toString()}`;
+}

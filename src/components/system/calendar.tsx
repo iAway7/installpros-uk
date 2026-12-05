@@ -12,11 +12,15 @@ const sameDay = (a: Date, b: Date) => iso(a) === iso(b);
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 
 /**
- * Month grid for picking an install date.
+ * Month grid for picking an install date, or a span of days.
  *
  * Weeks start Monday — this is a UK product and a Sunday-first calendar reads
  * wrong here. Dates are compared as local Y-M-D strings rather than
  * timestamps, so a booking on the 3rd stays the 3rd regardless of timezone.
+ *
+ * With `range`, the two ends are filled like a selected day and the days
+ * between get a light wash of the same colour: the dashboard's date picker.
+ * `value` then only decides which month opens.
  */
 export function Calendar({
   value,
@@ -24,6 +28,7 @@ export function Calendar({
   minDate,
   maxDate,
   disabledDates = [],
+  range,
   className,
 }: {
   value: Date | null;
@@ -32,6 +37,8 @@ export function Calendar({
   maxDate?: Date;
   /** Days that cannot be booked — fully-booked days, holidays. */
   disabledDates?: Date[];
+  /** Highlight a span instead of one day. `to` is null while the second end is still to pick. */
+  range?: { from: Date | null; to: Date | null };
   className?: string;
 }) {
   const today = startOfDay(new Date());
@@ -90,7 +97,11 @@ export function Calendar({
 
         {days.map((d, i) => {
           if (!d) return <div key={`pad-${i}`} />;
-          const selected = value != null && sameDay(d, value);
+          const key = iso(d);
+          const from = range?.from ? iso(range.from) : null;
+          const to = range?.to ? iso(range.to) : null;
+          const selected = range ? key === from || key === to : value != null && sameDay(d, value);
+          const between = Boolean(range && from && to && key > from && key < to);
           const disabled = isDisabled(d);
           return (
             <button
@@ -104,7 +115,8 @@ export function Calendar({
                 "flex h-control-aux items-center justify-center rounded-md text-body-sm transition-colors duration-quick",
                 "focus-ring",
                 selected && "bg-selection font-semibold text-white",
-                !selected && !disabled && "text-foreground hover:bg-secondary",
+                between && "bg-selection/15 text-foreground",
+                !selected && !between && !disabled && "text-foreground hover:bg-secondary",
                 !selected && sameDay(d, today) && "ring-1 ring-inset ring-field",
                 disabled && "cursor-not-allowed text-muted-foreground/40",
               )}

@@ -99,8 +99,29 @@ export interface SegmentFilter {
    *  apart: without it the two variants are summed into one funnel and the
    *  experiment cannot be measured at all. */
   page?: string;
-  /** Rolling window in days; 0 means today (the calendar day, not the last 24 h). */
-  days: number;
+  /** The period, UTC ms, end exclusive (lib/dashboard/date-range.ts). */
+  start: number;
+  end: number;
+  /** The period before it, for the drop flags. */
+  prev: { start: number; end: number };
+}
+
+/** UTC ms as a HogQL DateTime. Ranges come in as instants, already on UK
+ *  days, so every page counts the same hours. */
+function at(ms: number): string {
+  return `toDateTime('${new Date(ms).toISOString().slice(0, 19).replace("T", " ")}', 'UTC')`;
+}
+
+function between(w: { start: number; end: number }): string {
+  return `timestamp >= ${at(w.start)} AND timestamp < ${at(w.end)}`;
+}
+
+/** The UK day of an event, and its UK hour for one-day charts. */
+const UK_DAY = `toString(toDate(toTimeZone(timestamp, 'Europe/London')))`;
+const UK_HOUR = `toHour(toTimeZone(timestamp, 'Europe/London'))`;
+
+function bucketKey(day: unknown, hour: unknown, hourly: boolean): string {
+  return hourly ? `${String(day)} ${String(Number(hour)).padStart(2, "0")}` : String(day);
 }
 
 /** Landing pages worth funnelling separately: the live quote page, plus each
@@ -138,8 +159,7 @@ function pageWhere(page: string): string {
 }
 
 function segmentWhere(f: SegmentFilter): string {
-  const parts = [f.days === 0 ? `toDate(timestamp) = today()` : `timestamp >= now() - interval ${Math.max(1, Math.min(365, f.days))} day`];
-  return [...parts, ...filterParts(f)].join(" AND ");
+  return [between(f), ...filterParts(f)].join(" AND ");
 }
 
 /** Device, source and page, shared by the current and the previous period.
@@ -217,15 +237,12 @@ export async function fetchFormQuestionFunnel(f: SegmentFilter): Promise<{ steps
   return { steps, ok: true };
 }
 
-/** Same funnel for the preceding period, to flag >20% step drops. */
+/** Same funnel for the preceding period, to flag >20% step drops. A period
+ *  that ends now is compared with one that stops at the same hour (see
+ *  date-range.ts): against the whole of yesterday, "today" read as a drop on
+ *  every step until late evening. */
 export async function fetchFunnelPrevious(f: SegmentFilter): Promise<number[]> {
-  const days = Math.max(1, Math.min(365, f.days));
-  // "Today" compares against yesterday up to the same time. Against the whole
-  // of yesterday, every step read as a drop until late evening.
-  const parts = f.days === 0
-    ? [`toDate(timestamp) = yesterday()`, `timestamp < now() - interval 1 day`]
-    : [`timestamp >= now() - interval ${days * 2} day`, `timestamp < now() - interval ${days} day`];
-  parts.push(...filterParts(f));
+  const parts = [between(f.prev), ...filterParts(f)];
   const selects = FUNNEL_STEPS.map(
     (s, i) => `count(DISTINCT if(${s.where}, person_id, NULL)) AS step_${i}`,
   ).join(", ");
@@ -234,19 +251,20 @@ export async function fetchFunnelPrevious(f: SegmentFilter): Promise<number[]> {
   return (r.results[0] as number[]).map((n) => Number(n) || 0);
 }
 
-/** Daily submit rate (quote_submitted / page_view users) for the drop-off trend. */
-export async function fetchDailyRates(f: SegmentFilter): Promise<Array<{ day: string; visitors: number; submits: number }>> {
+/** Visitors and form submits per UK day, or per hour for a one-day range,
+ *  for the trend under the funnel. `day` is the bucket key date-range.ts uses. */
+export async function fetchDailyRates(f: SegmentFilter, hourly = false): Promise<Array<{ day: string; visitors: number; submits: number }>> {
   const where = segmentWhere(f);
   const r = await hogql(
-    `SELECT toDate(timestamp) AS day,
+    `SELECT ${UK_DAY} AS day, ${hourly ? UK_HOUR : "0"} AS hour,
             count(DISTINCT if(${landingWhere()}, person_id, NULL)) AS visitors,
             count(DISTINCT if(event = 'quote_submitted', person_id, NULL)) AS submits
      FROM events WHERE ${where}
-     GROUP BY day ORDER BY day`,
+     GROUP BY day, hour ORDER BY day, hour`,
   );
   if (!r.ok) return [];
-  return (r.results as [string, number, number][]).map(([day, visitors, submits]) => ({
-    day,
+  return (r.results as [string, number, number, number][]).map(([day, hour, visitors, submits]) => ({
+    day: bucketKey(day, hour, hourly),
     visitors: Number(visitors) || 0,
     submits: Number(submits) || 0,
   }));
@@ -335,6 +353,74 @@ export async function fetchVisitorCounts(days: number, weeks: number): Promise<V
       week: String(week).slice(0, 10),
       visitors: Number(visitors) || 0,
     })),
+  };
+}
+
+// ── Overview ──────────────────────────────────────────────────────────────
+
+export interface OverviewCounts {
+  ok: boolean;
+  configured: boolean;
+  error?: string;
+  /** Unique landing visitors over the period and over the one before it. */
+  visitors: number;
+  prevVisitors: number;
+  /** Unique landing visitors per bucket key (date-range.ts), both periods. */
+  visitorsByBucket: Record<string, number>;
+  /** Every lead_id PostHog saw a lead_created for, in either period. The page
+   *  keeps the database leads in here for the rate, as Targets does. */
+  seenLeadIds: string[];
+}
+
+/**
+ * The Overview's visitors, the same people the Funnel's first step counts:
+ * a page view on a landing, dev and preview traffic left out. Two round-trips
+ * in parallel: the totals (with the lead ids) and the per-bucket counts. A
+ * visitor who came on three days is one visitor in the total and one on each
+ * of those days, so the buckets add up to more than the total, as in any
+ * analytics tool.
+ */
+export async function fetchOverviewCounts(r: {
+  start: number;
+  end: number;
+  prev: { start: number; end: number };
+  hourly: boolean;
+}): Promise<OverviewCounts> {
+  const landing = landingWhere();
+  const real = `NOT match(coalesce(toString(properties.traffic_source), ''), '${DEV_SOURCE_PATTERN}')`;
+  const windows = `((${between(r)}) OR (${between(r.prev)}))`;
+  // Lead ids from a little before the previous period: a lead created just
+  // after midnight can carry an event stamped a moment earlier.
+  const ids = `timestamp >= ${at(r.prev.start - 36e5)} AND timestamp < ${at(r.end)}`;
+  const [totals, buckets] = await Promise.all([
+    hogql(
+      `SELECT count(DISTINCT if(${landing} AND ${between(r)}, person_id, NULL)) AS visitors,
+              count(DISTINCT if(${landing} AND ${between(r.prev)}, person_id, NULL)) AS prev_visitors,
+              groupUniqArrayIf(toString(properties.lead_id), event = 'lead_created' AND ${ids}) AS lead_ids
+       FROM events
+       WHERE ${real} AND (${windows} OR (event = 'lead_created' AND ${ids}))`,
+    ),
+    hogql(
+      `SELECT ${UK_DAY} AS day, ${r.hourly ? UK_HOUR : "0"} AS hour, count(DISTINCT person_id) AS visitors
+       FROM events
+       WHERE ${landing} AND ${real} AND ${windows}
+       GROUP BY day, hour`,
+    ),
+  ]);
+  const failed = !totals.ok ? totals : !buckets.ok ? buckets : null;
+  if (failed) {
+    return { ok: false, configured: failed.configured, error: failed.error, visitors: 0, prevVisitors: 0, visitorsByBucket: {}, seenLeadIds: [] };
+  }
+  const [visitors, prevVisitors, leadIds] = (totals.results[0] ?? [0, 0, []]) as [number, number, (string | null)[]];
+  return {
+    ok: true,
+    configured: true,
+    visitors: Number(visitors) || 0,
+    prevVisitors: Number(prevVisitors) || 0,
+    visitorsByBucket: Object.fromEntries(
+      (buckets.results as [string, number, number][]).map(([day, hour, n]) => [bucketKey(day, hour, r.hourly), Number(n) || 0]),
+    ),
+    seenLeadIds: (leadIds ?? []).filter((id): id is string => Boolean(id)),
   };
 }
 

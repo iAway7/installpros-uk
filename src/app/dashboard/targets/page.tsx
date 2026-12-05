@@ -2,12 +2,14 @@ import Link from "next/link";
 import { Filter } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/system/card";
 import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from "@/components/system/table";
-import { DateFilter, SelectFilter } from "@/components/system/filters";
+import { SelectFilter } from "@/components/system/filters";
+import { DateRangePicker } from "@/components/system/date-range-picker";
+import { resolveRange, ukIsoDate, type DateRange, type RangeParams } from "@/lib/dashboard/date-range";
 import { createClient } from "@/lib/supabase/server";
 import { fetchAll } from "@/lib/supabase/fetch-all";
 import { realLeads } from "@/lib/dashboard/leads";
 import { fetchSources, fetchTargetCounts, isOrganicSource, posthogConfigured, FUNNEL_PAGES, ORGANIC_SOURCE } from "@/lib/posthog/query";
-import { buildTargetsReport, pct, LAUNCH_DATE, COMMERCIAL_PAGE, SECURITY_PAGE, HIKVISION_PAGE, VEHICLES_PAGE, type TargetStatus, type TargetsReport } from "@/lib/dashboard/targets";
+import { buildTargetsReport, pct, COMMERCIAL_PAGE, SECURITY_PAGE, HIKVISION_PAGE, VEHICLES_PAGE, type TargetStatus, type TargetsReport } from "@/lib/dashboard/targets";
 import { EmptyState } from "@/components/system/empty-state";
 import { PageHeader } from "@/components/system/page-header";
 import { Pill, type PillVariant } from "@/components/system/badge";
@@ -61,7 +63,8 @@ function matchesSource(lead: { traffic_source: string | null }, source: string):
   return (lead.traffic_source ?? "") === source;
 }
 
-interface SearchParams {
+interface SearchParams extends RangeParams {
+  /** The old From/To filters; links saved before the date picker still open. */
   since?: string;
   until?: string;
   page?: string;
@@ -69,6 +72,7 @@ interface SearchParams {
 }
 
 interface Filters {
+  range: DateRange;
   since: string;
   /** Inclusive end of the range. Empty means "up to now". */
   until: string;
@@ -80,8 +84,6 @@ function stripSlash(p: string | null | undefined): string {
   return (p ?? "").replace(/\/+$/, "") || "/";
 }
 
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-
 /** `until` is inclusive, but created_at is a timestamp, so the Supabase
  *  filter needs the day after it as an exclusive bound. */
 function dayAfter(date: string): string {
@@ -91,13 +93,18 @@ function dayAfter(date: string): string {
 }
 
 export default async function TargetsPage({ searchParams }: { searchParams: SearchParams }) {
-  const since = ISO_DATE.test(searchParams.since ?? "") ? (searchParams.since as string) : LAUNCH_DATE;
-  const untilParam = ISO_DATE.test(searchParams.until ?? "") ? (searchParams.until as string) : "";
-  // An end before the start would silently report zeroes; treat it as open-ended.
-  const until = untilParam && untilParam < since ? "" : untilParam;
+  // Targets are judged on everything since launch, so that is what the page
+  // opens on; any other range is a choice made in the picker.
+  const legacy = !searchParams.range && !searchParams.from && searchParams.since;
+  const range = resolveRange(
+    legacy ? { from: searchParams.since, to: searchParams.until, compare: searchParams.compare } : searchParams,
+    "launch",
+  );
+  const since = range.from;
+  const until = range.to === ukIsoDate(Date.now()) ? "" : range.to;
   const page = (FUNNEL_PAGES as readonly string[]).includes(searchParams.page ?? "") ? (searchParams.page as string) : DEFAULT_PAGE;
   const source = searchParams.source?.slice(0, 60) || DEFAULT_SOURCE;
-  const filters: Filters = { since, until, page, source };
+  const filters: Filters = { range, since, until, page, source };
 
   if (!posthogConfigured()) {
     return (
@@ -289,8 +296,8 @@ function StatusBadge({ status }: { status: TargetStatus }) {
 }
 
 function Shell({ filters, sources, children }: { filters: Filters; sources: [string, string][]; children: React.ReactNode }) {
-  const { since, until, page, source } = filters;
-  const isDefault = since === LAUNCH_DATE && !until && page === DEFAULT_PAGE && source === DEFAULT_SOURCE;
+  const { range, page, source } = filters;
+  const isDefault = range.key === "launch" && page === DEFAULT_PAGE && source === DEFAULT_SOURCE;
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       {/* The baseline named here has to be the one actually in use, which
@@ -298,11 +305,10 @@ function Shell({ filters, sources, children }: { filters: Filters; sources: [str
       <PageHeader
         title="Targets"
         description={`${BASELINE_NOTE[page] ?? BASELINE_NOTE.default} Rates need at least 30 visitors before they are judged.`}
+        actions={<DateRangePicker range={range} compare={false} />}
       />
 
       <div className="flex flex-wrap items-end gap-3">
-        <DateFilter name="since" label="From" value={since} min={LAUNCH_DATE} placeholder={LAUNCH_DATE} />
-        <DateFilter name="until" label="To" value={until} min={since} placeholder="Up to now" clearable />
         <SelectFilter name="page" label="Landing page" value={page} options={FUNNEL_PAGES.map((p): [string, string] => [p, p])} />
         <SelectFilter name="source" label="Traffic source" value={source} options={sources} />
         {!isDefault && (

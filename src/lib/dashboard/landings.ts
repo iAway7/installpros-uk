@@ -105,9 +105,3 @@ export function totals(stats: LandingStats[]) {
   );
 }
 
-export const RANGES = [
-  { days: 7, label: "7 days" },
-  { days: 30, label: "30 days" },
-  { days: 90, label: "90 days" },
-  { days: 0, label: "All time" },
-] as const;
