@@ -105,24 +105,23 @@ export default async function OverviewPage() {
         />
       ) : (
         <>
-          {/* The number that matters: the last 7 days against the week before, plus trend */}
+          {/* The number that matters, then its trend underneath at full width (the
+              usual metric card: Stripe, Shopify, Plausible). The week compared still
+              stops at this hour; the card no longer spells that out. */}
           <Card>
-            <CardContent className="flex flex-col gap-6 sm:flex-row sm:items-center">
-              <div className="shrink-0">
+            <CardContent className="space-y-4">
+              <div>
                 <p className="text-label font-medium uppercase tracking-wide text-muted-foreground">Leads, last 7 days</p>
                 <div className="mt-1 flex items-baseline gap-3">
                   <span className="text-5xl font-bold tabular-nums">{last7}</span>
                   {weekDelta !== null && (
                     <span className={`text-body-sm font-semibold ${weekDelta >= 0 ? "text-success" : "text-destructive"}`}>
-                      {weekDelta >= 0 ? "▲" : "▼"} {Math.abs(weekDelta)}% vs the 7 days before, to this hour ({prev7})
+                      {weekDelta >= 0 ? "▲" : "▼"} {Math.abs(weekDelta)}% vs last week
                     </span>
                   )}
                 </div>
               </div>
-              <div className="min-w-0 flex-1">
-                <TrendChart data={daily} series={[{ key: "leads", name: "Leads" }]} height={140} />
-                <p className="mt-1 text-right text-label text-muted-foreground">Daily leads · last 14 days</p>
-              </div>
+              <TrendChart data={daily} series={[{ key: "leads", name: "Leads" }]} height={160} />
             </CardContent>
           </Card>
 
