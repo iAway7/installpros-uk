@@ -1,0 +1,129 @@
+{
+ "slug": "business-security-systems",
+ "path": "/business-security-systems/",
+ "wpTitle": "Business Security Systems",
+ "seo": {
+  "title": "Smart Business Security CCTV | Smart Security Systems",
+  "description": "Protect your business with smart security system & CCTV installation. Cameras, alarms, and automation. Installed by trusted professionals across the UK."
+ },
+ "disclaimer": true,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "CCTV & Alarm Systems For Your Business",
+   "eyebrow": "",
+   "note": "Business Security System Installations"
+  },
+  {
+   "kind": "cards",
+   "title": "Your Complete CCTV & Security System Solution",
+   "subtitle": "Commercial Installs Available across the UK.",
+   "items": [
+    {
+     "title": "Bespoke Systems",
+     "text": "No matter the size or scope of the project, we'll make sure your property is locked down."
+    },
+    {
+     "title": "Discreet Installs",
+     "text": "With every corner covered, thieves won't know when they are being watched."
+    },
+    {
+     "title": "24/7 Support",
+     "text": "We provide 24/7 support. You can rest easy knowing your property is always been looked after."
+    }
+   ]
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "CCTV Security Installations",
+   "title": "High Quality CCTV for your business.",
+   "text": "Our highly skilled CCTV installation engineers and technicians provide a premium service, offering HD or IP 1080p systems with advanced monitoring features to deliver the clearest possible image, customised to your security needs, budget, and the specific demands of your property."
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "Intruder Alarms & Monitoring",
+   "title": "Security Monitoring & Deterrents",
+   "text": "Count on our extensive UK-wide expertise for smooth monitoring and intruder alarm installations, ensuring homes across the United Kingdom stay secure and well-protected."
+  },
+  {
+   "kind": "reviews",
+   "title": "Top-Rated by Our Clients"
+  },
+  {
+   "kind": "prose",
+   "title": "Professional Installation Services",
+   "subtitle": "",
+   "paragraphs": [
+    "We use all-metal mounts, ensuring top-quality installations."
+   ],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "Customised Setup",
+     "text": "We customise installations for Residential, and Commercial Properites"
+    },
+    {
+     "title": "Complete Installation",
+     "text": "We handle everything, supply, positioning, mounting, cabling, monitoring setup and turn your property into Fort Knox."
+    },
+    {
+     "title": "Quick Install: Within 7 Days",
+     "text": "We quote, supply and install your security system usually within 7 days."
+    },
+    {
+     "title": "UK-wide Coverage",
+     "text": "Our services are available across UK, ensuring you get expert security system installation no matter where you are located."
+    }
+   ]
+  },
+  {
+   "kind": "coverage",
+   "title": "Your Trusted Security System Installer Across UK",
+   "text": "Trust our comprehensive UK-wide knowledge to deliver seamless security system installations, connecting homes and businesses across the United Kingdom with reliable and effective protection."
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "What is the difference between a wired and a wireless business security system?",
+     "a": "Wired systems are generally preferred for larger commercial premises where a stable, long-term installation is required. These systems are less prone to interference and can handle higher volumes of data, which is useful for multiple high-resolution cameras. Wireless systems offer more flexibility and quicker installation, making them suitable for offices, shops, or temporary setups where changes to the layout may occur over time."
+    },
+    {
+     "q": "How many security cameras does my business need?",
+     "a": "This depends on the size of your premises, the number of access points, and the level of coverage you want. Typical business setups include cameras at all entrances and exits, as well as inside key areas like reception, storage rooms, till points, and staff-only zones. A site survey can help determine the optimal number and positioning of cameras to provide full coverage and meet insurance requirements."
+    },
+    {
+     "q": "Can I access my business security system remotely?",
+     "a": "Yes, our systems allow you to monitor your business from anywhere using a secure mobile app or web portal. You can view live camera footage, review recorded events, receive real-time alerts, and manage system settings remotely. This is especially helpful for multi-site businesses or business owners who travel frequently."
+    },
+    {
+     "q": "What happens if there is a power cut at my business premises?",
+     "a": "Our commercial systems are fitted with backup batteries to maintain protection during a power outage. Alerts and system functions will continue operating for several hours without mains power. For extra reliability, we also offer systems that use mobile data networks, so alerts can still be sent even if both power and broadband go down."
+    },
+    {
+     "q": "How often should I have my business security system serviced?",
+     "a": "For commercial environments, we recommend servicing your system at least once a year, and in some cases every six months depending on usage and insurer requirements. Regular maintenance ensures your equipment is operating correctly, all recordings are functional, and any worn parts are identified early."
+    },
+    {
+     "q": "Can my business security system integrate with other systems?",
+     "a": "Yes, our systems can often be integrated with other business tools such as access control, smart lighting, intruder alarms, and fire safety systems. Many setups also support integration with software platforms that allow central monitoring across multiple sites. We can advise on the best configuration to match your current systems and future needs."
+    }
+   ]
+  },
+  {
+   "kind": "related",
+   "title": "Smart Living Insights and Innovations"
+  },
+  {
+   "kind": "cta",
+   "title": "Ready To Get Your CCTV Installed?",
+   "text": "Get in touch for a free consultation with our knowledgeable team!"
+  }
+ ]
+}

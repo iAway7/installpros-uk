@@ -1,0 +1,18 @@
+{
+ "slug": "schedule-call",
+ "path": "/schedule-call/",
+ "wpTitle": "Schedule Call",
+ "seo": {
+  "title": "",
+  "description": ""
+ },
+ "disclaimer": false,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Now, please select a date and time to discuss your install.",
+   "eyebrow": "",
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "slug": "voip-phone-systems",
+ "path": "/voip-phone-systems/",
+ "wpTitle": "Residential VoIP Phone Systems",
+ "seo": {
+  "title": "Residential VoiP Installation | VoIP For Homes",
+  "description": "Upgrade to VoIP for your home. Easy, affordable residential VoIP installation with clear calls, low costs, and modern connectivity."
+ },
+ "disclaimer": false,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "VoIP Phone Systems",
+   "eyebrow": "Reliable Communication Without Dropouts",
+   "note": "Save up to 70% on monthly phone billsUnlimited UK callsInternational calls from just 1p per minuteNo hidden line rental charges"
+  },
+  {
+   "kind": "reviews",
+   "title": "Top-Rated by Our Clients"
+  },
+  {
+   "kind": "cards",
+   "title": "A Wifi phone for Your Home",
+   "subtitle": "Crystal-Clear, Secure, and Reliable Call Quality",
+   "items": [
+    {
+     "title": "Supply & Install",
+     "text": "We pre-configure and provide everything you need to get a better phone signal fast!"
+    },
+    {
+     "title": "Same Day Quotes",
+     "text": "We understand the importance of clear communication, we'll provide an instant quote."
+    },
+    {
+     "title": "24/7 Support",
+     "text": "We provide 24/7 support and expert guidance to ensure your calls are always handled smoothly."
+    }
+   ]
+  },
+  {
+   "kind": "prose",
+   "title": "Professional Voip phone systems",
+   "subtitle": "",
+   "paragraphs": [
+    "Is Your Home Ready for the Big Switch Off?"
+   ],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "UK Landline Phase-Out: Act Now",
+     "text": "Traditional landlines are ending across the UK. With the nationwide PSTN shutdown scheduled for 31 January 2027, your household needs to act soon. Don't delay until providers become overwhelmed with last-minute requests."
+    },
+    {
+     "title": "Worried About Switching?",
+     "text": "Keep your existing phone number with our free number porting service, use your current phones with our simple adapters (or upgrade if you prefer)."
+    },
+    {
+     "title": "Easy installation",
+     "text": "No technical knowledge required – our team handles the complex parts. Installation in under 30 minutes with our plug-and-play equipment."
+    },
+    {
+     "title": "UK-wide Coverage",
+     "text": "Our services are available across UK, ensuring you get expert guidance no matter where you are located."
+    }
+   ]
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "Accessories",
+   "title": "Voip Phones for Clear Call Quality",
+   "text": "Looking for Crystal-Clear Home Calling at an Unbeatable Price? Transform your home communications with our complete VoIP solution – enjoy HD voice quality, flexible features and significant savings all in one convenient package."
+  },
+  {
+   "kind": "coverage",
+   "title": "Your Trusted Voip provider Across the UK",
+   "text": "Rely on our extensive UK-wide expertise for effortless Voip services, linking residences and businesses throughout the United Kingdom with dependable communication."
+  },
+  {
+   "kind": "prose",
+   "title": "Residential VoIP Installation",
+   "subtitle": "",
+   "paragraphs": [
+    "Install Pros offers reliable Residential VoIP Installation Services to bring crystal-clear calling and modern communication features to your home. Our expert team sets up VoIP systems that integrate seamlessly with your existing internet connection, giving you affordable, high-quality calls without the need for traditional phone lines. We handle everything, from installation and configuration to testing and support, ensuring a smooth, hassle-free setup. With UK-wide coverage, same-day quotes, and ongoing customer support, Install Pros makes upgrading to VoIP simple, cost-effective, and future-ready for the modern household."
+   ],
+   "list": []
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "Will VoIP phones work during power cuts?",
+     "a": "Unlike traditional landlines which receive power through the telephone line, VoIP services require electricity to function. However, we offer several battery backup solutions to keep you connected during outages:Our standard battery backup unit provides up to 8 hours of continuous service during power failuresPremium backup systems can extend this protection to 24+ hours for areas prone to longer outagesFor ultimate peace of mind, our UPS integration options ensure your router and VoIP equipment remain operational throughout extended power disruptionsMany customers also appreciate the automatic mobile forwarding feature that activates during power cuts, ensuring you never miss important calls"
+    },
+    {
+     "q": "Is my home internet fast enough for VoIP calling?",
+     "a": "Most UK broadband connections are more than capable of supporting quality VoIP service:A single VoIP call requires only 100Kbps in each direction, far less than streaming servicesOur residential systems are optimised to work reliably on connections as modest as 1-3 MbpsEven basic ADSL services typically provide 10+ Mbps, offering ample bandwidth for multiple simultaneous callsMore important than raw speed is connection stability, our setup process includes a free line quality assessment to identify and resolve any potential issues before they affect your calling experienceOur adaptive technology automatically adjusts to fluctuations in your internet performance to maintain call clarity"
+    },
+    {
+     "q": "How secure is VoIP calling for my home?",
+     "a": "Security concerns rank among the top questions for households considering VoIP:All our residential VoIP calls are protected with enterprise-grade TLS/SRTP encryption, the same technology that safeguards online bankingUnlike some mobile applications, our systems use dedicated secure protocols rather than routing through potentially vulnerable public serversTwo-factor authentication is standard on all account management portals to prevent unauthorised accessRegular security updates are automatically applied to your equipment, protecting against emerging threatsOur UK-based security team monitors for suspicious activity patterns 24/7, adding an extra layer of protection for your home communications"
+    },
+    {
+     "q": "What happens to my existing telephones when switching to VoIP?",
+     "a": "Most households are relieved to discover they can continue using familiar equipment:Standard corded and cordless phones connect seamlessly to our VoIP service using our ATA adaptersDECT phone systems typically work without modification, maintaining their whole-home coverageSpecialised equipment like amplified phones for the hearing impaired remain fully compatibleFor those wishing to upgrade, our purpose-built VoIP handsets offer enhanced features like colour displays and integrated directoriesOur technicians can perform a free equipment compatibility check before you commit to switching, ensuring your existing phones will work properly with our service"
+    },
+    {
+     "q": "Will I lose my home phone number when switching to VoIP?",
+     "a": "Number continuity is crucial for most households:We handle the entire number porting process at no additional costMost UK geographic numbers can be transferred to our service in 7-14 daysYour existing service remains active until the transfer is complete, ensuring no gap in serviceOnce transferred, your number remains yours permanently, even if you later change providersWe can also provide temporary numbers during the porting process if needed"
+    },
+    {
+     "q": "How reliable is VoIP compared to my traditional landline?",
+     "a": "div>div>:is(p,ul,ol)]:pr-4 md:[&>div>div>:is(p,ul,ol)]:pr-8 [&_pre>div]:bg-bg-300 [&_.ignore-pre-bg>div]:bg-transparent\">_*]:min-w-0\">Modern VoIP services offer exceptional reliability:Our core network maintains 99.99% uptime, matching or exceeding traditional telephone exchange performanceMultiple redundant data centres ensure calls can be rerouted instantly if any single point experiences issuesAdvanced network monitoring identifies potential problems before they impact your serviceUnlike traditional lines which can be affected by weather damage to street cabinets or poles, VoIP services remain operational as long as your internet connection is activeOur service includes automatic failover options that can redirect calls to mobile devices if your home internet experiences an outage"
+    }
+   ]
+  },
+  {
+   "kind": "related",
+   "title": "Residential Starlink Installations"
+  },
+  {
+   "kind": "form",
+   "blocks": [
+    {
+     "t": "h",
+     "tag": "h2",
+     "text": "Ready To Switch to VoIP for Your Home?"
+    },
+    {
+     "t": "h",
+     "tag": "p",
+     "text": "Get in touch for a free consultation with our knowledgeable team!"
+    },
+    {
+     "t": "form",
+     "name": "New Form",
+     "fields": [
+      "Name",
+      "Number",
+      "Email",
+      "Postcode"
+     ]
+    },
+    {
+     "t": "text",
+     "html": "<div class=\"elementor-element elementor-element-6ccbb9c elementor-widget elementor-widget-text-editor\" data-id=\"6ccbb9c\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\"><div class=\"elementor-widget-container\"><p>By providing your details, you consent to being contacted by Install Pros in accordance with GDPR.</p></div></div><div class=\"elementor-element elementor-element-bca6788 elementor-widget elementor-widget-image\" data-id=\"bca6788\" data-element_type=\"widget\" data-widget_type=\"image.default\"> </div>"
+    }
+   ]
+  }
+ ]
+}

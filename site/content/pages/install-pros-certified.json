@@ -1,0 +1,226 @@
+{
+ "slug": "install-pros-certified",
+ "path": "/install-pros-certified/",
+ "wpTitle": "Install Pros® Certified",
+ "seo": {
+  "title": "Install Pros® Certified - Work with Us",
+  "description": "Install Pros® Certified is a certification for networking, security, AV and automation engineers! Gain reliable jobs, training and a profile customers trust."
+ },
+ "disclaimer": false,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Install Pros® Certified",
+   "eyebrow": "A certification for engineers who take pride in doing things properly.",
+   "note": "Start Your Application Today."
+  },
+  {
+   "kind": "prose",
+   "title": "What is Install Pros® Certified?",
+   "subtitle": "",
+   "paragraphs": [
+    "Install Pros® Certified is a selective, standards-led accreditation and community for smart installers - covering networking, security, CCTV, automation, satellite broadband, AV and golf simulators. Earn the badge, feature in our rated directory, and get a steady pipeline of quality jobs.",
+    "We hold every job to clear workmanship, safety and customer care criteria. That means clean cabling, correct labelling, documented testing, respectful conduct in the home, and tidy handover with simple instructions. Ratings matter: keep standards high and the best work keeps coming."
+   ],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "Who can be an Install Pro?",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "Sole Traders",
+     "text": "Independent engineers and subcontractors who want consistent, well‑scoped work without the race to the bottom or all the faff of securing work."
+    },
+    {
+     "title": "Installation Teams",
+     "text": "Local or nationwide, small and large teams who value brand reputation, clear SLAs and a steady pipeline of work to grow their business."
+    },
+    {
+     "title": "Upskillers",
+     "text": "Experienced pros looking to add more smart home services to their skill set - we provide training pathways to help you level up your services."
+    }
+   ]
+  },
+  {
+   "kind": "reviews",
+   "title": "Does this feedback sound familiar?"
+  },
+  {
+   "kind": "cards",
+   "title": "Why join the Install Pros® team?",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "Premium badge & reputation.",
+     "text": "Show the Install Pros® Certified mark across your profiles, quotes and vehicles. Customers know it stands for vetted professionals and tidy, on‑time installs."
+    },
+    {
+     "title": "A steady stream of work.",
+     "text": "We market nationally so you don’t have to. You’ll receive matched jobs in your service area, filtered to your skills and availability without having to lift a finger."
+    },
+    {
+     "title": "Training & upskilling.",
+     "text": "From networking basics to advanced automation and AV, we provide the training required to meet our standard, including mentored pilot jobs."
+    },
+    {
+     "title": "Brand kit & increased visibility.",
+     "text": "Get profile pages with your portfolio, verified ratings, services list and coverage map. Apparel and vehicle signage are included so you look sharp on‑site."
+    },
+    {
+     "title": "Support that has your back.",
+     "text": "Engineer support line, technical guides, job checklists and rapid escalation if something’s off. We’re partners, not just a job board. We also handle all customer support!"
+    },
+    {
+     "title": "Fair terms & prompt payment.",
+     "text": "Transparent scopes, agreed rates and fast payment on completed work unless longer payment terms agreed. Exclusivity rates in specific regions apply."
+    },
+    {
+     "title": "Higher value jobs, less admin.",
+     "text": "We do the pre‑work so you don’t have to: we generate and qualify the customer, run a virtual survey (and book an on site survey if required), gather all job information and spec, handle upsells, schedule the visit and keep the customer informed. We also collect payment and provide aftercare and support for each service. You turn up, deliver to a high standard and get paid - our portal covers paperwork, RAMS templates, sign‑offs and customer comms."
+    }
+   ]
+  },
+  {
+   "kind": "pricing",
+   "blocks": [
+    {
+     "t": "h",
+     "tag": "h2",
+     "text": "How much does it cost to join Install Pros®"
+    },
+    {
+     "t": "h",
+     "tag": "p",
+     "text": "A small membership fee with guaranteed ROI"
+    },
+    {
+     "t": "pricing",
+     "title": "Certified Pro",
+     "price": "250",
+     "items": [
+      "Job allocation target: 4–8 jobs/mo",
+      "Certification badge + directory profile",
+      "Qualified jobs with full pre‑work ",
+      "Scheduling & customer comms handled",
+      "Payments collected + aftercare provided",
+      "Job portal & mobile app",
+      "Training access, brand kit, fast payment & support"
+     ]
+    },
+    {
+     "t": "pricing",
+     "title": "Certified Elite",
+     "price": "750",
+     "items": [
+      "Job allocation target: 16–30+ jobs/mo",
+      "Everything in Pro, plus",
+      "Area exclusivity in agreed postcode sectors",
+      "First refusal on high‑value/complex jobs",
+      "Dedicated success manager",
+      "Ads boost for local work",
+      "Early access to new services/pilots"
+     ]
+    },
+    {
+     "t": "eael-testimonial-slider"
+    },
+    {
+     "t": "button",
+     "text": "GET CERTIFIED",
+     "href": ""
+    }
+   ]
+  },
+  {
+   "kind": "prose",
+   "title": "Step by Step Onboarding",
+   "subtitle": "",
+   "paragraphs": [],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "Apply online (5 minutes)",
+     "text": "Tell us about your services, coverage area and recent work. Upload proof of ID and basic details."
+    },
+    {
+     "title": "Initial Review & Vetting",
+     "text": "We check fit for the programme and confirm next steps. Provide evidence of Public Liability Insurance and relevant certifications & competences. Background and ID checks (DBS where required)."
+    },
+    {
+     "title": "Intro Call",
+     "text": "A short call to understand your setup, tools and preferred work types. We’ll outline standards, SLAs and how jobs flow depending on the membership you opt for."
+    },
+    {
+     "title": "Skills Assessment",
+     "text": "Lightweight practical/portfolio review, e.g. photos of terminations, rack builds, camera placements, Wi‑Fi heatmaps, etc. Where gaps exist, we map a training path."
+    },
+    {
+     "title": "Training & Playbooks",
+     "text": "Access the modules you need (networking, CCTV, home automation, AV, satellite & broadband). Complete short quizzes and a methods checklist."
+    },
+    {
+     "title": "Brand Kit & Portal",
+     "text": "Receive your apparel and vehicle signage. We set up your job‑management portal, calendar and notifications."
+    },
+    {
+     "title": "Pilot → Certify → Go Live",
+     "text": "Complete supported pilot jobs; pass standards to earn the badge; your profile goes live and matched work starts. Ongoing QA, CPD and rating thresholds keep the badge meaningful."
+    }
+   ]
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "Is Install Pros Certified exclusive?",
+     "a": "Yes. We limit the number of Certified engineers per region to protect quality and keep workloads healthy."
+    },
+    {
+     "q": "Do I need to be multi‑discipline?",
+     "a": "No. You can specialise. We’ll only offer jobs that fit your skills."
+    },
+    {
+     "q": "What if I’m new to smart homes?",
+     "a": "No problem. Our training and mentored jobs will get you to standard."
+    },
+    {
+     "q": "How quickly will I receive work?",
+     "a": "Once you’re certified and your profile is live, jobs start when there’s demand in your area that matches your skills."
+    },
+    {
+     "q": "What about equipment and materials?",
+     "a": "Scopes specify what’s supplied. For some categories we supply core kit; for others you’ll source to spec, always clearly agreed in advance."
+    },
+    {
+     "q": "What type of professional do you look for?",
+     "a": "Proven attention to detail and pride in finishRespectful customer service and clear communicationSafe working practices and a tidy siteReliable scheduling and honest ETA updatesWillingness to learn and share knowledge"
+    },
+    {
+     "q": "What does the job flow look like?",
+     "a": "Job flow at a glanceLead generated & qualifiedVirtual survey & scope (on‑site survey if needed)Upsells agreed & visit scheduledYou complete the installSign‑off captured & payment processedAftercare handled by Install Pros®"
+    },
+    {
+     "q": "What will I get out of it?",
+     "a": "Install Pros® Certified badge (digital & physical)Public directory profile with portfolio, reviews and service areaBranded apparel and vehicle signage packAccess to the Install Pros® job portal & mobile appTraining modules, playbooks and installation standardsMarketing support and qualified leads matched to your skillsLead generation & qualification, plus virtual surveys (with on‑site surveys booked when required)Payment handling, invoicing and customer aftercare/support on every jobOngoing quality audits, feedback and growth pathways"
+    }
+   ]
+  },
+  {
+   "kind": "related",
+   "title": "Smart Living Insights and Innovations"
+  },
+  {
+   "kind": "cta",
+   "title": "Apply for Install Pros® Certified today.",
+   "text": "Ready to raise your game and join a community that values proper work?"
+  }
+ ]
+}

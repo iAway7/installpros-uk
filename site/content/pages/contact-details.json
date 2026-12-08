@@ -1,0 +1,18 @@
+{
+ "slug": "contact-details",
+ "path": "/contact-details/",
+ "wpTitle": "Contact Details",
+ "seo": {
+  "title": "Contact Details | Install Pros®",
+  "description": ""
+ },
+ "disclaimer": false,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Let's Get Started",
+   "eyebrow": "",
+   "note": "1 of 4"
+  }
+ ]
+}

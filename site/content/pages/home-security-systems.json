@@ -1,0 +1,129 @@
+{
+ "slug": "home-security-systems",
+ "path": "/home-security-systems/",
+ "wpTitle": "Home Security Systems",
+ "seo": {
+  "title": "Smart Home Security CCTV | Smart Residential Security Systems",
+  "description": "Protect your home with smart security system & CCTV installation. Cameras, alarms, and automation. Installed by trusted professionals across the UK."
+ },
+ "disclaimer": true,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "CCTV & Alarm Systems For Your Home",
+   "eyebrow": "",
+   "note": "Home Security System Installations"
+  },
+  {
+   "kind": "cards",
+   "title": "Your Complete CCTV & Security System Solution",
+   "subtitle": "Residential Installs Available across the UK.",
+   "items": [
+    {
+     "title": "Bespoke Systems",
+     "text": "No matter the size or scope of the project, we'll make sure your property is locked down."
+    },
+    {
+     "title": "Discreet Installs",
+     "text": "With every corner covered, thieves won't know when they are being watched."
+    },
+    {
+     "title": "24/7 Support",
+     "text": "We provide 24/7 support. You can rest easy knowing your property is always been looked after."
+    }
+   ]
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "CCTV Security Installations",
+   "title": "High Quality CCTV for your home.",
+   "text": "Our highly skilled CCTV installation engineers and technicians provide a premium service, offering HD or IP 1080p systems with advanced monitoring features to deliver the clearest possible image, customised to your security needs, budget, and the specific demands of your property."
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "Intruder Alarms & Monitoring",
+   "title": "Security Monitoring & Deterrents",
+   "text": "Count on our extensive UK-wide expertise for smooth monitoring and intruder alarm installations, ensuring homes across the United Kingdom stay secure and well-protected."
+  },
+  {
+   "kind": "reviews",
+   "title": "Top-Rated by Our Clients"
+  },
+  {
+   "kind": "prose",
+   "title": "Professional Installation Services",
+   "subtitle": "",
+   "paragraphs": [
+    "We use all-metal mounts, ensuring top-quality installations."
+   ],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "Customised Setup",
+     "text": "We customise installations for Residential, and Commercial Properites"
+    },
+    {
+     "title": "Complete Installation",
+     "text": "We handle everything, supply, positioning, mounting, cabling, monitoring setup and turn your property into Fort Knox."
+    },
+    {
+     "title": "Quick Install: Within 7 Days",
+     "text": "We quote, supply and install your security system usually within 7 days."
+    },
+    {
+     "title": "UK-wide Coverage",
+     "text": "Our services are available across UK, ensuring you get expert security system installation no matter where you are located."
+    }
+   ]
+  },
+  {
+   "kind": "coverage",
+   "title": "Your Trusted Security System Installer Across UK",
+   "text": "Trust our comprehensive UK-wide knowledge to deliver seamless security system installations, connecting homes and businesses across the United Kingdom with reliable and effective protection."
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "What is the difference between a wired and a wireless home security system?",
+     "a": "A wired home security system uses physical cables to connect the cameras, sensors, and control panel. It is often best for new builds or properties undergoing renovation where cables can be installed discreetly. A wireless system uses Wi-Fi or radio signals to communicate between components, making it quicker to install with minimal disruption. Wireless systems are ideal for existing homes or rental properties and are easier to expand or move if needed."
+    },
+    {
+     "q": "How many security cameras do I need for my home?",
+     "a": "The number of cameras you need depends on the size and layout of your home. Most homeowners start by covering key entry points such as the front door, back door, and driveway. Internal cameras may be added in hallways or living areas. Smaller homes often use two to four cameras, while larger properties may require more to ensure full coverage."
+    },
+    {
+     "q": "Can I access my home security system remotely?",
+     "a": "Yes, all of our systems come with remote access as standard. You can use a mobile app or online dashboard to view live footage, receive motion alerts, and control your system from anywhere. This allows you to check in on your home whether you are out at work, on holiday, or simply away for the day."
+    },
+    {
+     "q": "What happens if there is a power cut?",
+     "a": "Our systems include a battery backup that keeps your home protected during a power outage. Wireless systems can also continue to send alerts via mobile networks, so you stay informed even if your internet connection is interrupted."
+    },
+    {
+     "q": "How often should I service my home security system?",
+     "a": "We recommend having your system serviced once a year. This helps ensure all components are working correctly, batteries are charged, and software is up to date. A regular service can catch issues early and give you confidence that your system is always ready when you need it."
+    },
+    {
+     "q": "Can my home security system work with other smart home devices?",
+     "a": "Yes, many of our systems are compatible with smart home technology. You can connect your system with devices like smart lights, smart locks, thermostats, and voice assistants. This allows you to create custom routines and control your security as part of a connected home setup."
+    }
+   ]
+  },
+  {
+   "kind": "related",
+   "title": "Smart Living Insights and Innovations"
+  },
+  {
+   "kind": "cta",
+   "title": "Ready To Get Your CCTV Installed?",
+   "text": "Get in touch for a free consultation with our knowledgeable team!"
+  }
+ ]
+}

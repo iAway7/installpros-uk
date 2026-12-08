@@ -1,0 +1,139 @@
+{
+ "slug": "home",
+ "path": "/",
+ "wpTitle": "All-in-One Installation Services",
+ "seo": {
+  "title": "Smart Home & Business Installation Services | Install Pros ®",
+  "description": "Professional smart home and business installation services across the UK. Trusted installers for security, automation, networks, and more."
+ },
+ "disclaimer": false,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Nationwide Starlink Installers & Network Specialists",
+   "eyebrow": "When Quality Matters, Choose Install Pros®.",
+   "note": "Expert Knowledge. Quality Installations. Outstanding 24/7 Service"
+  },
+  {
+   "kind": "reviews",
+   "title": "Top-rated by our clients"
+  },
+  {
+   "kind": "prose",
+   "title": "Future Proofing Every Home",
+   "subtitle": "Elevate comfort, security, and efficiency with our professional installation services.",
+   "paragraphs": [],
+   "list": [
+    "Get superfast internet anywhere in the country",
+    "Speeds between 100-450mbps",
+    "Supply & Install within 7 days*",
+    "Dedicated Aftercare & Support",
+    "Whole home WiFi solution",
+    "Mesh System & WiFi Booster installation",
+    "Home Network Cabling Services",
+    "Smart Home Integration Network",
+    "Smart doorbells with video monitoring",
+    "Security cameras (indoor/outdoor with remote access)",
+    "Smart locks with keyless entry",
+    "Alarm systems with real-time alerts",
+    "Smart Home Installation Services",
+    "Smart Lighting Installation",
+    "Whole-Home Audio System Setup",
+    "Automated Blinds and Shades Setup"
+   ]
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "Accessories",
+   "title": "Essential Starlink Gear for Optimal Performance",
+   "text": "Get everything you need for the best experience, all at a price that saves you money. Simply share some property images and we'll do the rest!"
+  },
+  {
+   "kind": "prose",
+   "title": "Real-World Transformations",
+   "subtitle": "See how our expert installation and automation services have improved homes and businesses across the UK.",
+   "paragraphs": [
+    "Our Success Stories"
+   ],
+   "list": []
+  },
+  {
+   "kind": "prose",
+   "title": "See How We’ve Made a Difference",
+   "subtitle": "",
+   "paragraphs": [
+    "Testimonials",
+    "See why our clients trust us for seamless installations and smart home solutions. Read real reviews from satisfied customers who’ve experienced our expert service firsthand."
+   ],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "How It Works",
+   "subtitle": "Residential, Commercial, Marine, and Mobile Installations.",
+   "items": [
+    {
+     "title": "Provide Your Details",
+     "text": "Fill out your contact information and send images of your property to help us assess your needs."
+    },
+    {
+     "title": "Get Your Quote",
+     "text": "Receive a personalised quote based on your property details and installation requirements."
+    },
+    {
+     "title": "Schedule Your Installation",
+     "text": "Choose a convenient date for our expert team to complete the installation."
+    }
+   ]
+  },
+  {
+   "kind": "prose",
+   "title": "Your Complete Starlink Solution",
+   "subtitle": "",
+   "paragraphs": [
+    "Next-Day Delivery, Expert Installation, and the Best Prices on Starlink in UK"
+   ],
+   "list": []
+  },
+  {
+   "kind": "coverage",
+   "title": "Your Trusted Installation Pros Across the UK",
+   "text": "Count on our UK-wide expertise for seamless installation services, connecting homes and businesses across the United Kingdom with reliable internet."
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "What services does Install Pros® offer?",
+     "a": "We specialise in expert installations for both Starlink internet systems and home automation solutions. Whether you need high-speed internet, smart lighting, security systems, or full home integration, we’ve got you covered."
+    },
+    {
+     "q": "How long does a typical installation take?",
+     "a": "Installation times vary based on the complexity of the project. Starlink setups usually take a few hours, while full home automation can take a day or more, depending on your requirements. We'll provide an estimated timeline during the consultation."
+    },
+    {
+     "q": "Do I need to buy the equipment through you?",
+     "a": "While we offer next-day delivery on equipment, you’re free to use your own devices. Our team will still provide expert installation services, regardless of where the equipment was purchased."
+    },
+    {
+     "q": "Can I control my home automation system remotely?",
+     "a": "Yes! We set up systems that you can control via smartphone apps or voice assistants like Alexa and Google Assistant, allowing you to manage your home from anywhere."
+    },
+    {
+     "q": "Do you offer services for commercial properties?",
+     "a": "Absolutely! We provide smart automation solutions for both residential and commercial properties, including offices, retail spaces, and yachts."
+    },
+    {
+     "q": "What areas do you cover?",
+     "a": "We provide installation services across the entire UK. Whether you’re in a major city or a remote location, our team is ready to assist."
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "title": "Ready to Set Up Your Installation?",
+   "text": "Get in touch for a free consultation with our knowledgeable team!"
+  }
+ ]
+}

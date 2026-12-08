@@ -1,0 +1,136 @@
+{
+ "slug": "rural-broadband-installation",
+ "path": "/rural-broadband-installation/",
+ "wpTitle": "Rural Broadband Installation",
+ "seo": {
+  "title": "Rural Broadband Installation | Rural Satellite Broadband",
+  "description": "Get connected in rural locations with expert satellite broadband installation across the UK. Fast, reliable service for rural homes and remote businesses."
+ },
+ "disclaimer": true,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Satellite Broadband For Rural Areas",
+   "eyebrow": "",
+   "note": "Rural Broadband Installation"
+  },
+  {
+   "kind": "cards",
+   "title": "Your Complete Rural Broadband Solution",
+   "subtitle": "Residential & Commercial, Rural Broadband Installs Available.",
+   "items": [
+    {
+     "title": "One-Stop Shop",
+     "text": "We provide everything you need to get online fast, from advice, to purchasing your kit to our professional installations."
+    },
+    {
+     "title": "Transparent Pricing",
+     "text": "Following a virtual or physical survey we'll quote the job same day, providing you with fair and transparent installation rates."
+    },
+    {
+     "title": "24/7 Support",
+     "text": "We provide 24/7 support. You will always get through to a human and we will have you back up and running in no time."
+    }
+   ]
+  },
+  {
+   "kind": "reviews",
+   "title": "Top-Rated by Our Clients"
+  },
+  {
+   "kind": "prose",
+   "title": "Which rural broadband is the best?",
+   "subtitle": "There are only two providers worth mentioning.",
+   "paragraphs": [
+    "The current heavyweight champion in satellite broadband, Starlink has changed the game when it comes to super fast satellite internet.",
+    "Project Kuiper is soon to be launched as the primary competitor to Starlink. Developed my Amazon, it intends to provide super fast satellite broadband."
+   ],
+   "list": []
+  },
+  {
+   "kind": "prose",
+   "title": "Professional Rural Broadband Installation Services",
+   "subtitle": "",
+   "paragraphs": [
+    "We use all-metal mounts, ensuring top-quality installations."
+   ],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "Customised Setup",
+     "text": "We customise installations for Residential, Commercial, Marine, and Mobile needs."
+    },
+    {
+     "title": "Complete Installation",
+     "text": "We handle everything, supply, mounting, cabling, router setup and whole home wifi solutions."
+    },
+    {
+     "title": "Quick Install: Within 7 Days",
+     "text": "We supply and install your satellite system typically within 7 days. Installations can take 2-5 hours and we'll make sure all devices are connected!"
+    },
+    {
+     "title": "UK-wide Coverage",
+     "text": "Our services are available across UK, ensuring you get expert satellite internet installation no matter where you are located."
+    }
+   ]
+  },
+  {
+   "kind": "coverage",
+   "title": "Your Trusted Rural Broadband Installer Across UK",
+   "text": "Rely on our extensive UK-wide expertise for effortless rural installation services, linking residences and businesses throughout the United Kingdom with dependable internet connectivity."
+  },
+  {
+   "kind": "prose",
+   "title": "Rural Broadband Installation",
+   "subtitle": "",
+   "paragraphs": [
+    "If you live in a rural or remote area, getting fast, reliable internet doesn’t have to be a struggle. Our rural broadband installation service brings high-speed connectivity to homes, farms, and businesses where traditional fibre or cable lines aren’t available. Using the latest satellite and fixed wireless technology, we provide custom installations that overcome common rural challenges such as poor infrastructure, long distances, and difficult terrain. Whether you need broadband for video calls, streaming, online learning, or running your business, our expert engineers ensure you get the best possible speeds and coverage. With professional setup, transparent pricing, and UK-wide service, we make rural broadband simple, effective, and future-ready."
+   ],
+   "list": []
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "What is rural broadband, and how is it different from standard broadband?",
+     "a": "Rural broadband refers to methods of delivering internet access in remote or low-population areas where traditional wired infrastructure (e.g. fibre, cable) is not viable or cost-effective. Rural broadband often uses satellite, fixed wireless radio, or cellular (4G/5G) to bridge the “last mile” connectivity gap."
+    },
+    {
+     "q": "How long does the installation take?",
+     "a": "A typical installation takes 2 to 5 hours, depending on site complexity. After installation, the system may require up to 12 hours for alignment, software updates, and calibration before achieving full performance."
+    },
+    {
+     "q": "Is rural broadband suitable for different environments (homes, farms, businesses)?",
+     "a": "Absolutely. We design installations tailored to residential homes, farms, commercial sites, and even mobile or off-grid properties. Our team ensures the system is optimized for your specific environment and usage needs."
+    },
+    {
+     "q": "What kind of support do you offer?",
+     "a": "We provide ongoing support, monitoring, and troubleshooting. You’ll always be able to reach a real person when needed. Should any faults or performance issues arise, we’ll assist you to get back online quickly."
+    },
+    {
+     "q": "What speeds can I expect in rural areas?",
+     "a": "Speeds vary with the technology and conditions, but modern satellite or fixed wireless solutions routinely deliver 100 Mbps and above under good conditions. After installation, we aim to reach the best possible speeds by optimising alignment, reducing interference, and deploying proper hardware."
+    },
+    {
+     "q": "How do I get started?",
+     "a": "Contact us for a free quote. We can conduct a virtual or in-person site survey, discuss your needs and location, and provide a detailed quote suited to your situation."
+    }
+   ]
+  },
+  {
+   "kind": "related",
+   "title": "Smart Living Insights and Innovations"
+  },
+  {
+   "kind": "cta",
+   "title": "Ready To Get Your Starlink Installed?",
+   "text": "Get in touch for a free consultation with our knowledgeable team!"
+  }
+ ]
+}

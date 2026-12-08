@@ -1,0 +1,127 @@
+{
+ "slug": "satellite-broadband",
+ "path": "/satellite-broadband/",
+ "wpTitle": "Satellite Broadband",
+ "seo": {
+  "title": "Satellite Broadband Installation UK | Satellite Broadband Installers",
+  "description": "Get connected anywhere with expert satellite broadband installation in the UK. Fast, reliable service for rural homes and remote businesses."
+ },
+ "disclaimer": true,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Get Super Fast Internet From Space",
+   "eyebrow": "",
+   "note": "Satellite Broadband Installations"
+  },
+  {
+   "kind": "cards",
+   "title": "Your Complete Satellite Broadband Solution",
+   "subtitle": "Residential, Commercial, Marine, and Mobile Installs Available.",
+   "items": [
+    {
+     "title": "One-Stop Shop",
+     "text": "We provide everything you need to get online fast, from advice, to purchasing your kit to our professional installations."
+    },
+    {
+     "title": "Transparent Pricing",
+     "text": "Following a virtual or physical survey we'll quote the job same day, providing you with fair and transparent installation rates."
+    },
+    {
+     "title": "24/7 Support",
+     "text": "We provide 24/7 support. You will always get through to a human and we will have you back up and running in no time."
+    }
+   ]
+  },
+  {
+   "kind": "reviews",
+   "title": "Top-Rated by Our Clients"
+  },
+  {
+   "kind": "prose",
+   "title": "Which satellite broadband is the best?",
+   "subtitle": "There are only two providers worth mentioning.",
+   "paragraphs": [
+    "The current heavyweight champion in satellite broadband, Starlink has changed the game when it comes to super fast satellite internet.",
+    "Project Kuiper is soon to be launched as the primary competitor to Starlink. Developed my Amazon, it intends to provide super fast satellite broadband."
+   ],
+   "list": []
+  },
+  {
+   "kind": "prose",
+   "title": "Professional Installation Services",
+   "subtitle": "",
+   "paragraphs": [
+    "We use all-metal mounts, ensuring top-quality installations."
+   ],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "Customised Setup",
+     "text": "We customise installations for Residential, Commercial, Marine, and Mobile needs."
+    },
+    {
+     "title": "Complete Installation",
+     "text": "We handle everything, supply, mounting, cabling, router setup and whole home wifi solutions."
+    },
+    {
+     "title": "Quick Install: Within 7 Days",
+     "text": "We supply and install your satellite system typically within 7 days. Installations can take 2-5 hours and we'll make sure all devices are connected!"
+    },
+    {
+     "title": "UK-wide Coverage",
+     "text": "Our services are available across UK, ensuring you get expert satellite internet installation no matter where you are located."
+    }
+   ]
+  },
+  {
+   "kind": "coverage",
+   "title": "Your Trusted Satellite Broadband Installer Across UK",
+   "text": "Rely on our extensive UK-wide expertise for effortless satellite installation services, linking residences and businesses throughout the United Kingdom with dependable internet connectivity."
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "Is it easy to install Starlink?",
+     "a": "Starlink, initially marketed as a DIY installation, now demands expertise for optimal performance. Many aren’t aware that additional equipment such as ethernet adaptors, longer cables, mesh systems, and suitable mounts might be necessary to maximise speeds and ensure the longevity of the installation, thus protecting your monthly subscription. Our skilled engineers will meticulously choose the ideal spot on your house for the setup, emphasising a careful, discreet, and tidy installation to seamlessly blend with your home. As a result, many of our customers experience speeds in excess of 200 Mbps, showcasing the effectiveness of a professionally managed installation."
+    },
+    {
+     "q": "How much does Starlink installation cost?",
+     "a": "We provide comprehensive Starlink installation services that encompass dish mounting, network cable installation, and router setup. Please note that troubleshooting any network-related issues specific to your home or business may incur an additional fee."
+    },
+    {
+     "q": "How long does it take to install Starlink?",
+     "a": "The installation process typically takes approximately 2-5 hours, with the duration varying based on your specific home setup. After the installation is complete, it's important to note that it may take up to a full 12 hours for the Starlink system to achieve optimal performance. During this time, the system undergoes several essential tasks, including downloading the latest drivers, scanning and mapping the satellites in proximity to the dish, and calculating the optimal positions for communication with the various satellites overhead. This waiting period ensures the best possible performance for your Starlink connection."
+    },
+    {
+     "q": "Does Starlink come with a router?",
+     "a": "Your Starlink Kit arrives complete with all the essentials required to get you online within minutes. This comprehensive kit includes your Starlink equipment, a WiFi router, all necessary cables, and a base, ensuring a hassle-free setup process."
+    },
+    {
+     "q": "What additional equipment do I need, and why?",
+     "a": "To enhance your Starlink experience, we provide the Deco M4 and Deco X55 Mesh Systems for extended Wi-Fi coverage. Additionally, our installations use all-metal mounts for durability and reliability, especially in challenging environments."
+    },
+    {
+     "q": "Do you offer installations for different environments?",
+     "a": "Absolutely! We specialize in tailored installations for Residential, Commercial, Marine, and Mobile setups, ensuring your Starlink system is optimized for your specific needs and environment."
+    }
+   ]
+  },
+  {
+   "kind": "related",
+   "title": "Smart Living Insights and Innovations"
+  },
+  {
+   "kind": "cta",
+   "title": "Ready To Get Your Starlink Installed?",
+   "text": "Get in touch for a free consultation with our knowledgeable team!"
+  }
+ ]
+}

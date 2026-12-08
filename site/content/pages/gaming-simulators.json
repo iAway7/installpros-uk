@@ -1,0 +1,139 @@
+{
+ "slug": "gaming-simulators",
+ "path": "/gaming-simulators/",
+ "wpTitle": "Gaming Simulators",
+ "seo": {
+  "title": "Gaming Simulator Installs | Golf Simulators & More",
+  "description": "Residential & Commercial racing and golf simulator installation services across the UK. Trusted installers and expert aftercare and support."
+ },
+ "disclaimer": false,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Nationwide Gaming Simulator Installers",
+   "eyebrow": "Home & Commercial Gaming Simulators",
+   "note": "Practice made perfect with a gaming simulator that lets you train whenever you want, whatever the weather."
+  },
+  {
+   "kind": "reviews",
+   "title": "Top-rated by our clients"
+  },
+  {
+   "kind": "prose",
+   "title": "Professional Simulator Installations",
+   "subtitle": "From racing and golf to multi-game and custom commercial setups, we deliver high-quality simulators tailored to any space.",
+   "paragraphs": [],
+   "list": [
+    "Realistic driving experience for skill building",
+    "Safe environment to practise without risk",
+    "Cost-effective alternative to real track time",
+    "Fully customisable setup for comfort and performance",
+    "Year round practice regardless of weather",
+    "Accurate swing analysis to improve technique",
+    "Play world class courses from home",
+    "Fun, immersive setup for solo or group sessions",
+    "Wide variety of activities in one immersive setup",
+    "Great for all ages! Go hunting, score goals & more",
+    "Helps build coordination, accuracy, and reaction skills",
+    "Ideal for family fun, parties, and entertaining guests",
+    "Custom built to fit your venue and audience",
+    "Proven attraction that boosts footfall",
+    "Strong revenue via pay-to-play and events",
+    "Low maintenance setup with pro support"
+   ]
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "Accessories",
+   "title": "Essential upgrades to get the most out of your gaming simulator.",
+   "text": "Get everything you need for the best experience, all at a price that saves you money in the long run."
+  },
+  {
+   "kind": "prose",
+   "title": "Real-World Transformations",
+   "subtitle": "See how our expert installation and automation services have improved homes and businesses across the UK.",
+   "paragraphs": [
+    "Our Success Stories"
+   ],
+   "list": []
+  },
+  {
+   "kind": "prose",
+   "title": "See How We’ve Made a Difference",
+   "subtitle": "",
+   "paragraphs": [
+    "Testimonials",
+    "See why our clients trust us for seamless simulator installations and smart home solutions. Read real reviews from satisfied customers who’ve experienced our expert service firsthand."
+   ],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "How It Works",
+   "subtitle": "Residential, Commercial, Marine, and Mobile Installations.",
+   "items": [
+    {
+     "title": "Provide Your Details",
+     "text": "Fill out your contact information and send images of your space to help us assess your needs."
+    },
+    {
+     "title": "Get Your Quote",
+     "text": "Receive a personalised quote based on your preferences and installation requirements."
+    },
+    {
+     "title": "Schedule Your Installation",
+     "text": "Choose a convenient date for our expert team to complete the installation."
+    }
+   ]
+  },
+  {
+   "kind": "prose",
+   "title": "Multi Game Simulators",
+   "subtitle": "",
+   "paragraphs": [
+    "Go beyond golf simulators with sports for the whole family!"
+   ],
+   "list": []
+  },
+  {
+   "kind": "coverage",
+   "title": "Your Trusted Installation Pros Across the UK",
+   "text": "Rely on our UK wide expertise for seamless simulator installations, delivering high-quality setups for homes and businesses across the country."
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "What types of gaming simulators do you install?",
+     "a": "We install racing, golf, multi-game simulators, and fully bespoke commercial systems for revenue-generating venues."
+    },
+    {
+     "q": "Do you handle the full installation process?",
+     "a": "Yes. We supply all the equipment and provide a complete service, including setup, calibration, optimisation, and aftercare support."
+    },
+    {
+     "q": "Can simulators be installed in small or unusual spaces?",
+     "a": "In most cases, yes. We assess the space and design a layout that fits your room, equipment needs, and user experience."
+    },
+    {
+     "q": "Do you offer commercial solutions for businesses?",
+     "a": "Absolutely. We design and install bespoke commercial simulators built to drive footfall, engagement, and consistent revenue."
+    },
+    {
+     "q": "What ongoing support do you provide?",
+     "a": "We offer maintenance, troubleshooting, upgrades, and optional service packages to keep systems running smoothly."
+    },
+    {
+     "q": "How long does installation take?",
+     "a": "Most home installations take a few hours, while larger commercial builds may take a full day to multiple depending on complexity.\n\nBespoke residential solutions where construction is required take much longer to complete."
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "title": "Ready to Set Up Your Installation?",
+   "text": "Get in touch for a free consultation with our knowledgeable team!"
+  }
+ ]
+}

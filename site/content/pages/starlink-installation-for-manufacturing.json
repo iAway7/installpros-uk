@@ -1,0 +1,136 @@
+{
+ "slug": "starlink-installation-for-manufacturing",
+ "path": "/starlink-installation-for-manufacturing/",
+ "wpTitle": "Starlink Installation for Manufacturing",
+ "seo": {
+  "title": "Starlink Installation For Manufacturing | UK Wide Installation",
+  "description": "Professional Starlink Installation for manufacturing facilities. Keep your plant floor, systems and teams connected. Installed within 7 days!"
+ },
+ "disclaimer": true,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Starlink for Manufacturing Facilities",
+   "eyebrow": "Starlink Installation For The Manufacturing Industry",
+   "note": "Supplied & installed within 7 days*"
+  },
+  {
+   "kind": "reviews",
+   "title": "Top-Rated by Our Clients"
+  },
+  {
+   "kind": "cards",
+   "title": "High-Speed Internet for Manufacturing Facilities",
+   "subtitle": "Starlink Installation For Manufacturing",
+   "items": [
+    {
+     "title": "Supply & Install",
+     "text": "We provide everything needed to get your manufacturing facility online. Expert Starlink installation, usually within 7 days."
+    },
+    {
+     "title": "Same Day Quotes",
+     "text": "Following a virtual or on-site survey, we'll provide a same-day quote with clear, transparent pricing so you can plan around your production schedule."
+    },
+    {
+     "title": "24/7 Support",
+     "text": "We offer 24/7 support, ensuring you can always reach a real person and resolve any connectivity issues quickly, so your operations stay on schedule."
+    }
+   ]
+  },
+  {
+   "kind": "prose",
+   "title": "Starlink Installation Services for Manufacturing",
+   "subtitle": "",
+   "paragraphs": [
+    "We use premium all-metal mounts for secure, durable installations designed to perform in the challenging conditions of manufacturing and industrial environments."
+   ],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "Customised Setup",
+     "text": "We design every installation around your facility, ensuring reliable connectivity across production floors, control rooms, warehousing areas, and administration offices."
+    },
+    {
+     "title": "Complete Installation",
+     "text": "We manage the entire process, from site survey and dish positioning through to cabling, router configuration, and network commissioning, ensuring your facility is fully connected without disrupting production."
+    },
+    {
+     "title": "Quick Install: Within 7 Days",
+     "text": "We supply and install your Starlink system typically within 7 days. Installations take 2-5 hours, with optimal performance up to 12 hours later."
+    },
+    {
+     "title": "UK-wide Coverage",
+     "text": "Our services are available across the UK, ensuring you get expert Starlink installation no matter where your manufacturing site is based."
+    }
+   ]
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "R1 Connectivity Schedule",
+   "title": "Manufacturing Site Connectivity Planning with Starlink",
+   "text": "We handle all planning and technical requirements to ensure your manufacturing facility has reliable, high-speed internet for production systems, SCADA, quality management, CCTV, and operational communications."
+  },
+  {
+   "kind": "coverage",
+   "title": "UK-Wide Starlink Installation for Manufacturing",
+   "text": "From single-site factories to multi-location manufacturing operations, we deliver fast, reliable Starlink installations across the UK to keep your systems, teams, and supply chain connected."
+  },
+  {
+   "kind": "prose",
+   "title": "Starlink for Manufacturing",
+   "subtitle": "",
+   "paragraphs": [
+    "We deliver high-speed Starlink internet for manufacturing facilities, ensuring reliable connectivity even at sites where traditional broadband is limited or unavailable. From planning to full installation, we provide secure setups, tidy cabling, and seamless connectivity for production management systems, SCADA, quality control platforms, CCTV, VoIP, and supply chain communications. With UK-wide coverage, same-day quotes, and installations typically within 7 days, Install Pros keeps your manufacturing operation connected, efficient, and productive."
+   ],
+   "list": []
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "Why do manufacturing facilities need reliable internet connectivity?",
+     "a": "Reliable internet supports production management systems, SCADA and automation platforms, quality control software, supply chain communications, CCTV, and remote monitoring, all of which are critical to keeping a manufacturing operation running smoothly."
+    },
+    {
+     "q": "Is Starlink suitable for large manufacturing sites or industrial estates?",
+     "a": "Yes. Starlink can be configured to support large sites with multiple buildings and areas. We assess your layout during the survey and recommend the best setup for full-site coverage."
+    },
+    {
+     "q": "Can Starlink support SCADA and industrial control systems?",
+     "a": "Yes. Starlink provides the stable, high-speed connectivity required to run SCADA systems, PLCs, remote monitoring platforms, and other industrial control applications reliably."
+    },
+    {
+     "q": "How quickly can Starlink be installed at a manufacturing facility?",
+     "a": "Most installations are completed within 7 days. We provide same-day quotes following a survey so you can plan the installation around your production schedule."
+    },
+    {
+     "q": "Will the installation cause disruption to our operations?",
+     "a": "We work carefully to minimise any disruption to your production environment, planning cabling routes and installation timing around your operational requirements."
+    },
+    {
+     "q": "Is Starlink reliable enough for business-critical manufacturing systems?",
+     "a": "Yes. Starlink delivers low-latency, high-speed internet suitable for business-critical applications. Many manufacturers also deploy it as a resilient backup connection alongside existing infrastructure."
+    },
+    {
+     "q": "Do you supply the hardware as well as carry out the installation?",
+     "a": "Yes. We provide a complete end-to-end solution including Starlink hardware, professional installation, secure mounting, network configuration, and full post-installation testing."
+    }
+   ]
+  },
+  {
+   "kind": "related",
+   "title": ""
+  },
+  {
+   "kind": "cta",
+   "title": "",
+   "text": "Get in touch for a free consultation with our knowledgeable team!"
+  }
+ ]
+}

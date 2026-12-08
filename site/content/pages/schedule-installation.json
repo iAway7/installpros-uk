@@ -1,0 +1,18 @@
+{
+ "slug": "schedule-installation",
+ "path": "/schedule-installation/",
+ "wpTitle": "Schedule Installation",
+ "seo": {
+  "title": "",
+  "description": ""
+ },
+ "disclaimer": false,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Pick Your Installation Date",
+   "eyebrow": "",
+   "note": "4 of 4"
+  }
+ ]
+}

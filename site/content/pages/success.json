@@ -1,0 +1,18 @@
+{
+ "slug": "success",
+ "path": "/success/",
+ "wpTitle": "Success",
+ "seo": {
+  "title": "",
+  "description": ""
+ },
+ "disclaimer": false,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Thank You, Application Received",
+   "eyebrow": "",
+   "note": "We've received your request and our team is reviewing the details."
+  }
+ ]
+}

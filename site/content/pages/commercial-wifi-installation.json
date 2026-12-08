@@ -1,0 +1,123 @@
+{
+ "slug": "commercial-wifi-installation",
+ "path": "/commercial-wifi-installation/",
+ "wpTitle": "Commercial Wi-Fi Installation",
+ "seo": {
+  "title": "Commercial Wi-Fi Installation | WiFi Installation For Businesses",
+  "description": "Reliable commercial Wi-Fi installation services across the UK. Wired and wireless Wi-Fi networks built for speed, security, and scalability."
+ },
+ "disclaimer": false,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Commercial Wi-Fi Installation Services",
+   "eyebrow": "Reliable High Speed Wi-Fi: Commercial Connectivity.",
+   "note": "Supplied & installed within 7 days*"
+  },
+  {
+   "kind": "reviews",
+   "title": "Top-Rated by Our Clients"
+  },
+  {
+   "kind": "cards",
+   "title": "Your Complete Wi-Fi Solution",
+   "subtitle": "Trusted by Britain's Top Firms: Commercial Wi-Fi With High Speeds",
+   "items": [
+    {
+     "title": "Supply & Install",
+     "text": "We provide everything you need to get online, from supplying the most efficient equipment to fast installation."
+    },
+    {
+     "title": "Same Day Quotes",
+     "text": "Following a virtual or physical survey we'll quote the job, and provide you with fair and transparent pricing."
+    },
+    {
+     "title": "24/7 Support",
+     "text": "We provide 24/7 support. We prioritise consistent uptime, and you will always get through to a human."
+    }
+   ]
+  },
+  {
+   "kind": "prose",
+   "title": "Professional Wi-Fi Installation Services",
+   "subtitle": "",
+   "paragraphs": [
+    "We pride ourselves on a smooth, transparent, and efficient installation process, designed to minimise disruption to your daily operations."
+   ],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "Wi-Fi Network Design & Consultation",
+     "text": "Before any equipment is installed, we create a strategic WiFi design plan. This includes a full assessment of your premises, analysing device density, identifying mission-critical applications, and planning for seamless coverage, capacity, and performance. Our goal is to ensure your network is optimised for reliability, scalability, and the unique demands of your business environment."
+    },
+    {
+     "title": "Advanced Mesh Wi-Fi Installations",
+     "text": "Say goodbye to Wi-Fi dead zones and buffering. We install commercial-grade mesh Wi-Fi systems that provide seamless, high-speed wireless coverage across your entire premises – offices, warehouses, retail spaces, and outdoor areas."
+    },
+    {
+     "title": "Failover System Installations",
+     "text": "We install intelligent automatic failover solutions. If your primary broadband connection fails, your network will instantly switch to a high-speed satellite or cellular connection, ensuring uninterrupted business operations."
+    },
+    {
+     "title": "Structured Cabling & Infrastructure",
+     "text": "Our engineers install high-quality, organised structured cabling (Cat6, Cat6a, Fibre Optic) to ensure maximum data throughput, reliability, and ease of maintenance for years to come."
+    },
+    {
+     "title": "Static IP Address Configuration",
+     "text": "For businesses requiring consistent and reliable remote access, server hosting, or specific security configurations, we provide and configure static IP addresses as part of your network setup."
+    }
+   ]
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "Accessories",
+   "title": "Essential Gear for Optimal Wi-Fi Performance",
+   "text": "Is your current WiFi network struggling to keep up with your business demands? Dead zones, slow speeds, and unreliable connections don’t just cause frustration – they disrupt workflows and impact productivity."
+  },
+  {
+   "kind": "coverage",
+   "title": "Your Trusted WiFi Installer Across UK",
+   "text": "We deliver premium commercial WiFi infrastructure tailored for businesses that demand uncompromised performance."
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "Which type of Wi-Fi setup is best for my business?",
+     "a": "The ideal Wi-Fi solution depends on your challenges, device density, coverage size, bandwidth needs, and growth plans. Dual-band or tri-band access points using the latest Wi-Fi 6 or Wi-Fi 6E standards deliver fast, reliable performance. For high capacity or dense environments, we often recommend enterprise-grade mesh or centrally managed systems."
+    },
+    {
+     "q": "Can you install Wi-Fi with minimal disruption to our daily operations?",
+     "a": "Absolutely. We carefully plan all deployments to minimise interference. Our team can work overnight, during off-peak hours, or in staged phases, ensuring your staff experience little to no downtime throughout the process."
+    },
+    {
+     "q": "How do you handle Wi-Fi deployments in multi-storey or complex office spaces?",
+     "a": "We conduct detailed wireless site surveys, including signal heat maps and interference scans, to identify optimal access point locations. Whether it’s a high-rise, segmented floor, or open-plan area, we design a tailored Wi-Fi layout that ensures seamless coverage and consistent performance."
+    },
+    {
+     "q": "Do your Wi-Fi installations comply with UK safety, regulatory, and data standards?",
+     "a": "Yes. All installations adhere strictly to UK electrical and building regulations, as well as data protection standards. We ensure safe power delivery, proper cable routing, and integration with your security protocols, whether that’s WPA3 encryption, VLAN segmentation, or guest network management."
+    },
+    {
+     "q": "Will you provide documentation and certification for the installed Wi-Fi network?",
+     "a": "Definitely. After completion, you’ll receive full documentation, including access point locations, coverage maps, user guides, and configuration details. We also supply commissioning reports and performance validation (e.g., throughput, signal strength), giving you confidence in your network’s reliability."
+    }
+   ]
+  },
+  {
+   "kind": "related",
+   "title": "Smart Living Insights and Innovations"
+  },
+  {
+   "kind": "cta",
+   "title": "Ready To Get A Professional Install?",
+   "text": "Get in touch for a free consultation with our knowledgeable team!"
+  }
+ ]
+}

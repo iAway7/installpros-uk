@@ -1,0 +1,132 @@
+{
+ "slug": "residential-starlink-installation",
+ "path": "/residential-starlink-installation/",
+ "wpTitle": "Residential Starlink Installation",
+ "seo": {
+  "title": "Starlink Installation For Homes | Starlink Installers",
+  "description": "Starlink installation for homes across the UK. Enjoy high-speed satellite internet with professional setup and support from trusted installers."
+ },
+ "disclaimer": true,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Starlink for Homes: Maximise Performance",
+   "eyebrow": "Expert Residential Starlink Installations.",
+   "note": "Supplied & installed within 7 days*"
+  },
+  {
+   "kind": "reviews",
+   "title": "Top-Rated by Our Clients"
+  },
+  {
+   "kind": "cards",
+   "title": "Starlink for Your Home",
+   "subtitle": "Professional, Safe and Optimal Performance",
+   "items": [
+    {
+     "title": "Supply & Install",
+     "text": "We provide everything you need to get online fast! Usually within seven days."
+    },
+    {
+     "title": "Same Day Quotes",
+     "text": "After a virtual or on-site survey, we'll provide a same-day Starlink install quote."
+    },
+    {
+     "title": "24/7 Support",
+     "text": "We provide 24/7 Starlink support with a human touch, for as long as you are with Starlink."
+    }
+   ]
+  },
+  {
+   "kind": "prose",
+   "title": "Professional Surveys & Starlink Installations for your Home",
+   "subtitle": "",
+   "paragraphs": [
+    "We use all-metal mounts for secure, discreet installations that last."
+   ],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "Starlink Setup",
+     "text": "Every property is different. We will provide you with a Starlink set up service that is unique to your home, focusing on performance and aesthetics."
+    },
+    {
+     "title": "Complete Starlink Installation",
+     "text": "We handle everything, Starlink mounting, cabling, and Starlink router setup. We can also help set up your account, make sure every device can connect and ensure every corner of your property is covered."
+    },
+    {
+     "title": "Quick Starlink Install: Within 7 Days",
+     "text": "We supply and install your Starlink system typically within 7 days. Installations take 2-5 hours, with optimal performance up to 12 hours later."
+    },
+    {
+     "title": "UK-wide Coverage",
+     "text": "Our services are available across UK, ensuring you get expert Starlink installation no matter where you are located."
+    }
+   ]
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "Accessories",
+   "title": "Essential Starlink Gear for Optimal Performance",
+   "text": "Get everything you need for the best Starlink experience in your home, all at a price that maximises your investment!"
+  },
+  {
+   "kind": "coverage",
+   "title": "Your Trusted Starlink Installer Across UK",
+   "text": "Rely on our extensive UK-wide expertise for effortless Starlink installation services, linking residences and businesses throughout the United Kingdom with dependable internet connectivity."
+  },
+  {
+   "kind": "prose",
+   "title": "Residential Starlink Installation Services",
+   "subtitle": "",
+   "paragraphs": [
+    "At Install Pros, we specialise in professional Residential Starlink Installation Services designed to maximise performance and reliability in your home. Our expert engineers handle everything from surveys and mounting to cabling and Starlink router setup, ensuring a tidy, discreet finish that complements your property. With UK-wide coverage, same-day quotes, and installations typically completed within 7 days, we make getting connected fast and stress-free. By choosing Install Pros, you’ll benefit from safe installation, ongoing 24/7 support, and a network that delivers consistent high speeds helping you get the very best from your Starlink system."
+   ],
+   "list": []
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "Is it easy to install Starlink?",
+     "a": "Starlink, initially marketed as a DIY installation, now demands expertise for optimal performance. Many aren’t aware that additional equipment such as ethernet adaptors, longer cables, mesh systems, and suitable mounts might be necessary to maximise speeds and ensure the longevity of the installation, thus protecting your monthly subscription. Our skilled engineers will meticulously choose the ideal spot on your house for the setup, emphasising a careful, discreet, and tidy installation to seamlessly blend with your home. As a result, many of our customers experience speeds in excess of 200 Mbps, showcasing the effectiveness of a professionally managed installation."
+    },
+    {
+     "q": "How much does Starlink installation cost?",
+     "a": "We provide comprehensive Starlink installation services for homes across the UK that encompass dish mounting, network cable installation, and router setup. Every property is different, so please provide some images and we can provide you with a quote."
+    },
+    {
+     "q": "How long does it take to install Starlink?",
+     "a": "The installation process typically takes approximately 2-5 hours, with the duration varying based on your specific home setup. After the installation is complete, it's important to note that it may take up to a full 12 hours for the Starlink system to achieve optimal performance. During this time, the system undergoes several essential tasks, including downloading the latest drivers, scanning and mapping the satellites in proximity to the dish, and calculating the optimal positions for communication with the various satellites overhead. This waiting period ensures the best possible performance for your Starlink connection."
+    },
+    {
+     "q": "Does Starlink come with a router?",
+     "a": "Your Starlink Kit arrives complete with all the essentials required to get you online within minutes. This comprehensive kit includes your Starlink equipment, a WiFi router, all necessary and cables. We provide the rest for a hassle-free setup process."
+    },
+    {
+     "q": "What additional equipment do I need, and why?",
+     "a": "To optimise your Starlink connection at home, we offer access points and mesh systems for seamless Wi-Fi coverage throughout your property. Our installations also include durable all-metal mounts, ensuring a secure and reliable setup, even in challenging weather conditions."
+    },
+    {
+     "q": "Will Starlink be suitable for my home?",
+     "a": "Starlink can be a great option for homes, especially in rural or remote areas where traditional broadband is limited. It offers high-speed internet with low latency, making it suitable for streaming, gaming, and general browsing. However, performance can vary based on your location, obstructions like trees or buildings, and network congestion. We also offer Starlink installation for property developers and new build homes."
+    }
+   ]
+  },
+  {
+   "kind": "related",
+   "title": "Residential Starlink Installations"
+  },
+  {
+   "kind": "cta",
+   "title": "Ready To Get Your Starlink Installed at your Home?",
+   "text": "Get in touch for a free consultation with our knowledgeable team!"
+  }
+ ]
+}

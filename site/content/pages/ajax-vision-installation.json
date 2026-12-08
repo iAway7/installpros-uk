@@ -1,0 +1,129 @@
+{
+ "slug": "ajax-vision-installation",
+ "path": "/ajax-vision-installation/",
+ "wpTitle": "Ajax Installation",
+ "seo": {
+  "title": "Ajax Installers | Ajax CCTV & Alarm Installation",
+  "description": "Expert AJAX alarm installers providing reliable wireless intruder protection for homes & businesses. Smart app control, rapid alerts, UK-wide. Free quote."
+ },
+ "disclaimer": true,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Ajax CCTV & Alarm Systems",
+   "eyebrow": "",
+   "note": "Ajax Installers"
+  },
+  {
+   "kind": "cards",
+   "title": "Ajax Installation For Homes & Businesses",
+   "subtitle": "Installs Available across the UK.",
+   "items": [
+    {
+     "title": "Bespoke Systems",
+     "text": "No matter the size or scope of the project, we'll make sure your property is locked down."
+    },
+    {
+     "title": "Discreet Installs",
+     "text": "With every corner covered, thieves won't know when they are being watched."
+    },
+    {
+     "title": "24/7 Support",
+     "text": "We provide 24/7 support. You can rest easy knowing your property is always been looked after."
+    }
+   ]
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "CCTV Security Installations",
+   "title": "Ajax CCTV Installation",
+   "text": "Our expert AJAX installation engineers provide a premium service, supplying and fitting the latest AJAX wireless alarm systems. Each setup includes advanced monitoring features for instant alerts and smart control, tailored to your security needs, budget, and property requirements."
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "Intruder Alarms & Monitoring",
+   "title": "Ajax Alarm Installation",
+   "text": "Count on our extensive UK-wide expertise for smooth monitoring and intruder alarm installations, ensuring homes across the United Kingdom stay secure and well-protected."
+  },
+  {
+   "kind": "reviews",
+   "title": "Top-Rated by Our Clients"
+  },
+  {
+   "kind": "prose",
+   "title": "Professional Installation Services",
+   "subtitle": "",
+   "paragraphs": [
+    "We use all-metal mounts, ensuring top-quality installations."
+   ],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "Customised Setup",
+     "text": "We customise installations for Residential, and Commercial Properites"
+    },
+    {
+     "title": "Complete Installation",
+     "text": "We handle everything, supply, positioning, mounting, cabling, monitoring setup and turn your property into Fort Knox."
+    },
+    {
+     "title": "Quick Install: Within 7 Days",
+     "text": "We quote, supply and install your security system usually within 7 days."
+    },
+    {
+     "title": "UK-wide Coverage",
+     "text": "Our services are available across UK, ensuring you get expert security system installation no matter where you are located."
+    }
+   ]
+  },
+  {
+   "kind": "coverage",
+   "title": "Your Trusted Ajax Installer Across UK",
+   "text": "Trust our comprehensive UK-wide expertise to deliver seamless AJAX alarm system installations, providing homes and businesses across the United Kingdom with reliable, advanced, and effective wireless protection."
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "What is an AJAX alarm system?",
+     "a": "AJAX is a cutting-edge wireless security system designed to protect homes and businesses from intrusion, fire, and leaks. It combines sleek design, smart sensors, and instant mobile alerts for reliable, app-controlled protection."
+    },
+    {
+     "q": "Why should I choose an AJAX alarm over a traditional system?",
+     "a": "Unlike traditional wired alarms, AJAX systems are wireless, stylish, and easy to expand. They offer smartphone control, real-time notifications, long battery life, and powerful anti-tamper protection, all without messy cabling or drilling."
+    },
+    {
+     "q": "Can I control my AJAX alarm from my phone?",
+     "a": "Yes. The free AJAX mobile app lets you arm or disarm the system, monitor alerts, view event history, and manage users from anywhere in the world."
+    },
+    {
+     "q": "Are AJAX alarms suitable for both homes and businesses?",
+     "a": "Absolutely. AJAX offers scalable solutions, from small home setups to large commercial premises so you can protect everything from a flat to a warehouse with one connected platform."
+    },
+    {
+     "q": "Do you offer professional AJAX installation across the UK?",
+     "a": "Yes. Install Pros® provides professional AJAX alarm installation and setup services across the United Kingdom. Our trained engineers ensure your system is fitted, configured, and tested to deliver seamless protection."
+    },
+    {
+     "q": "Are AJAX alarm systems pet-friendly?",
+     "a": "Yes. AJAX motion detectors can be configured to ignore pets up to a certain weight and height, reducing false alarms while maintaining full security coverage."
+    }
+   ]
+  },
+  {
+   "kind": "related",
+   "title": "Smart Living Insights and Innovations"
+  },
+  {
+   "kind": "cta",
+   "title": "Ready To Get Your CCTV Installed?",
+   "text": "Get in touch for a free consultation with our knowledgeable team!"
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "slug": "project-kuiper-installation",
+ "path": "/project-kuiper-installation/",
+ "wpTitle": "Project Kuiper Installation",
+ "seo": {
+  "title": "Project Kuiper Installation | Project Kuiper Installers UK",
+  "description": "Nationwide Project Kuiper Installation. Maximise Kuiper Satellite broadband performance and protect your properties curb appeal."
+ },
+ "disclaimer": true,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Project Kuiper Installation",
+   "eyebrow": "Get Your Kuiper Installed by a Professional.",
+   "note": "COMING SOON. REGISTER YOUR INTEREST BELOW"
+  },
+  {
+   "kind": "reviews",
+   "title": "Top-Rated by Our Clients"
+  },
+  {
+   "kind": "cards",
+   "title": "Your Complete Project Kuiper Solution",
+   "subtitle": "Residential, Commercial, Marine, and Mobile Installs Available.",
+   "items": [
+    {
+     "title": "Supply & Install",
+     "text": "We handle everything to get you connected with Project Kuiper, from sourcing your equipment to professional installation, typically completed within a week."
+    },
+    {
+     "title": "Same Day Quotes",
+     "text": "After a virtual or on-site survey, we’ll provide a same-day quote with clear and competitive project Kuiper installation pricing. We can then look to book you in."
+    },
+    {
+     "title": "24/7 Support",
+     "text": "We offer 24/7 support, ensuring you always speak to a real person & get back online quickly. Enjoy peace of mind with our optional 10-year extended warranty."
+    }
+   ]
+  },
+  {
+   "kind": "cards",
+   "title": "",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "Customised Setup",
+     "text": "We customise installations for Residential, Commercial, Marine, and Mobile needs."
+    },
+    {
+     "title": "Complete Installation",
+     "text": "We handle everything, mounting, cabling, and router setup."
+    },
+    {
+     "title": "Quick Install: Within 7 Days",
+     "text": "We supply and install your Kuiper system typically within 7 days. Installations take 2-5 hours, with optimal performance up to 12 hours later."
+    },
+    {
+     "title": "UK-wide Coverage",
+     "text": "Our services are available across UK, ensuring you get expert Kuiper installation no matter where you are located."
+    }
+   ]
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "Accessories",
+   "title": "Essential Project Kuiper Gear for Peak Performance",
+   "text": "Get everything you need for the best experience, all at a price that maximises your upgrade!"
+  },
+  {
+   "kind": "coverage",
+   "title": "Your Trusted Kuiper Installer Across UK",
+   "text": "Count on our nationwide expertise for seamless Project Kuiper installation, connecting homes and businesses across the UK with reliable internet access."
+  },
+  {
+   "kind": "prose",
+   "title": "Project Kuiper Installation Services",
+   "subtitle": "",
+   "paragraphs": [
+    "At Install Pros®, we specialise in professional satellite broadband installations, ensuring top performance, robust design, and fast connectivity – even in remote or rural areas. Whether you’re a home user, business, or live on a boat, our experienced technicians use all-metal mounts, quality cables, and compliant installation practices.\nProject Kuiper is now known as Amazon LEO, and we provide installation support for Amazon’s new low-Earth-orbit (LEO) satellite internet system as it becomes available."
+   ],
+   "list": []
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "What is Project Kuiper, and how does it compare to other satellite internet services?",
+     "a": "Project Kuiper is Amazon’s satellite internet service, designed to provide fast and reliable connectivity, even in remote areas. It aims to offer competitive speeds and lower latency compared to other satellite providers, with seamless integration into Amazon’s ecosystem."
+    },
+    {
+     "q": "What do I need to get started with Project Kuiper?",
+     "a": "To get online, you’ll need a Project Kuiper kit, which includes a satellite dish, modem, and necessary cables. We can supply the kit and handle the entire installation process for you."
+    },
+    {
+     "q": "How long does installation take, and when can I get connected?",
+     "a": "Installation is typically completed within a week of your order. The process itself usually takes a few hours, ensuring your system is optimally set up for the best performance."
+    },
+    {
+     "q": "Do you offer support if I have issues with my connection?",
+     "a": "Yes, we provide 24/7 support with real people available to help. Whether it’s troubleshooting or maintenance, we’ll have you back online as quickly as possible."
+    },
+    {
+     "q": "Is there a warranty on the equipment and installation?",
+     "a": "Yes, we provide 2 year workmanship warranty on all Kuiper installations and provide an optional 10-year extended warranty, giving you long-term peace of mind on both the equipment and our professional installation."
+    },
+    {
+     "q": "Where in the UK do you Project Kuiper provide installation services?",
+     "a": "We offer nationwide coverage, bringing Project Kuiper to homes and businesses across the UK, no matter how rural or remote your location is."
+    },
+    {
+     "q": "Has Project Kuiper been renamed to Amazon LEO?",
+     "a": "Yes. Amazon has rebranded Project Kuiper as Amazon LEO, reflecting its low-Earth-orbit satellite network. The technology and mission remain the same delivering high-speed, low-latency satellite broadband, with a clearer consumer-facing name. Install Pros® supports installations for Amazon LEO equipment."
+    }
+   ]
+  },
+  {
+   "kind": "related",
+   "title": "Smart Living Insights and Innovations"
+  },
+  {
+   "kind": "cta",
+   "title": "Be the first to find out about Project Kuiper",
+   "text": "Get the latest updates and be first on the list for an install!"
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "slug": "starlink-installation-welsh-broadband-scheme",
+ "path": "/starlink-installation-welsh-broadband-scheme/",
+ "wpTitle": "Starlink Installation Welsh Broadband Scheme",
+ "seo": {
+  "title": "Starlink Installation Welsh Broadband Scheme",
+  "description": "Starlink installation for homes & businesses across Wales. Enjoy high-speed satellite internet."
+ },
+ "disclaimer": true,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Access Broadband Cymru (ABC) Scheme",
+   "eyebrow": "Get Up to £800 Towards Your Starlink Installation in Wales",
+   "note": "Supplied & installed within 7 days*"
+  },
+  {
+   "kind": "prose",
+   "title": "What Is the Access Broadband Cymru Grant?",
+   "subtitle": "",
+   "paragraphs": [
+    "If your home or business in Wales cannot achieve broadband speeds of 30 Mbps, you may qualify for funding through the Access Broadband Cymru Grant Scheme.",
+    "Install Pros® can supply and install Starlink systems in Wales that meet the scheme requirements - helping you secure faster, reliable internet where fibre and standard broadband fall shortUp to £800 funding for homes & businessesSupport towards equipment and installation costsIf your property is eligible, the grant helps cover the cost of moving to a faster, alternative solution such as satellite broadband."
+   ],
+   "list": []
+  },
+  {
+   "kind": "reviews",
+   "title": "Top-Rated by Our Clients"
+  },
+  {
+   "kind": "cards",
+   "title": "How Install Pros® Can Help?",
+   "subtitle": "We specialise in professional Starlink installations across Wales wherever the Access Broadband Cymru Grant is available",
+   "items": [
+    {
+     "title": "Supply & Install",
+     "text": "We provide everything you need to get online fast! Usually within seven days."
+    },
+    {
+     "title": "Same Day Quote",
+     "text": "After a virtual or on-site survey, we'll provide a same-day Starlink install quote."
+    },
+    {
+     "title": "24/7 Support",
+     "text": "We provide 24/7 Starlink support with a human touch for as long as you are with Starlink."
+    }
+   ]
+  },
+  {
+   "kind": "prose",
+   "title": "Why Starlink?",
+   "subtitle": "",
+   "paragraphs": [
+    "Starlink delivers high-speed satellite broadband without the need for traditional fibre infrastructure.",
+    "It’s ideal for:Rural and hard-to-reach locationsProperties stuck below 30 MbpsBusinesses needing stable connectivityHomes relying on unreliable copper linesWith professional installation, you get the best possible signal, clean mounting, and reliable performance."
+   ],
+   "list": []
+  },
+  {
+   "kind": "prose",
+   "title": "Access Broadband Cymru (ABC) Scheme and Starlink",
+   "subtitle": "",
+   "paragraphs": [
+    "How does the Welsh Broadband Scheme work?"
+   ],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "Check Eligibilty",
+     "text": "Check your eligibility via the Welsh Government website."
+    },
+    {
+     "title": "Get Approved",
+     "text": "Receive confirmation of your provisional approval."
+    },
+    {
+     "title": "Get a Quote",
+     "text": "Contact Install Pros® for a quotation. (You can always do this first to speed up the process)"
+    },
+    {
+     "title": "Get Installed",
+     "text": "We supply an install your Starlink system usually within 7 days."
+    },
+    {
+     "title": "Submit Claim",
+     "text": "Submit your claim with the required documentation. We provide clear quotations and installation paperwork to support your application."
+    }
+   ]
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "Accessories",
+   "title": "Essential Starlink Gear for Optimal Performance",
+   "text": "Get everything you need for the best Starlink experience in your home, all at a price that maximises your ABC Claim!"
+  },
+  {
+   "kind": "coverage",
+   "title": "Your Trusted Starlink Installer In Wales",
+   "text": "Rely on our extensive UK-wide expertise for effortless Starlink installation services, linking residences and businesses throughout the United Kingdom with dependable internet connectivity."
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "Is the grant paid upfront?",
+     "a": "The scheme operates through an application and claim process. Approval must be confirmed before installation."
+    },
+    {
+     "q": "Do you apply for the grant on my behalf?",
+     "a": "Applications are made directly by the property owner or business, but we provide the documentation needed to support your claim."
+    },
+    {
+     "q": "Can I get Starlink installed at my home or business in Wales?",
+     "a": "Yes, we offer professional Starlink installation services across all of Wales, from rural farms and remote cottages to city offices in Cardiff, Swansea, and Newport. If your location suffers from poor broadband speeds, Starlink is a reliable high-speed solution."
+    },
+    {
+     "q": "Is Starlink a good option for rural Wales?",
+     "a": "Absolutely. Starlink is particularly effective in rural and hard-to-reach areas where fibre and cable broadband options are limited or unavailable. It provides fast, stable internet with low latency, making it ideal for remote homes, farms, and off-grid properties."
+    },
+    {
+     "q": "How does your installation service work in Wales?",
+     "a": "We assess your location (remotely or in-person), recommend the best dish placement for maximum sky visibility, install the equipment safely and securely, run internal cabling, and fully configure your Starlink setup. We test everything before we leave to ensure you're up and running."
+    },
+    {
+     "q": "Will Starlink work reliably in Welsh weather?",
+     "a": "Starlink equipment is designed to withstand challenging weather, including wind, rain, and snow, common in many parts of Wales. Our installations use weatherproof fittings to ensure year-round durability and performance."
+    },
+    {
+     "q": "What’s included in your Wales Starlink installation service?",
+     "a": "Our full service includes dish mounting, secure cabling, router setup, WiFi testing, and on-site guidance. We also offer support and optional add-ons such as mesh systems for larger properties or complex networks."
+    },
+    {
+     "q": "Do you offer support after installation?",
+     "a": "Yes, we provide ongoing customer support across Wales. This includes help with setup issues, WiFi optimisation, and service troubleshooting, along with optional site revisits if needed."
+    }
+   ]
+  },
+  {
+   "kind": "related",
+   "title": "Residential Starlink Installations"
+  },
+  {
+   "kind": "cta",
+   "title": "Ready To Get Your Starlink Installed at your Home?",
+   "text": "Get in touch for a free consultation with our knowledgeable team!"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "slug": "thank-you",
+ "path": "/thank-you/",
+ "wpTitle": "Thank You",
+ "seo": {
+  "title": "",
+  "description": ""
+ },
+ "disclaimer": false,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Next: Show Us the Exterior of Your Property",
+   "eyebrow": "",
+   "note": "2 of 4"
+  }
+ ]
+}

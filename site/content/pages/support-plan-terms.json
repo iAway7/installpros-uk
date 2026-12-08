@@ -1,0 +1,46 @@
+{
+ "slug": "support-plan-terms",
+ "path": "/support-plan-terms/",
+ "wpTitle": "Support Plan Terms & Conditions",
+ "seo": {
+  "title": "",
+  "description": ""
+ },
+ "disclaimer": false,
+ "sections": [
+  {
+   "kind": "prose",
+   "title": "",
+   "subtitle": "",
+   "paragraphs": [
+    "Install Pros Support Plan"
+   ],
+   "list": []
+  },
+  {
+   "kind": "cta",
+   "title": "Monthly Support Cover",
+   "text": "ADVANCED SUPPORT"
+  },
+  {
+   "kind": "prose",
+   "title": "",
+   "subtitle": "",
+   "paragraphs": [
+    "Terms and ConditionsThese Terms & Conditions apply to the Install Pros – Support Plan (“Support Plan”) provided by Install Pros® (“we”, “us”, “our”) to the customer (“you”, “your”).",
+    "By subscribing to the Support Plan, you agree to the following terms.1. Service OverviewThe Install Pros – Support Plan provides ongoing aftercare, technical support, and on-site assistance for eligible installations completed or supported by Install Pros®.",
+    "The Support Plan is offered at:£15 + VAT per month, or£150 + VAT annually (20% discount)The Support Plan is a service agreement, not an insurance policy or warranty product.2. What’s IncludedThe Support Plan includes:Unlimited workmanship guarantee on Install Pros® installationsNo call-out fees for approved service visits within scopeUnlimited UK relocation of Starlink systems (excluding additional equipment costs)Faulty equipment support for installed equipment24/7 human technical support, including remote diagnostics and guidanceAll services are subject to these Terms & Conditions and fair usage.3. Service Call-Outs & Response TimesService calls are subject to engineer availability.Where escalation is required, service visits are typically prioritised within 72 hours, with a maximum target response time of 7 days.Response times are not guaranteed and may be affected by location, weather, access, or subcontractor availability.4. Fair Usage & ScopeThe Support Plan is designed to cover normal residential and small commercial usage.",
+    "It does not include:New installations or system upgradesReplacement of customer-damaged equipmentStructural, electrical, or third-party cabling worksNon-installed or third-party equipmentActs of God, power outages, or ISP-wide service failuresInstall Pros® reserves the right to determine whether a service request falls within scope.5. Minimum Term & Cancellation5.1 Minimum TermThe Support Plan is subject to a minimum term of 7 months from the subscription start date to ensure continuity of service.5.2 Early CancellationIf you cancel the Support Plan before completing the 7-month minimum term, Install Pros® reserves the right to:Recover the cost of any service call-outs already provided, up to the average call-out cost orCharge the remaining balance required to reach the 7-month minimum term, whichever is lower.5.3 Payment Failure / Direct Debit CancellationIf a Direct Debit or recurring payment is cancelled or fails before the minimum term is completed, Install Pros® reserves the right to:Automatically bill the payment method on file, orRecover outstanding charges required to satisfy the minimum term.Failure to settle outstanding amounts may result in suspension of support services.6. Annual SubscriptionsAnnual subscriptions are paid upfront and are non-refundable, except where required by law.",
+    "Early cancellation of an annual plan does not entitle the customer to a refund for unused months.7. Relocation TermsUnlimited UK relocations apply only to systems originally installed or supported by Install Pros®.Additional equipment, mounts, cabling, or third-party works are chargeable.Relocations are subject to availability and access conditions.8. Faulty Equipment SupportInstall Pros® will assist with diagnosing and resolving faults in installed equipment.",
+    "This does not guarantee:Manufacturer warranty approvalImmediate replacementCoverage for customer misuse or accidental damageReplacement hardware, if required, may be chargeable unless otherwise agreed.9. Suspension & TerminationInstall Pros® reserves the right to suspend or terminate the Support Plan if:Payments are overdueServices are abused or misusedRequests fall consistently outside fair usage10. LiabilityInstall Pros®’ liability under the Support Plan is limited to the provision of services described herein.",
+    "We are not liable for:Loss of business or incomeIndirect or consequential lossesStarlink service outages beyond our control11. AmendmentsInstall Pros® may update these Terms & Conditions with reasonable notice. Continued use of the Support Plan constitutes acceptance of updated terms.12. Governing LawThese Terms & Conditions are governed by the laws of England and Wales.."
+   ],
+   "list": []
+  },
+  {
+   "kind": "cta",
+   "title": "Go to Chat",
+   "text": "Expected wait time: almost none"
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "slug": "starlink-support",
+ "path": "/starlink-support/",
+ "wpTitle": "Starlink Support",
+ "seo": {
+  "title": "Starlink Support | 24/7 Starlink Support UK",
+  "description": "Starlink installation for homes across the UK. Enjoy high-speed satellite internet with professional setup and support from trusted installers."
+ },
+ "disclaimer": true,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Starlink Support",
+   "eyebrow": "Enjoy Total Peace of Mind with Our Starlink Support Service",
+   "note": "24/7 Customer Service"
+  },
+  {
+   "kind": "reviews",
+   "title": "Top-Rated by Our Clients"
+  },
+  {
+   "kind": "cards",
+   "title": "The Advanced Support Plan",
+   "subtitle": "Your internet connection is the lifeline of your home or business - Starlink's lack of customer service is a huge concern when you need fast & reliable support.",
+   "items": [
+    {
+     "title": "Expert help, anytime you need it",
+     "text": "Internet issues never happen at a convenient time. That’s why we’re here 24/7 to troubleshoot problems whenever they arise."
+    },
+    {
+     "title": "One solution, no headaches",
+     "text": "Forget speaking to multiple entities. Our support package ensures you have one point of contact, whenever you need it."
+    },
+    {
+     "title": "No unexpected callout charges",
+     "text": "We prioritise your Starlinks performance. From setup to long-term care, we handle it all so you can stay connected."
+    }
+   ]
+  },
+  {
+   "kind": "prose",
+   "title": "One Plan. Total Peace of Mind.",
+   "subtitle": "",
+   "paragraphs": [
+    "We provide aftercare and support for Starlink customers."
+   ],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "Workmanship Guarantee​",
+     "text": "Every installation we carry out is backed by a workmanship guarantee, giving you confidence that the job will be done right the first time. And if something ever isn’t up to scratch, we’ll make it right - no questions asked."
+    },
+    {
+     "title": "Unlimited UK Relocations",
+     "text": "Moving home or office? No problem. We’ll relocate your Starlink system anywhere in the UK at no extra charge, keeping you connected wherever life takes you."
+    },
+    {
+     "title": "Faulty Equipment Replaced",
+     "text": "If your equipment fails, we’ll handle it for you. With our hassle-free replacement promise, you won’t be left chasing support or dealing with downtime, we’ll get you back online quickly."
+    },
+    {
+     "title": "24/7 Technical Support",
+     "text": "Whenever you need help, our expert engineers are available. Day or night, weekends or holidays, you’ll always have access to technical support that solves problems fast."
+    },
+    {
+     "title": "Zero Callout Charges",
+     "text": "Never pay for a callout charge ever again. When you subscribe to our support packages there will never be any hidden charges."
+    }
+   ]
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "Accessories",
+   "title": "Essential equipment for remote troubleshooting and diagnostics",
+   "text": "We provide pre-configured equipment that is 'plug & play' for a complete hands-off experience."
+  },
+  {
+   "kind": "coverage",
+   "title": "Your trusted Starlink support team across UK",
+   "text": "Rely on our extensive UK-wide expertise for effortless Starlink support services, helping residences and businesses throughout the United Kingdom with dependable internet connectivity."
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "How do I contact Starlink support (is there phone support)?",
+     "a": "Unfortunately Starlink do not offer phone support in the UK, the universal path is “create a ticket” in the app/portal, which you will then be lucky to get through to a human.\n\nYou can skip the queue with our managed plan, this gives you direct engineer support and rapid escalation on your behalf."
+    },
+    {
+     "q": "Can I get a static IP / do port forwarding?",
+     "a": "Quick answer: By default, Starlink uses CGNAT (no inbound traffic). A Public IPv4 option is available on Local/Global Priority plans, with reserved (but not truly static) addressing; relocations or software updates can change it. Starlink’s own routers don’t support port forwarding, you’ll need a third-party router plus the Public IPv4 option.\n\nWe set up the right plan, public IP, and router for remote access, CCTV, servers, and VPN - end-to-end."
+    },
+    {
+     "q": "My Starlink is damaged/faulty - how do replacements work?",
+     "a": "Check the Limited Warranty that applies to your kit. For damaged or faulty gear, open a support ticket with photos; if covered, Starlink sends a replacement kit.\n\nHassle-free: With our managed service, we diagnose, file the claim, and fit the replacement with no callout fees."
+    },
+    {
+     "q": "I'm moving - how do I relocate my Starlink?",
+     "a": "Update your Service Address in the account or app. Service is only guaranteed at the registered address; changing it disconnects the old one. Cross-border moves require a transfer and new account details.\n\nOur Starlink managed service includes one UK relocation - book a date, we handle address changes, hardware move, and re-optimisation."
+    },
+    {
+     "q": "Does Starlink have data caps or throttling?",
+     "a": "Residential plans are unlimited but can be deprioritised during congestion; Priority plans include a chosen data amount with the option to buy Top-Up data. Speeds aren’t guaranteed and may be reduced under congestion per the Fair Use Policy.\n\nWith our Starlink managed service we recomend the most suitable plan for your needs, monitor usage, and recommend Top-Ups only when they save you grief and money."
+    }
+   ]
+  },
+  {
+   "kind": "related",
+   "title": "Residential Starlink Installations"
+  },
+  {
+   "kind": "cta",
+   "title": "Looking for reliable Starlink support for your home or business?",
+   "text": "Get in touch for a free consultation with our knowledgeable team!"
+  }
+ ]
+}

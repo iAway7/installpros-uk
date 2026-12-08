@@ -1,0 +1,145 @@
+{
+ "slug": "starlink-installation-for-campervan",
+ "path": "/starlink-installation-for-campervan/",
+ "wpTitle": "Starlink Installation For Campervans",
+ "seo": {
+  "title": "Starlink Installation For Campervans | Starlink For Caravans",
+  "description": "Professional Starlink Installation for campervans & caravans. Maximise Starlink performance for vehicle. Installed within 7 days!"
+ },
+ "disclaimer": true,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Starlink Installation For Campervans",
+   "eyebrow": "Starlink Installation Services For Vehicles",
+   "note": "Supplied & installed within 7 days*"
+  },
+  {
+   "kind": "reviews",
+   "title": "Top-Rated by Our Clients"
+  },
+  {
+   "kind": "other",
+   "blocks": [
+    {
+     "t": "video",
+     "src": "https://youtu.be/Vcqw02BLmxo"
+    }
+   ]
+  },
+  {
+   "kind": "cards",
+   "title": "Your Complete Starlink Solution For Campervans",
+   "subtitle": "High-speed internet while traveling across the world",
+   "items": [
+    {
+     "title": "Supply & Install",
+     "text": "We provide everything needed to get new homes & property devolvement online. Expert Starlink installation usually within 7 days."
+    },
+    {
+     "title": "Same Day Quotes",
+     "text": "Following a virtual or physical survey we'll quote the job same day, providing you with fair and transparent installation rates."
+    },
+    {
+     "title": "24/7 Support",
+     "text": "We provide 24/7 support. You will always get through to a human and we will have you back up and running in no time."
+    }
+   ]
+  },
+  {
+   "kind": "prose",
+   "title": "Starlink Installation Services For Campervans",
+   "subtitle": "",
+   "paragraphs": [
+    "We use all-metal mounts, ensuring top-quality installations."
+   ],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "Customised Setup",
+     "text": "We customise installations for your new builds & ensure it suits your requirements."
+    },
+    {
+     "title": "Complete Installation",
+     "text": "We handle everything, mounting, cabling, and router setup."
+    },
+    {
+     "title": "Quick Install: Within 7 Days",
+     "text": "We supply and install your Starlink system typically within 7 days. Installations take 2-5 hours, with optimal performance up to 12 hours later."
+    },
+    {
+     "title": "UK-wide Coverage",
+     "text": "Our services are available across UK, ensuring you get expert Starlink installation no matter where you are located."
+    }
+   ]
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "Accessories",
+   "title": "Essential Starlink Gear for Optimal Performance",
+   "text": "Get everything you need for the best experience, all at a price that maximises your upgrade!"
+  },
+  {
+   "kind": "coverage",
+   "title": "Your Trusted Starlink Installer Across UK",
+   "text": "Rely on our extensive UK-wide expertise for effortless Starlink installation services, linking residences and businesses throughout the United Kingdom with dependable internet connectivity."
+  },
+  {
+   "kind": "prose",
+   "title": "Starlink For Campervans & Caravans",
+   "subtitle": "",
+   "paragraphs": [
+    "We specialise in Starlink Installation Services for Campervans & Caravans, helping you stay connected with fast, reliable internet wherever you travel. Our expert engineers design and install clean, secure, travel-ready Starlink setups tailored to your vehicle and how you use it, whether that’s weekend touring, full-time van life, or off-grid adventures. We fit discreet mounts, weatherproof cable routes, and optimise your onboard router or Wi-Fi system so you get stable high-speed connectivity at campsites, remote stopovers, and everything in between. With UK-wide coverage, same-day quotes, and installations typically within 7 days, Install Pros makes it simple to upgrade your caravan or campervan with dependable internet that works on the road."
+   ],
+   "list": []
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "What is Starlink and how does it work in a campervan or caravan?",
+     "a": "Starlink is satellite broadband that connects to SpaceX’s low-orbit satellite network. In a campervan or caravan, the dish sits outside with a clear view of the sky and links to an onboard router, giving you fast internet even where 4G/5G is weak or unavailable."
+    },
+    {
+     "q": "Do I need a specific Starlink plan for travelling?",
+     "a": "Yes, most travellers use Starlink Roam (formerly RV/Mobility). It’s designed for use away from your home address and can be paused month-to-month when you’re not touring."
+    },
+    {
+     "q": "Can I use Starlink while driving?",
+     "a": "In-motion use is supported on Roam plans, but reliability depends on your hardware and mount. Permanent flat-mount setups are best for on-the-move use, while standard dishes are typically used when parked. We’ll recommend what suits your travel style and budget."
+    },
+    {
+     "q": "Will installation damage my roof or cause leaks?",
+     "a": "No, when roof mounting, we use proper sealing methods and weatherproof cable routing designed for vehicles, keeping everything tidy and watertight. A professional fit avoids the common DIY issues."
+    },
+    {
+     "q": "How much power does Starlink use, and can it run off 12V?",
+     "a": "Yes, Starlink can be run from a campervan/caravan electrical system. You can use 230V hook-up, an inverter, or a dedicated 12V setup depending on your build. We’ll check your power layout and suggest the cleanest option."
+    },
+    {
+     "q": "Will Starlink work at campsites and in remote areas?",
+     "a": "Most of the time, yes, Starlink is ideal for rural touring. The key requirement is a clear view of the sky. Heavy tree cover, cliffs, or tight forest pitches can reduce performance."
+    },
+    {
+     "q": "Is Starlink good enough for Netflix, Zoom, and working remotely?",
+     "a": "Yes, Starlink is built for high-bandwidth use like streaming, video calls, and large downloads, even far from mobile masts. Performance varies slightly by location and obstructions, but it’s one of the most reliable off-grid options available."
+    }
+   ]
+  },
+  {
+   "kind": "related",
+   "title": "Smart Living Insights and Innovations"
+  },
+  {
+   "kind": "cta",
+   "title": "Ready To Get Your Starlink Installed?",
+   "text": "Get in touch for a free consultation with our knowledgeable team!"
+  }
+ ]
+}

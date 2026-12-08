@@ -1,0 +1,38 @@
+{
+ "slug": "starlink-survey-booking",
+ "path": "/starlink-survey-booking/",
+ "wpTitle": "Starlink Survey Booking",
+ "seo": {
+  "title": "",
+  "description": ""
+ },
+ "disclaimer": false,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Survey Payment Received.",
+   "eyebrow": "",
+   "note": "The bookings team will be in touch shortly to confirm your booking date. Please keep an eye on your WhatsApp or Email."
+  },
+  {
+   "kind": "prose",
+   "title": "Our survey process",
+   "subtitle": "",
+   "paragraphs": [
+    "What's Next?"
+   ],
+   "list": []
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "Need anything?",
+   "title": "Your Installation Coordinators",
+   "text": "With years of hands-on experience managing Starlink installs across the UK, we are here to make sure your setup goes smoothly from start to finish.\n\nWhether you have a question, need help with planning, or just want to talk through the process, we will look after you before during and after your install."
+  },
+  {
+   "kind": "cta",
+   "title": "Contact our friendly team",
+   "text": "Let us know how we can help."
+  }
+ ]
+}

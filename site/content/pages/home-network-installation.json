@@ -1,0 +1,132 @@
+{
+ "slug": "home-network-installation",
+ "path": "/home-network-installation/",
+ "wpTitle": "Home Network Installation",
+ "seo": {
+  "title": "Home Network Installation UK | Home Network Installation Services",
+  "description": "Reliable commercial network installation services for homes across the UK. Wired and wireless networks built for speed, security, and scalability."
+ },
+ "disclaimer": false,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Home Network Installation Services",
+   "eyebrow": "Reliable Home Networks",
+   "note": "Supplied & installed within 7 days*"
+  },
+  {
+   "kind": "reviews",
+   "title": "Top-Rated by Our Clients"
+  },
+  {
+   "kind": "cards",
+   "title": "Your Complete Networking Solution For Your Home",
+   "subtitle": "Trusted by homes across Britain",
+   "items": [
+    {
+     "title": "Supply & Install",
+     "text": "We provide everything you need to get online, from supplying the most efficient equipment to fast installation."
+    },
+    {
+     "title": "Same Day Quotes",
+     "text": "Following a virtual or physical survey we'll quote the job, and provide you with fair and transparent pricing."
+    },
+    {
+     "title": "24/7 Support",
+     "text": "We provide 24/7 support. We prioritise consistent uptime, and you will always get through to a human."
+    }
+   ]
+  },
+  {
+   "kind": "prose",
+   "title": "Professional Home Network Installation Services",
+   "subtitle": "",
+   "paragraphs": [
+    "We pride ourselves on a smooth, transparent, and efficient installation process, designed to minimise disruption to your daily operations."
+   ],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "Network Design & Consultation",
+     "text": "Before a single cable is laid, we map out a strategic network plan. This includes assessing your premises, understanding device density, identifying critical applications, and planning for optimal coverage and performance."
+    },
+    {
+     "title": "Advanced Mesh Wi-Fi Installations",
+     "text": "Say goodbye to Wi-Fi dead zones and buffering. We install commercial-grade mesh Wi-Fi systems that provide seamless, high-speed wireless coverage across your entire premises – offices, warehouses, retail spaces, and outdoor areas."
+    },
+    {
+     "title": "Failover System Installations",
+     "text": "We install intelligent automatic failover solutions. If your primary broadband connection fails, your network will instantly switch to a high-speed satellite or cellular connection, ensuring uninterrupted business operations."
+    },
+    {
+     "title": "Structured Cabling & Infrastructure",
+     "text": "Our engineers install high-quality, organised structured cabling (Cat6, Cat6a, Fibre Optic) to ensure maximum data throughput, reliability, and ease of maintenance for years to come."
+    },
+    {
+     "title": "Static IP Address Configuration",
+     "text": "For businesses requiring consistent and reliable remote access, server hosting, or specific security configurations, we provide and configure static IP addresses as part of your network setup."
+    }
+   ]
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "Accessories",
+   "title": "Essential Networking Gear for Optimal Performance",
+   "text": "Is your home network struggling to keep up with everyday demands? Outdated equipment, poor Wi-Fi coverage, and unreliable connections don’t just cause frustration – they interrupt streaming, video calls, online learning, and family entertainment."
+  },
+  {
+   "kind": "coverage",
+   "title": "Your Trusted Network Installer Across UK",
+   "text": "We deliver premium home networking solutions tailored specifically for households that can’t afford compromises."
+  },
+  {
+   "kind": "prose",
+   "title": "Home Network Installation Services",
+   "subtitle": "",
+   "paragraphs": [
+    "At Install Pros®, we design, install, and maintain high-performance home broadband and Wi-Fi systems for households across the UK. From satellite and rural broadband setups to whole-home Wi-Fi coverage, mesh networks, and secure routers, our experienced engineers ensure reliable connectivity, smooth streaming, and trouble-free online access. We provide full home surveys, bespoke solutions tailored to your property, and ongoing support to keep your internet running at peak performance. Enjoy seamless browsing, streaming, gaming, and smart home integration with a residential broadband solution from Install Pros®."
+   ],
+   "list": []
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "Which type of broadband is best for my home?",
+     "a": "The right setup depends on your location, property layout, and speed needs. For many rural homes, options include satellite (e.g., Starlink) for wide coverage and high speeds, fixed wireless where there’s a nearby mast with line-of-sight, or 4G/5G routers with high-gain antennas in areas with good mobile signal. We’ll survey your address and recommend the best-performing, most cost-effective option for your home."
+    },
+    {
+     "q": "Can you install broadband with minimal disruption to our household?",
+     "a": "Yes. We schedule at convenient times and work cleanly and efficiently. We plan cable routes in advance, protect surfaces, and test as we go so you’re offline for the shortest possible time. Most installs are completed within a single visit."
+    },
+    {
+     "q": "How do you handle multi-storey homes, thick walls, or outbuildings?",
+     "a": "We specialise in complex residential setups. For larger or older properties we use mesh Wi-Fi, wired access points, and where needed, external cabling or point-to-point links to outbuildings (garages, garden offices, barns). We also position equipment to overcome thick walls, long distances, and line-of-sight challenges common in rural areas."
+    },
+    {
+     "q": "Will the installation comply with UK safety and data regulations?",
+     "a": "Absolutely. All work follows UK building and electrical safety guidance. We use compliant cabling and fixtures, follow best practices for earthing, weatherproofing, and cable management, and configure secure Wi-Fi (WPA2/3), guest networks, and strong admin settings to protect your data."
+    },
+    {
+     "q": "Do you provide documentation and testing after installation?",
+     "a": "Yes. You’ll receive a simple handover pack with speed and signal test results, Wi-Fi details, network diagram (where applicable), and maintenance tips. We also offer ongoing support if you want us to monitor or optimise performance over time."
+    }
+   ]
+  },
+  {
+   "kind": "related",
+   "title": "Smart Living Insights and Innovations"
+  },
+  {
+   "kind": "cta",
+   "title": "Ready To Get A Professional Install?",
+   "text": "Get in touch for a free consultation with our knowledgeable team!"
+  }
+ ]
+}

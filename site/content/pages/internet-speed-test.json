@@ -1,0 +1,38 @@
+{
+ "slug": "internet-speed-test",
+ "path": "/internet-speed-test/",
+ "wpTitle": "Internet Speed Test",
+ "seo": {
+  "title": "",
+  "description": ""
+ },
+ "disclaimer": false,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Speed Test Comparison",
+   "eyebrow": "",
+   "note": ""
+  },
+  {
+   "kind": "prose",
+   "title": "What are you current speeds?",
+   "subtitle": "",
+   "paragraphs": [
+    "Run the speed test below to see what you're getting with your current provider.",
+    "Starlink is an unlimited & uncapped service with a goal to reach over 1gbps...that's full fibre speed!"
+   ],
+   "list": []
+  },
+  {
+   "kind": "cta",
+   "title": "Contact our friendly team",
+   "text": "Let us know how we can help."
+  },
+  {
+   "kind": "cta",
+   "title": "Ready To Get Your Starlink Installed?",
+   "text": "Get in touch for a free consultation with our knowledgeable team!"
+  }
+ ]
+}

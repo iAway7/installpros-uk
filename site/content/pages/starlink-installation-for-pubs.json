@@ -1,0 +1,136 @@
+{
+ "slug": "starlink-installation-for-pubs",
+ "path": "/starlink-installation-for-pubs/",
+ "wpTitle": "Starlink for Pubs & Bars",
+ "seo": {
+  "title": "Starlink for Pubs & Bars",
+  "description": "Professional Starlink Installation for pubs and bars. Fast, reliable internet that supports card payments, staff operations and customer Wi-Fi. Installed within 7 days!"
+ },
+ "disclaimer": true,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Starlink for Pubs & Bars",
+   "eyebrow": "Starlink Installation For Pubs & Licensed Venues",
+   "note": "Supplied & installed within 7 days*"
+  },
+  {
+   "kind": "reviews",
+   "title": "Top-Rated by Our Clients"
+  },
+  {
+   "kind": "cards",
+   "title": "High-Speed Internet for Pubs & Bars",
+   "subtitle": "Starlink Installation For Pubs",
+   "items": [
+    {
+     "title": "Supply & Install",
+     "text": "We provide everything needed to get your pub or bar connected with fast, reliable Starlink internet. Expert installation, usually within 7 days."
+    },
+    {
+     "title": "Same Day Quotes",
+     "text": "Following a virtual or on-site survey, we'll provide a same-day quote with clear, transparent pricing so you can plan your connectivity upgrade with confidence."
+    },
+    {
+     "title": "24/7 Support",
+     "text": "We offer 24/7 support, ensuring you can always speak to a real person and get back online quickly if issues arise, including during trading hours."
+    }
+   ]
+  },
+  {
+   "kind": "prose",
+   "title": "Starlink Installation Services for Pubs",
+   "subtitle": "",
+   "paragraphs": [
+    "We use premium all-metal mounts to ensure secure, weather-resistant installations built to last, whether your pub is a rural country inn or a town-centre venue."
+   ],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "Customised Setup",
+     "text": "We design each installation around your venue layout, ensuring reliable connectivity from the bar and kitchen through to back-office areas and any outdoor spaces or beer gardens."
+    },
+    {
+     "title": "Complete Installation",
+     "text": "We handle everything from site survey and dish positioning to cabling, router setup, and network configuration, so your venue is fully connected without disruption to service."
+    },
+    {
+     "title": "Quick Install: Within 7 Days",
+     "text": "We supply and install your Starlink system typically within 7 days. Installations take 2-5 hours, with optimal performance up to 12 hours later."
+    },
+    {
+     "title": "UK-wide Coverage",
+     "text": "Our services are available across the UK, ensuring you get expert Starlink installation whether your pub is in a town centre or a remote rural location."
+    }
+   ]
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "R1 Connectivity Schedule",
+   "title": "Pub Connectivity Planning with Starlink",
+   "text": "We handle all planning and technical requirements to ensure your pub or bar has reliable, high-speed internet for card payment systems, EPOS, CCTV, staff communications, and day-to-day operations."
+  },
+  {
+   "kind": "coverage",
+   "title": "UK-Wide Starlink Installation for Pubs & Bars",
+   "text": "From rural country pubs to busy town-centre bars, we deliver fast, reliable Starlink installations at licensed venues across the UK, keeping your payment systems, operations, and staff connected."
+  },
+  {
+   "kind": "prose",
+   "title": "Starlink for Pubs",
+   "subtitle": "",
+   "paragraphs": [
+    "For many pubs, particularly those in rural or semi-rural locations, a slow or unreliable internet connection is a genuine operational risk. Card payment terminals, EPOS systems, CCTV, and music licensing platforms all rely on a stable connection, and downtime costs money. Starlink solves that problem by delivering fast, reliable broadband directly via satellite, with no dependency on local infrastructure. We handle the full installation process, from site survey and dish mounting to router configuration and network testing, ensuring your venue is connected and operational without disruption to your business. With UK-wide coverage, same-day quotes, and installations typically within 7 days, Install Pros helps pub operators get the reliable connectivity their business depends on."
+   ],
+   "list": []
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "Can Starlink support our card payment terminals and EPOS system?",
+     "a": "Yes. Reliable card payment processing and EPOS performance depend on a stable internet connection. Starlink delivers the consistent, low-latency broadband needed to keep these systems running without interruption."
+    },
+    {
+     "q": "Is Starlink suitable for rural pubs with poor existing broadband?",
+     "a": "Yes. Starlink is one of the best solutions for rural pubs where traditional broadband has always been slow or unreliable. It delivers fast internet regardless of how remote your location is."
+    },
+    {
+     "q": "Can Starlink support CCTV and security systems in our venue?",
+     "a": "Absolutely. Starlink provides the stable connectivity needed to run IP CCTV cameras, alarm monitoring systems, and remote access tools reliably across your premises."
+    },
+    {
+     "q": "Will the installation disrupt our trading hours?",
+     "a": "We plan all installations to minimise disruption to your business, scheduling work around your trading schedule where possible. Most installations are completed within 2-5 hours."
+    },
+    {
+     "q": "Can Starlink handle multiple devices across a busy venue?",
+     "a": "Yes. Starlink is capable of supporting multiple simultaneous connections, making it suitable for pubs running EPOS, card readers, CCTV, music systems, and back-office operations at the same time."
+    },
+    {
+     "q": "How quickly can Starlink be installed at our pub?",
+     "a": "Most installations are completed within 7 days of survey. We provide same-day quotes so you can plan the upgrade without any unnecessary delay."
+    },
+    {
+     "q": "Do you supply the hardware as well as carry out the installation?",
+     "a": "Yes. We provide a complete end-to-end solution including all Starlink hardware, professional installation, secure mounting, network configuration, and full post-installation testing."
+    }
+   ]
+  },
+  {
+   "kind": "related",
+   "title": ""
+  },
+  {
+   "kind": "cta",
+   "title": "",
+   "text": "Get in touch for a free consultation with our knowledgeable team!"
+  }
+ ]
+}

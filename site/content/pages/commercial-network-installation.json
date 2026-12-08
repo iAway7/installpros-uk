@@ -1,0 +1,132 @@
+{
+ "slug": "commercial-network-installation",
+ "path": "/commercial-network-installation/",
+ "wpTitle": "Commercial Network Installation",
+ "seo": {
+  "title": "Commercial Network Installation UK | Network Installation Services",
+  "description": "Reliable commercial network installation services across the UK. Wired and wireless networks built for speed, security, and scalability."
+ },
+ "disclaimer": false,
+ "sections": [
+  {
+   "kind": "hero",
+   "title": "Commercial Network Installation Services",
+   "eyebrow": "Reliable Networks, Measurable Results: Commercial Connectivity.",
+   "note": "Supplied & installed within 7 days*"
+  },
+  {
+   "kind": "reviews",
+   "title": "Top-Rated by Our Clients"
+  },
+  {
+   "kind": "cards",
+   "title": "Your Complete Networking Solution",
+   "subtitle": "Trusted by Britain's Top Firms: Commercial Networks That Drive Growth",
+   "items": [
+    {
+     "title": "Supply & Install",
+     "text": "We provide everything you need to get online, from supplying the most efficient equipment to fast installation."
+    },
+    {
+     "title": "Same Day Quotes",
+     "text": "Following a virtual or physical survey we'll quote the job, and provide you with fair and transparent pricing."
+    },
+    {
+     "title": "24/7 Support",
+     "text": "We provide 24/7 support. We prioritise consistent uptime, and you will always get through to a human."
+    }
+   ]
+  },
+  {
+   "kind": "prose",
+   "title": "Professional Installation Services",
+   "subtitle": "",
+   "paragraphs": [
+    "We pride ourselves on a smooth, transparent, and efficient installation process, designed to minimise disruption to your daily operations."
+   ],
+   "list": []
+  },
+  {
+   "kind": "cards",
+   "title": "",
+   "subtitle": "",
+   "items": [
+    {
+     "title": "Network Design & Consultation",
+     "text": "Before a single cable is laid, we map out a strategic network plan. This includes assessing your premises, understanding device density, identifying critical applications, and planning for optimal coverage and performance."
+    },
+    {
+     "title": "Advanced Mesh Wi-Fi Installations",
+     "text": "Say goodbye to Wi-Fi dead zones and buffering. We install commercial-grade mesh Wi-Fi systems that provide seamless, high-speed wireless coverage across your entire premises – offices, warehouses, retail spaces, and outdoor areas."
+    },
+    {
+     "title": "Failover System Installations",
+     "text": "We install intelligent automatic failover solutions. If your primary broadband connection fails, your network will instantly switch to a high-speed satellite or cellular connection, ensuring uninterrupted business operations."
+    },
+    {
+     "title": "Structured Cabling & Infrastructure",
+     "text": "Our engineers install high-quality, organised structured cabling (Cat6, Cat6a, Fibre Optic) to ensure maximum data throughput, reliability, and ease of maintenance for years to come."
+    },
+    {
+     "title": "Static IP Address Configuration",
+     "text": "For businesses requiring consistent and reliable remote access, server hosting, or specific security configurations, we provide and configure static IP addresses as part of your network setup."
+    }
+   ]
+  },
+  {
+   "kind": "spotlight",
+   "eyebrow": "Accessories",
+   "title": "Essential Networking Gear for Optimal Performance",
+   "text": "Is your current network struggling to keep pace with your business demands? Outdated infrastructure, poor Wi-Fi coverage, and unreliable connections don't just cause frustration – they affect productivity and profitability."
+  },
+  {
+   "kind": "coverage",
+   "title": "Your Trusted Network Installer Across UK",
+   "text": "we deliver premium commercial networking infrastructure tailored specifically for businesses that can't afford compromises."
+  },
+  {
+   "kind": "prose",
+   "title": "Commercial Network Installation Services",
+   "subtitle": "",
+   "paragraphs": [
+    "At Install Pros®, we design, install and maintain high-performance network systems for businesses of all sizes across the UK. From structured cabling and fibre-optic backbone to wireless access points, POE switches, and secure VPNs, our engineers ensure minimal downtime, compliance with industry standards, and optimal performance. We provide full site surveys, bespoke solutions tailored to your needs, and scheduled maintenance plans to keep your network running at peak efficiency. Boost productivity, support expansion, and enhance security with a network solution from Install Pros®."
+   ],
+   "list": []
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs",
+   "items": [
+    {
+     "q": "Which type of network cabling is best for my business?",
+     "a": "The best cabling depends on your current network speed requirements, future growth plans, and budget. For most offices, Cat6 or Cat6a provides a good balance of speed (up to 10Gbps) and cost, while fibre optic is ideal for very high speeds or long-distance connections (e.g., between buildings). We can assess your needs and recommend the most suitable option for your business."
+    },
+    {
+     "q": "Can you install network cabling with minimal disruption to our daily operations?",
+     "a": "Yes, we offer flexible installation scheduling, including evenings and weekends, to minimise disruption. Our team conducts a site survey beforehand to plan routes and avoid sensitive areas, ensuring your business can continue operating smoothly during installation."
+    },
+    {
+     "q": "How do you handle network installations in multi-storey or complex office environments?",
+     "a": "We specialise in complex installations, including multi-floor offices and separate buildings. We use cable trays, risers, and external ducting as needed, and always comply with UK building and safety regulations. Our engineers will discuss the best approach for your specific layout during the initial assessment."
+    },
+    {
+     "q": "Will the network installation comply with UK safety and data regulations?",
+     "a": "Absolutely. All our installations adhere to UK health and safety standards, including CCA (Construction Cable Association) and BS EN 50173 regulations. We also ensure all cabling and hardware meet GDPR requirements for data security."
+    },
+    {
+     "q": "Do you provide documentation and testing certificates for the installed network?",
+     "a": "Yes, after installation, we supply full documentation, including network diagrams, cable test results, and certification. This ensures your network meets performance standards and helps with future troubleshooting or upgrades."
+    }
+   ]
+  },
+  {
+   "kind": "related",
+   "title": "Smart Living Insights and Innovations"
+  },
+  {
+   "kind": "cta",
+   "title": "Ready To Get A Professional Install?",
+   "text": "Get in touch for a free consultation with our knowledgeable team!"
+  }
+ ]
+}

@@ -1,0 +1,645 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Gutter de pagina: 16px en movil, 24px a partir de sm. No puede ir en
+   tailwind.config porque las claves de breakpoint de `container.padding` se
+   resuelven contra `container.screens`, que solo define 2xl (poner sm alli
+   caparia el contenedor a 640px entre 640 y 1200). Va aqui, despues de las
+   directivas, para ganarle por orden a la regla de la capa components.
+   El ancho de contenido en el tope es 1152px: 1200 de cap menos dos gutters. */
+@media (min-width: 640px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* Hero trust-bar marquee (mobile). Pure CSS so it renders identically on the
+   server and after hydration — no layout shift. */
+@keyframes hero-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.hero-marquee { animation: hero-marquee 22s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee { animation: none; }
+}
+
+@layer base {
+  :root {
+  /* ══════════════════════════════════════════════════════════════════════
+     TIER 1 · PRIMITIVES
+
+     Raw values with no meaning attached. Nothing in a component should ever
+     reference these directly — the semantic tokens below map them to a use.
+
+     Written as HSL triplets, not hex, because Tailwind composes them as
+     hsl(var(--token) / <alpha>) — that is what makes bg-primary/10 work.
+     One decimal place is deliberate: at zero decimals 22 of these 50 colours
+     do not round-trip back to their hex, which is why eight tokens used to
+     document a value their own HSL did not produce.
+     ══════════════════════════════════════════════════════════════════════ */
+
+  /* Neutrals — every step houses a live token */
+  --gray-50: 0 0% 94.9%;          /* #F2F2F2 */
+  --gray-100: 0 0% 92.2%;         /* #EBEBEB */
+  --gray-200: 0 0% 83.1%;         /* #D4D4D4 */
+  --gray-300: 0 0% 78.8%;         /* #C9C9C9 */
+  --gray-400: 0 0% 65.9%;         /* #A8A8A8 */
+  --gray-500: 0 0% 56.1%;         /* #8F8F8F */
+  --gray-600: 0 0% 49%;           /* #7D7D7D */
+  --gray-700: 0 0% 40%;           /* #666666 */
+  --gray-800: 0 0% 30.2%;         /* #4D4D4D */
+  --gray-900: 0 0% 9%;            /* #171717 */
+
+  /* Brand red — the funnel's primary. The admin theme uses none of it. */
+  --red-50: 7.5 57.1% 97.3%;      /* #FCF5F4 */
+  --red-100: 6 62.5% 93.7%;       /* #F9E7E5 */
+  --red-200: 4.7 70.4% 89.4%;     /* #F7D4D1 */
+  --red-300: 3.5 81% 83.5%;       /* #F7B7B3 */
+  --red-400: 0 100% 68%;          /* #FF5C5C */
+  --red-500: 0 87.8% 52%;         /* #F01919 */
+  --red-600: 0 95.1% 40%;         /* #C70505 */
+  --red-700: 0 89.9% 35.1%;       /* #AA0909 */
+  --red-800: 358 88.2% 26.7%;     /* #80080C */
+  --red-900: 355.7 83.1% 16.3%;   /* #4C070C */
+
+  /* Coral — error and the softer brand accent */
+  --coral-50: 0 57.1% 97.3%;      /* #FCF4F4 */
+  --coral-100: 5.7 67.7% 93.9%;   /* #FAE7E5 */
+  --coral-200: 3.1 73.6% 89.6%;   /* #F8D3D1 */
+  --coral-300: 1 75.9% 83.7%;     /* #F5B7B6 */
+  --coral-400: 359.4 76.2% 72%;   /* #EE8182 */
+  --coral-500: 358.1 75.1% 59%;   /* #E5484D */
+  --coral-600: 0 72% 51%;         /* #DC2828 */
+  --coral-700: 357.8 68.2% 39.4%; /* #A92025 */
+  --coral-800: 356.2 64% 29.4%;   /* #7B1B21 */
+  --coral-900: 354.2 57.8% 17.6%; /* #471318 */
+
+  /* Green — success */
+  --green-50: 144 45.5% 95.7%;    /* #EFF9F3 */
+  --green-100: 146 53.6% 89%;     /* #D4F2E1 */
+  --green-200: 145.3 58.2% 78.4%; /* #A8E8C3 */
+  --green-300: 145.3 64% 60.8%;   /* #5BDB91 */
+  --green-400: 142.1 71.2% 44.9%; /* #21C45D */
+  --green-500: 141.9 74.1% 36.3%; /* #18A14A */
+  --green-600: 142.1 71.6% 29%;   /* #157F3C */
+  --green-700: 145.2 70.4% 22.5%; /* #116233 */
+  --green-800: 148.9 66.7% 16.5%; /* #0E4629 */
+  --green-900: 151.9 59.3% 10.6%; /* #0B2B1C */
+
+  /* Amber — Vercel's ramp, with Google's review gold kept at 500 */
+  --amber-50: 38.4 100% 95.1%;    /* #FFF6E6 */
+  --amber-100: 43.9 100% 92%;     /* #FFF4D6 */
+  --amber-200: 42.9 96.1% 90%;    /* #FEF0CD */
+  --amber-300: 41.8 100% 78%;     /* #FFDD8F */
+  --amber-400: 38.1 100% 71%;     /* #FFC96B */
+  --amber-500: 44.9 96.9% 50%;    /* #FBBD04 */
+  --amber-600: 38.9 100% 57.1%;   /* #FFB224 */
+  --amber-700: 35 100% 52%;       /* #FF990A */
+  --amber-800: 30.2 100% 32%;     /* #A35200 */
+  --amber-900: 20 79.3% 17.1%;    /* #4E2009 */
+
+  /* Pure white and the funnel's cool off-white. The second is not a step of the
+     neutral ramp on purpose — it carries a 210 hue, which is what stops the
+     large secondary surfaces reading as dirty grey. */
+  --white: 0 0% 100%;             /* #FFFFFF */
+  --slate-50: 210 20% 98%;        /* #F9FAFB */
+
+  /* WhatsApp's own brand green. Not from a ramp and not themeable:
+     the recognition is the point of the button. */
+  --whatsapp-brand: 142.4 70.2% 48.6%;/* #25D366 */
+
+  /* Blue — the charts, and only the charts. shadcn's blue chart ramp
+     (Tailwind v4 blue 300/500/600/700/800), converted from oklch; every value
+     round-trips to the preset's hex. Nothing else in the system is blue. */
+  --blue-300: 210.7 100% 77.8%;   /* #8EC5FF, 1.81:1 on white */
+  --blue-500: 216.3 100% 58.4%;   /* #2B7FFF, 3.76:1 */
+  --blue-600: 221.3 97.1% 53.5%;  /* #155DFC, 5.26:1 */
+  --blue-700: 225.3 84.1% 49%;    /* #1447E6, 6.82:1 */
+  --blue-800: 226.8 76.1% 41%;  /* #193CB8, 8.84:1 */
+
+  /* Zinc — Product's neutrals. The gray ramp above is hue 0, a true grey; zinc
+     carries a faint 240 hue, which is most of what makes a dashboard read as
+     current rather than flat. Taken from shadcn's zinc preset (2026-10-05),
+     converted from oklch to the HSL this file uses so bg-x/10 keeps working;
+     every value round-trips to the preset's hex exactly. Editorial does not use
+     these — the funnel keeps its grays. Only the steps Product points at. */
+  --zinc-50: 0 0% 98%;            /* #FAFAFA */
+  --zinc-100: 240 4.8% 95.9%;     /* #F4F4F5 */
+  --zinc-200: 240 5.9% 90%;       /* #E4E4E7 */
+  --zinc-300: 240 4.9% 83.9%;     /* #D4D4D8 */
+  --zinc-500: 240 4.2% 46.3%;     /* #71717B */
+  --zinc-600: 240 5.7% 34.1%;     /* #52525C */
+  --zinc-800: 240 3.7% 15.9%;     /* #27272A */
+  --zinc-900: 240 5.9% 10%;       /* #18181B */
+  --zinc-950: 240 10% 3.9%;       /* #09090B */
+
+    --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    /* ── TIER 2 · default semantics ───────────────────────────────────────
+       What an element gets when no theme class wraps it: the auth pages and
+       the docs-site chrome. Until now this block still held the retired
+       Phase-1 palette, so the login button rendered #2463EB blue instead of
+       the brand red. The default is the brand — a theme is a deviation from
+       it, not the only place it exists. */
+    --background: var(--white);
+    --foreground: var(--gray-900);
+    --card: var(--white);
+    --card-foreground: var(--gray-900);
+    --primary: var(--red-600);
+    --primary-foreground: var(--white);
+    --secondary: var(--slate-50);
+    --secondary-foreground: var(--gray-900);
+    --muted: var(--slate-50);
+    --muted-foreground: var(--gray-700);
+    --accent: var(--red-600);
+    --accent-foreground: var(--white);
+    --success: var(--green-600);
+    --success-foreground: var(--white);
+    --destructive: var(--coral-600);
+    --destructive-foreground: var(--white);
+    /* Warning was the status with no token: 15 hand-written amber-500/600 uses
+       in the dashboard, and the pills they made measured 2.95:1 — below AA.
+       amber-800 on its own 10% tint is 4.86:1. Defined here, like error and
+       success, so a warning is the same colour in both densities. */
+    --warning: var(--amber-800);
+    --warning-foreground: var(--white);
+    --border: var(--gray-100);
+    --input: var(--gray-100);
+    --ring: var(--gray-900);
+
+    /* ── TIER 2 · data viz ────────────────────────────────────────────────
+       shadcn's blue chart ramp, slot for slot (chart-1 lightest → chart-5
+       darkest), because the data is the one place colour earns its keep on a
+       dashboard that is otherwise monochrome. (Monochrome plus one blue accent
+       was tried on 2026-10-04 and read as disabled; replaced 2026-10-05.)
+
+       How a chart uses the slots — system/chart-theme.ts holds the mapping:
+       the series the chart is about   chart-2  #2B7FFF  3.76:1
+       the context behind it           chart-1  #8EC5FF  1.81:1
+       chart-3…5                       breakdowns (by source, by status)
+       chart-accent                    the hovered point — near-black, so it
+                                       stands off the blues. Never a series
+       chart-grid                      the rules behind the data, = --border
+
+       Recorded, not hidden: chart-1 is under the 3:1 WCAG 1.4.11 asks of a
+       graphical object. Taken knowingly for the look. It only ever carries a
+       context series, which always has a legend entry and its values in the
+       tooltip, so nothing is told by that colour alone. */
+    --chart-1: var(--blue-300);
+    --chart-2: var(--blue-500);
+    --chart-3: var(--blue-600);
+    --chart-4: var(--blue-700);
+    --chart-5: var(--blue-800);
+    --chart-accent: var(--gray-900);
+    --chart-grid: var(--gray-100);
+
+
+    /* ── TIER 2 · type scale ──────────────────────────────────────────────
+       Named by the job, not the size. These are the Editorial values — the
+       funnel inherits them. .theme-product restates them denser, which is the
+       whole point: one component, two densities, no per-theme overrides of
+       Tailwind's own utilities. */
+    --text-micro: 10.5px;   /* badge */
+    --text-label: 12px;     /* button label, tab, calendar heading */
+    --text-caption: 13px;   /* helper text, small error, progress figure */
+    --text-body-sm: 14px;   /* secondary body */
+    --text-body: 16px;      /* the workhorse: labels, options, menu, modal body.
+                               Same value as --text-entry, different reason: this one
+                               is the scale step, that one is the iOS zoom floor. */
+    --text-entry: 16px;     /* form inputs. Does NOT scale with density —
+                               below 16px iOS Safari zooms the page on focus. */
+    --text-lead: 18px;      /* accordion content, modal title */
+    --text-title: 20px;     /* accordion trigger, feedback title */
+    --text-heading: 28px;   /* a page's h1 in the app. Above the reading scale,
+                               with its own leading, like text-metric. Not the
+                               funnel's display sizes — those are .h1-hero and
+                               .h2-section, and say so. */
+    --text-metric: 28px;    /* the number on a Stat. Above the reading scale,
+                               so it carries its own tight leading. It was
+                               Tailwind's text-2xl, three times, outside the
+                               scale. */
+
+
+    /* ── TIER 2 · control heights ─────────────────────────────────────────
+       The four rungs the button and input already shared, finally named. aux
+       is the odd one: not a button/input size at all, but the square auxiliary
+       control — icon button, copy, pagination — which sits between sm and the
+       default. */
+    --control-sm: 36px;
+    --control-aux: 40px;
+    --control: 48px;
+    --control-lg: 56px;
+
+
+    /* ── TIER 3 · component tokens ────────────────────────────────────────
+       Where a component's own decision differs per theme. The button shouting
+       in uppercase is a funnel choice, not a property of "button" — a lead
+       table full of shouting buttons reads as an error. */
+    /* Size joins the other three voice tokens. It was text-label, which happens
+       to be 12px in Editorial (the Figma spec) but 11px in Product, where a
+       button then sat below the body text of its own row. */
+    --button-size: 12px;
+    --button-case: uppercase;
+    --button-weight: 700;
+    --button-tracking: -0.2px;
+
+
+    /* ── TIER 2 · border widths ───────────────────────────────────────────
+       1px for cards, panels and rules, 1.5px for a text field, and 1px for
+       something you select too: it was 2px until 28 October (Gus: too
+       heavy on the option buttons), on every landing. The 1.5px was written
+       out six times by hand, so the seventh field was going to drift.
+
+       Written as border-[length:var(--x)] rather than a borderWidth key: the
+       obvious names — field, input — are already colour tokens, and Tailwind
+       would emit two rules with the same class name. */
+    --border-field: 1.5px;
+    --border-control: 1px;
+
+
+    /* ── TIER 2 · motion ──────────────────────────────────────────────────
+       quick is the one that was missing. It runs 22 of the 28 transitions in
+       the system and was only ever Tailwind's duration-200, so the design
+       system named the two durations it barely uses and not the one it does.
+
+       --ease-out is for movement. A 200ms colour fade barely shows a curve, so
+       the colour transitions deliberately go without one; anything that moves
+       or resizes takes ease-ds. */
+    /* ── TIER 2 · line-height ─────────────────────────────────────────────
+       Paired into the type tokens, so text-body is 16px/1.5 and nobody has to
+       remember the second half. 1.5 is what all 63 of them already inherited
+       from preflight, so this changes nothing on screen — it just stops the
+       line-height from being an accident of what the ancestor happened to say.
+
+       The scale tops out at 20px, i.e. it is all paragraph text, which is why
+       one value covers it. Headings above the scale keep their own tighter
+       leading, and prose overrides with leading-relaxed. */
+    --leading-body: 1.5;
+
+    /* ── TIER 2 · elevation ───────────────────────────────────────────────
+       Four layers existed already; none had a name, so a new dropdown got
+       whatever shadow its author reached for (which is how ui/select ended up
+       one step below combobox and menu).
+
+       raised  — sticky header, carousel arrows. Sits on the page.
+       popover — dropdowns and menus. NO backdrop behind them, so this is the
+                 only layer where the shadow does the separating.
+       overlay — modal and slide-over. Both cast onto bg-black/40, which is why
+                 the two disagreed for months without anyone noticing.
+
+       Resting cards keep Tailwind's shadow-sm: it is one hairline, not really
+       an elevation step. */
+    --shadow-raised: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-popover: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --shadow-overlay: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+    --motion-quick: 200ms;    /* colour and small state changes */
+    --motion-card: 450ms;     /* card hover, larger surfaces */
+    --motion-panel: 550ms;    /* accordion open and close */
+
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Respect reduced-motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Skip-link for keyboard users */
+.skip-link {
+  @apply sr-only;
+}
+.skip-link:focus {
+  @apply not-sr-only fixed left-4 top-4 z-[100] rounded-md bg-primary px-4 py-2 text-primary-foreground;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   ADMIN THEME — scoped tokens for the /dashboard app. Monochrome, homedata-
+   style: near-black primary, whisper-light borders, gray active states.
+   Status colors (success/amber/destructive) intentionally keep their hues.
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ── Focus ───────────────────────────────────────────────────────────────────
+   Two patterns, because two situations. Both were previously written out by
+   hand in eleven files, which meant a change to the focus indicator was eleven
+   edits and a hope that none were missed. Focus is accessibility, not styling:
+   a keyboard user needs the same signal on every control.
+
+   .focus-ring        soft, no offset — controls flush on a surface that already
+                      have their own border: fields, calendar cells, tabs.
+   .focus-ring-solid  solid with an offset — controls sitting ON something,
+                      where a 15% ring vanishes: a filled button, a card.
+   ──────────────────────────────────────────────────────────────────────────── */
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--selection)/0.15)];
+}
+.focus-ring-solid {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-selection focus-visible:ring-offset-2;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   FUNNEL THEME — scoped tokens for /install-quote, /starlink-installation,
+   /faqs, /same-day-quote and /upload-property-images. Every colour is a
+   token: the four reds are unified, the selection neutral is named, and
+   error/success get a single value each.
+
+   Decisions baked in (agreed 2026-07-27, promoted from staging same day):
+   · Naming stays shadcn/Tailwind — --primary IS the brand red.
+   · Body copy is weight 400 (not the DS's 300).
+   · Buttons stay 700 / UPPERCASE / radius 12px.
+   · Typography (sizes, weights, tracking) is unchanged from the original.
+   · Focus + selection are NEVER brand red — red is reserved for the primary
+     button. The selection neutral is --selection.
+   · Hero stays the dark photo.
+   ════════════════════════════════════════════════════════════════════════ */
+/* ════════════════════════════════════════════════════════════════════════
+   VOCABULARY — two words, used everywhere, meaning only these two things.
+
+   Editorial (.theme-editorial) — the marketing funnel. Roomier: 48px controls,
+   16px body. Read once, on a phone, by someone who has never seen the site.
+
+   Product (.theme-product) — the dashboard. Denser: 44px controls, 14px body.
+   Used daily by someone who knows where everything is.
+
+   They are DENSITIES, not component libraries. components/system holds one set
+   of pieces; the same <FunnelButton> is 48px inside .theme-editorial and 44px
+   inside .theme-product because the token underneath it resolves differently.
+   Adding a second copy of a component for a theme is the thing this prevents.
+
+   The folders (components/funnel, components/dashboard) are screens, not
+   themes. A screen in components/funnel happens to sit under .theme-editorial
+   today; nothing enforces that and nothing should.
+   ════════════════════════════════════════════════════════════════════════ */
+.theme-editorial {
+  /* ---- Base surfaces + text ---- */
+  --background: var(--white);
+  --foreground: var(--gray-900);            /* #171717, matches the DS --primary */
+  --card: var(--white);
+  --card-foreground: var(--gray-900);
+  --secondary: var(--slate-50);         /* #F9FAFB, cool off-white, not a pure grey */
+  --secondary-foreground: var(--gray-900);
+  --muted: var(--slate-50);
+  --muted-foreground: var(--gray-700);     /* #666666, matches the DS --secondary */
+  --border: var(--gray-100);               /* #EBEBEB */
+  --input: var(--gray-100);
+  --radius: 0.75rem;
+
+  /* ---- Brand red. The ONLY red on the page, plus two derived tints ---- */
+  --primary: var(--red-600);             /* #C70505, button fill, eyebrow labels */
+  --primary-foreground: var(--white);
+  --accent: var(--red-600);
+  --accent-foreground: var(--white);
+  --brand-hover: var(--red-700);         /* #9E0404, darkens on hover (from the DS) */
+  --brand-icon: var(--coral-500);        /* #E5484D, card icon glyphs */
+  --brand-soft: var(--red-400);         /* #FF5A5A, decorative borders/glows ONLY */
+  --brand-deep: var(--red-700);          /* #AB0909, brand red dark enough for small
+                                       text: 7.6:1 on white, where --brand-icon
+                                       only reaches 3.9:1 and fails AA. */
+
+  /* ---- Selection + focus. Deliberately neutral, never brand red ---- */
+  --selection: var(--gray-900);             /* #171717, checked, selected, focus ring.
+                                       Same value as --foreground: two near-blacks
+                                       three RGB points apart were the same colour. */
+  --selection-border: var(--gray-800);     /* #404040, input border on focus */
+  --field: var(--gray-200);                /* #D4D4D4, input/option border at rest */
+  --field-hover: var(--gray-600);          /* #737373, border on hover */
+  --ring: var(--gray-900);                  /* focus ring = selection, not red */
+
+  /* ---- Status. One value each (was 2 reds + 3 greens) ---- */
+  --error: var(--coral-600);               /* #DC2626, 4.83:1 on white ✓ AA */
+  --error-foreground: var(--white);
+  --destructive: var(--coral-600);         /* alias so shadcn primitives inherit it */
+  --destructive-foreground: var(--white);
+  --success: var(--green-600);           /* #15803D, 4.86:1 on white ✓ AA */
+  --success-foreground: var(--white);
+  --success-bright: var(--green-400);    /* #22C55E, for the dark hero only */
+
+  /* ---- Third-party brand marks ---- */
+  --gold: var(--amber-500);               /* #FBBC04, review stars */
+  --whatsapp: var(--whatsapp-brand);          /* #25D366 */
+
+  /* ---- Hero (dark) — the overlay that sits over vr-hero.webp ---- */
+  --hero-overlay: linear-gradient(to bottom, rgba(10, 25, 41, 0.6), rgba(13, 27, 42, 0.7), rgba(0, 0, 0, 0.85));
+  --hero-overlay-md: linear-gradient(to bottom, rgba(10, 25, 41, 0.55), rgba(13, 27, 42, 0.65), rgba(0, 0, 0, 0.82));
+
+  /* ---- Surface gradients (values shared with the design system) ---- */
+  --eq-img-grad: radial-gradient(90% 90% at 50% 20%, #f2f3f6, #e7e9ef);
+  --before-grad: linear-gradient(160deg, #eef0f4, #e2e5ec);
+
+  /* ---- Motion (from the DS) ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  font-family: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Headings default to 700; the type-scale classes below (.h1-hero, .h2-section)
+   override to 600 where needed, so there is no inline fontWeight anywhere. */
+.theme-editorial h1,
+.theme-editorial h2,
+.theme-editorial h3,
+.theme-editorial h4,
+.theme-editorial h5,
+.theme-editorial h6 {
+  font-weight: 700;
+}
+
+/* ---- Type scale, lifted verbatim from /install-quote ----------------------
+   These replace the 10 inline `style={{ fontWeight: 600, lineHeight: … }}`
+   objects. Same rendered values, now in one place. */
+.theme-editorial .h1-hero {
+  font-size: 2.5rem;                /* 40px */
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+@media (min-width: 768px) {
+  .theme-editorial .h1-hero { font-size: 4rem; }   /* 64px */
+}
+
+.theme-editorial .h2-section {
+  /* 32px on mobile, not 40: at 40 the section headings matched the hero H1
+     exactly and the page lost its top-level hierarchy below 768px. */
+  font-size: 2rem;                  /* 32px */
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+@media (min-width: 768px) {
+  .theme-editorial .h2-section { font-size: 3.25rem; }  /* 52px */
+}
+
+.theme-editorial .h2-form {
+  font-size: 1.5rem;                /* 24px */
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;          /* was -1px; em scales with the md: jump */
+}
+@media (min-width: 768px) {
+  .theme-editorial .h2-form { font-size: 2rem; }        /* 32px */
+}
+
+.theme-editorial .eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: hsl(var(--primary));
+}
+
+.theme-editorial .stat-xl {
+  /* Capped at 48, not 60: at 60 a four-figure price filled half a card and
+     read as shouting rather than as a number. Shared with TrackRecordSection
+     and RoadPlansSection on the vehicle page, deliberately. */
+  font-size: clamp(36px, 4.2vw, 48px);
+  font-weight: 200;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* Hero overlay — swaps to the lighter md: ramp at the same breakpoint the
+   rest of the type scale uses. */
+.theme-editorial .hero-overlay { background: var(--hero-overlay); }
+@media (min-width: 768px) {
+  .theme-editorial .hero-overlay { background: var(--hero-overlay-md); }
+}
+
+/* ---- Motion overrides — DS durations + easing, scoped to v2 ---- */
+.theme-editorial .animate-fade-in-up {
+  animation: fadeInUp 0.95s var(--ease-out) forwards;
+}
+.theme-editorial .animate-slide-up {
+  animation: slideUp 0.95s var(--ease-out) both;
+}
+.theme-editorial .animate-fade-in {
+  animation: fadeIn 0.6s var(--ease-out) forwards;
+}
+.theme-editorial .animate-accordion-down {
+  animation: accordion-down 0.55s var(--ease-out);
+}
+.theme-editorial .animate-accordion-up {
+  animation: accordion-up 0.55s var(--ease-out);
+}
+.theme-editorial ::selection {
+  background: hsl(var(--primary) / 0.65);
+  color: #fff;
+}
+
+/* Parallax only where it works. iOS Safari ignores background-attachment:fixed
+   and rescales the image, so the hero image jumps while scrolling. */
+@media (min-width: 768px) {
+  .theme-editorial [data-parallax] { background-attachment: fixed; }
+}
+
+/* Entrance + step-transition animations used across the funnel */
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+/* Above-the-fold variant of fadeInUp: same movement, no opacity.
+   Chrome does not count an element with opacity 0 as painted. Measured on
+   /install-quote, the LCP element was the hero <h1> and its fadeInUp covered
+   exactly the 752 ms of "element render delay" — the text was laid out and the
+   main thread idle, but the fade was still holding it invisible.
+   transform does not affect LCP eligibility, so the motion is kept as-is.
+   `both`, not `forwards`: the offset has to apply during animation-delay too,
+   or a delayed element sits in place and then jumps to translateY(30px). */
+.animate-slide-up {
+  animation: slideUp 0.8s ease-out both;
+}
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+/* Live step marker (thank-you page). The ring starts flush with the 26px dot
+   and only expands outward, so the marker's resting footprint matches the
+   completed step above it: the motion adds life, not size. Base opacity 0
+   means the reduced-motion rule above leaves it invisible rather than frozen
+   mid-pulse. */
+@keyframes stepHalo {
+  0%   { transform: scale(1);   opacity: 0.5; }
+  70%  { transform: scale(1.6); opacity: 0; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.step-live-ring {
+  opacity: 0;
+  animation: stepHalo 2600ms var(--ease-out) infinite;
+}
+
+.animate-delay-100 { animation-delay: 0.1s; }
+.animate-delay-200 { animation-delay: 0.2s; }
+.animate-delay-300 { animation-delay: 0.3s; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { transform: translateY(30px); }
+  to { transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInRight {
+  0% { transform: translateX(20px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideInLeft {
+  0% { transform: translateX(-20px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideOutLeft {
+  0% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(-20px); opacity: 0; }
+}
+@keyframes slideOutRight {
+  0% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(20px); opacity: 0; }
+}
+
+/* Entrance on scroll for blocks marked `data-reveal` (scroll-reveal.tsx).
+   Hidden only once that component has set html.reveal-ready, and only for
+   people who haven't asked for reduced motion, so nothing is ever stuck
+   invisible without JS. The transition sits on the shown state only, so
+   hiding is instant and only the way in animates. */
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  html.reveal-ready [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.6s var(--ease-out, ease-out),
+      transform 0.7s var(--ease-out, ease-out);
+  }
+}
