@@ -1,0 +1,32 @@
+[
+ {
+  "slug": "starlink",
+  "name": "Starlink",
+  "count": 30
+ },
+ {
+  "slug": "home-automation",
+  "name": "Home Automation",
+  "count": 13
+ },
+ {
+  "slug": "home-security",
+  "name": "Home Security",
+  "count": 11
+ },
+ {
+  "slug": "voip",
+  "name": "VoIP",
+  "count": 4
+ },
+ {
+  "slug": "project-kuiper",
+  "name": "Project Kuiper",
+  "count": 3
+ },
+ {
+  "slug": "business-security",
+  "name": "Business Security",
+  "count": 3
+ }
+]

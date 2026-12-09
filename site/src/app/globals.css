@@ -643,3 +643,112 @@
       transform 0.7s var(--ease-out, ease-out);
   }
 }
+
+/* ---- Blog ----------------------------------------------------------------
+   The post body is the WordPress HTML cut down to plain tags by
+   scripts/import-wp-posts.py, so it is styled here by element, scoped to
+   .post-body. Measure ~68 characters, 18px text from md up. */
+.theme-editorial .h1-post {
+  font-size: 2rem;                  /* 32px */
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+@media (min-width: 768px) {
+  .theme-editorial .h1-post { font-size: 3rem; }   /* 48px */
+}
+
+.post-body {
+  max-width: 68ch;
+  font-size: 17px;
+  line-height: 1.7;
+  color: hsl(var(--foreground));
+}
+@media (min-width: 768px) {
+  .post-body { font-size: var(--text-lead); }
+}
+.post-body > :first-child { margin-top: 0; }
+.post-body p,
+.post-body ul,
+.post-body ol { margin: 0 0 1.25em; }
+.post-body h2,
+.post-body h3,
+.post-body h4 {
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  text-wrap: balance;
+  scroll-margin-top: 6.5rem;        /* clears the sticky header */
+}
+.post-body h2 {
+  margin: 2.2em 0 0.6em;
+  font-size: 1.625rem;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+@media (min-width: 768px) {
+  .post-body h2 { font-size: 2rem; }
+}
+.post-body h3 {
+  margin: 1.8em 0 0.5em;
+  font-size: 1.3125rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.post-body h4 {
+  margin: 1.5em 0 0.4em;
+  font-size: 1.0625em;
+  line-height: 1.35;
+}
+.post-body ul { list-style: disc; padding-left: 1.35em; }
+.post-body ol { list-style: decimal; padding-left: 1.35em; }
+.post-body li { margin: 0.4em 0; padding-left: 0.2em; }
+.post-body li::marker { color: hsl(var(--muted-foreground)); }
+.post-body strong { font-weight: 600; }
+.post-body a {
+  color: hsl(var(--brand-deep));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.post-body a:hover { color: hsl(var(--foreground)); }
+.post-body blockquote {
+  margin: 1.75em 0;
+  border-left: 3px solid hsl(var(--primary));
+  padding-left: 1.25em;
+  color: hsl(var(--muted-foreground));
+}
+.post-body blockquote p:last-child { margin-bottom: 0; }
+.post-body figure { margin: 2em 0; }
+.post-body img { width: 100%; height: auto; border-radius: 16px; }
+.post-body .embed iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 16px;
+}
+.post-body .table-wrap {
+  margin: 1.75em 0;
+  overflow-x: auto;
+  border: 1px solid hsl(var(--border));
+  border-radius: 16px;
+}
+.post-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-body-sm);
+  line-height: 1.5;
+}
+.post-body th,
+.post-body td {
+  min-width: 8rem;
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.post-body tr:last-child > td { border-bottom: 0; }
+.post-body th,
+.post-body table:not(:has(thead)) tr:first-child > td {
+  background: hsl(var(--secondary));
+  font-weight: 600;
+}

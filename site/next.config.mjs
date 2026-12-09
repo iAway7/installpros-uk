@@ -5,6 +5,15 @@ const nextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
+  async redirects() {
+    return [
+      // WordPress paged the blog 10 at a time; the new index lists every post.
+      { source: "/blog/page/:n/", destination: "/blog/", permanent: true },
+      { source: "/category/:slug/page/:n/", destination: "/category/:slug/", permanent: true },
+      // The one Rank Math redirect on the old site.
+      { source: "/prject-kuiper-installation/", destination: "/project-kuiper-installation/", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
