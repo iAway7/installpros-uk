@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import type { Category, Post } from "@/lib/posts";
 import { formatDate } from "@/lib/posts";
 import { cn } from "@/lib/utils";
@@ -133,10 +133,10 @@ export function PostIndex({
 
 /* Article --------------------------------------------------------------- */
 
-function Toc({ post }: { post: Post }) {
+export function Toc({ items }: { items: { id: string; text: string }[] }) {
   return (
     <ol className="space-y-2.5 text-body-sm">
-      {post.toc.map((t) => (
+      {items.map((t) => (
         <li key={t.id}>
           <a href={`#${t.id}`} className="block text-muted-foreground hover:text-foreground">
             {t.text}
@@ -190,10 +190,13 @@ export function Article({ post, cats }: { post: Post; cats: Category[] }) {
         <div className={cn("grid gap-10", hasToc && "lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16")}>
           <div className="min-w-0">
             {hasToc && (
-              <details className="mb-8 rounded-2xl border border-border px-5 lg:hidden">
-                <summary className="flex h-control cursor-pointer items-center text-body font-semibold">On this page</summary>
+              <details className="group mb-8 rounded-2xl border border-border px-5 lg:hidden">
+                <summary className="flex h-control cursor-pointer list-none items-center justify-between text-body font-semibold [&::-webkit-details-marker]:hidden">
+                  On this page
+                  <ChevronDown className="h-5 w-5 shrink-0 transition-transform duration-quick group-open:rotate-180" aria-hidden />
+                </summary>
                 <div className="pb-5">
-                  <Toc post={post} />
+                  <Toc items={post.toc} />
                 </div>
               </details>
             )}
@@ -203,7 +206,7 @@ export function Article({ post, cats }: { post: Post; cats: Category[] }) {
             <aside className="hidden lg:block">
               <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto border-l border-border pl-6">
                 <p className="mb-4 text-label font-semibold uppercase tracking-[0.12em] text-foreground">On this page</p>
-                <Toc post={post} />
+                <Toc items={post.toc} />
               </div>
             </aside>
           )}

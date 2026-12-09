@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { InstallProsLogo } from "./ui/installpros-logo";
+import { notePath } from "@/lib/previous-path";
 import { NAV, SITE, TOP_LINKS, QUOTE, withSrc } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +24,7 @@ export function SiteHeader() {
   useEffect(() => {
     setOpen(null);
     setSheet(false);
+    notePath(pathname);
   }, [pathname]);
 
   useEffect(() => {

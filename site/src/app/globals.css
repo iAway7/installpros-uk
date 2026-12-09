@@ -752,3 +752,54 @@
   background: hsl(var(--secondary));
   font-weight: 600;
 }
+
+/* ---- Legal pages -------------------------------------------------------------
+   The client's legal text, word for word, from scripts/import-wp-legal.py,
+   on top of the .post-body styles. One step smaller than a blog post: people
+   come here to check a clause, not to read for pleasure. A lettered
+   sub-clause puts its letter (span.mark) in a gutter, so every line of the
+   clause starts at the same place. */
+.legal-body { font-size: var(--text-body); }
+@media (min-width: 768px) {
+  .legal-body { font-size: 17px; }
+}
+.legal-body h2 { margin-top: 2em; font-size: 1.375rem; }
+@media (min-width: 768px) {
+  .legal-body h2 { font-size: 1.625rem; }
+}
+.legal-body h3 { font-size: 1.25rem; }  /* --text-title: a clear step over h4 */
+.legal-body h4 { font-size: 1em; }
+.legal-body p { margin-bottom: 0.9em; }
+.legal-body p.sub {
+  position: relative;
+  margin-left: 1.25em;
+  padding-left: 2em;
+}
+.legal-body p.sub .mark {
+  position: absolute;
+  left: 0;
+}
+.legal-body li > p { margin: 0; }
+/* Notices ("Important:", "Two-strike rule:") get a left rule, as GOV.UK inset
+   text does; the WordPress original had one too. */
+.legal-body .callout {
+  margin: 1.5em 0;
+  padding: 1.25em 1.5em;
+  border-left: 4px solid hsl(var(--field));
+  border-radius: 0 16px 16px 0;
+  background: hsl(var(--secondary));
+}
+.legal-body .callout > :last-child { margin-bottom: 0; }
+.legal-body p.fee {
+  margin: 1.25em 0;
+  padding: 1.25em 1.5em;
+  border: 1px solid hsl(var(--border));
+  border-radius: 16px;
+  color: hsl(var(--muted-foreground));
+}
+.legal-body p.fee strong {
+  display: block;
+  font-size: 1.75em;
+  line-height: 1.2;
+  color: hsl(var(--foreground));
+}

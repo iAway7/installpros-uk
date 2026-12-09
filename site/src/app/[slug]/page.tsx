@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { allSlugs, getPage, getReviews } from "@/lib/content";
 import { allPosts, categories, getPost, quoteFor, relatedTo, type Post } from "@/lib/posts";
+import { getLegal, legalSlugs } from "@/lib/legal";
 import { SITE, withSrc } from "@/lib/site";
 import { ServicePage } from "@/components/service-page";
 import { Article, RelatedPosts } from "@/components/blog";
+import { LegalPage } from "@/components/legal-page";
 import { ClosingCta, Disclaimer } from "@/components/sections";
 
 export const dynamicParams = false;
 
-/** Pages and posts share the root, as they did in WordPress (/%postname%/). */
+/** Pages, legal pages and posts share the root, as they did in WordPress (/%postname%/). */
 export function generateStaticParams() {
-  return [...allSlugs().filter((slug) => slug !== "home"), ...allPosts().map((p) => p.slug)].map((slug) => ({ slug }));
+  return [...allSlugs().filter((slug) => slug !== "home"), ...legalSlugs(), ...allPosts().map((p) => p.slug)].map((slug) => ({ slug }));
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
@@ -21,6 +23,13 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       title: { absolute: page.seo.title || `${page.wpTitle} | Install Pros®` },
       description: page.seo.description || undefined,
       alternates: { canonical: page.path },
+    };
+  const legal = getLegal(params.slug);
+  if (legal)
+    return {
+      title: { absolute: legal.seo.title },
+      description: legal.seo.description,
+      alternates: { canonical: legal.path },
     };
   const post = getPost(params.slug);
   if (!post) return {};
@@ -70,6 +79,8 @@ function PostSchema({ post }: { post: Post }) {
 export default function Page({ params }: { params: { slug: string } }) {
   const page = getPage(params.slug);
   if (page) return <ServicePage page={page} reviews={getReviews()} />;
+  const legal = getLegal(params.slug);
+  if (legal) return <LegalPage doc={legal} />;
 
   const post = getPost(params.slug);
   if (!post) notFound();

@@ -18,6 +18,29 @@ export const SITE = {
 } as const;
 
 /**
+ * The two offices on the WordPress contact page, with its Google Maps links.
+ * Addresses are kept as lines, postcode last (Royal Mail). Cheltenham's stays
+ * its own literal: SITE.address is printed as the registered office, and the
+ * terms name a different one, so the two may yet part.
+ */
+export const OFFICES = [
+  {
+    name: "Cheltenham, UK",
+    address: ["4 Imperial Square", "Cheltenham", "GL50 1QB"],
+    phone: SITE.phone,
+    phoneHref: SITE.phoneHref,
+    map: "https://maps.app.goo.gl/uHYm1oc7yCyLJUpS8",
+  },
+  {
+    name: "Overijse, Belgium",
+    address: ["Vriendschapsstraat 41", "3090 Overijse", "Belgium"],
+    phone: "+32 472 52 72 25",
+    phoneHref: "tel:+32472527225",
+    map: "https://maps.app.goo.gl/DUzQnXhrUtbTPfwM8",
+  },
+] as const;
+
+/**
  * Quote forms live on the funnel (get.installpros.co.uk), which already feeds
  * the lead pipeline. `src` says which page sent the visitor. Never utm_source
  * on an internal link: it restarts the GA4 session and overwrites the real

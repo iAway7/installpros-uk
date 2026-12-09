@@ -26,7 +26,11 @@ FIXES = {"Installtion": "Installation", "Accesories": "Accessories", "Instalatio
          "Our certified engineers": "Our engineers", "our certified engineers": "our engineers",
          "Our certified experts": "Our experts", " 100% success rate.": ""}
 FLAGS = re.compile(r"£|\bcertified\b|\baccredit\w*|\bauthori[sz]ed\b|only UK-based|100% success", re.I)
-SKIP = {"blog", "commercial-starlink-installation-new-content"}  # posts index is its own page; the other is a noindex draft
+# The posts index is its own page; the other is a noindex draft. The legal
+# pages come from scripts/import-wp-legal.py and the contact page is its own
+# route (src/app/contact-us), so this script must not write them back.
+SKIP = {"blog", "commercial-starlink-installation-new-content", "contact-us", "privacy-policy", "terms-and-conditions",
+        "modern-slavery-statement", "support-plan-terms", "install-pros-certification-tcs"}
 
 
 def text(s):
