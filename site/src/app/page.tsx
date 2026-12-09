@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { getPage, getReviews } from "@/lib/content";
+import { getPage } from "@/lib/content";
 import { QUOTE, withSrc } from "@/lib/site";
 import { CardGrid, ClosingCta, Coverage, Faq, Hero, ReviewsBand } from "@/components/sections";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -50,7 +50,6 @@ const SEGMENTS = [
 
 export default function HomePage() {
   const page = getPage("home");
-  const reviews = getReviews();
   const hero = page?.sections.find((s) => s.kind === "hero");
   const faq = page?.sections.find((s) => s.kind === "faq");
   const steps = page?.sections.find((s) => s.kind === "cards");
@@ -151,7 +150,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ReviewsBand title="See how we've made a difference" reviews={reviews} />
+      <ReviewsBand title="See how we've made a difference" />
 
       {steps?.kind === "cards" && (
         <CardGrid eyebrow="How it works" title="Three steps to your installation" subtitle={steps.subtitle} items={steps.items} />

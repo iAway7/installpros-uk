@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { allSlugs, getPage, getReviews } from "@/lib/content";
+import { allSlugs, getPage } from "@/lib/content";
 import { allPosts, categories, getPost, quoteFor, relatedTo, type Post } from "@/lib/posts";
 import { getLegal, legalSlugs } from "@/lib/legal";
 import { SITE, withSrc } from "@/lib/site";
@@ -78,7 +78,7 @@ function PostSchema({ post }: { post: Post }) {
 
 export default function Page({ params }: { params: { slug: string } }) {
   const page = getPage(params.slug);
-  if (page) return <ServicePage page={page} reviews={getReviews()} />;
+  if (page) return <ServicePage page={page} />;
   const legal = getLegal(params.slug);
   if (legal) return <LegalPage doc={legal} />;
 

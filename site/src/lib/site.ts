@@ -17,6 +17,12 @@ export const SITE = {
     "We are independent installers of Starlink™ and Amazon LEO™ and have no affiliation to Starlink™, SpaceX™ or Amazon™.",
 } as const;
 
+/** Where the reviews live. The Google link is the Install Pros listing on Google Maps, the one the funnel uses. */
+export const REVIEWS = {
+  trustpilot: "https://uk.trustpilot.com/review/installpros.co.uk",
+  google: "https://maps.app.goo.gl/UvqYwqVrAV6R9T5m6",
+} as const;
+
 /**
  * The two offices on the WordPress contact page, with its Google Maps links.
  * Addresses are kept as lines, postcode last (Royal Mail). Cheltenham's stays

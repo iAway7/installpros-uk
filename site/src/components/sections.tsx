@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Star } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
 import { WhatsAppIcon } from "./ui/whatsapp-icon";
 import { UkMap } from "./uk-map";
+import { TrustBox } from "./trustbox";
 import { SITE } from "@/lib/site";
-import type { Review } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 /* Shared pieces --------------------------------------------------------- */
@@ -84,19 +84,13 @@ export function Hero({
 
 /* Reviews ---------------------------------------------------------------- */
 
-function Stars({ n }: { n: number }) {
-  return (
-    <span className="flex gap-0.5" aria-label={`${n} out of 5 stars`}>
-      {Array.from({ length: 5 }, (_, i) => (
-        <Star key={i} className={cn("h-4 w-4", i < n ? "fill-gold text-gold" : "text-border")} />
-      ))}
-    </span>
-  );
-}
-
-export function ReviewsBand({ title, reviews }: { title: string; reviews: Review[] }) {
-  const picks = reviews.filter((r) => r.text.length > 90).slice(0, 3);
-  if (!picks.length) return null;
+/**
+ * The review band on the service pages and the home page: Trustpilot's own
+ * Carousel with the newest 4 and 5-star reviews, which Trustpilot labels as
+ * such inside the box. The reviews page shows every rating. See TrustBox for
+ * where the box renders and what shows elsewhere.
+ */
+export function ReviewsBand({ title }: { title: string }) {
   return (
     <section className="border-b border-border bg-secondary py-16 md:py-24">
       <div className="container mx-auto">
@@ -106,23 +100,10 @@ export function ReviewsBand({ title, reviews }: { title: string; reviews: Review
             <h2 className="h2-section max-w-2xl text-balance">{title}</h2>
           </div>
           <Link href="/customer-reviews/" className="inline-flex items-center gap-1 text-body-sm font-semibold text-foreground hover:text-brand-deep">
-            All reviews <ArrowRight className="h-4 w-4" />
+            All reviews <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {picks.map((r) => (
-            <figure key={r.id} className="flex flex-col rounded-2xl border border-border bg-white p-7">
-              <Stars n={r.stars} />
-              <blockquote className="mt-5 line-clamp-6 flex-1 text-body leading-relaxed text-foreground">{r.text}</blockquote>
-              <figcaption className="mt-6 flex items-center justify-between text-body-sm">
-                <span className="font-semibold">{r.consumer_name}</span>
-                <a href={r.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground">
-                  Trustpilot <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <TrustBox template="carousel" stars="4,5" />
       </div>
     </section>
   );
@@ -243,7 +224,7 @@ export function Coverage({ title, text, quote, quoteLabel }: { title: string; te
     <section className="overflow-hidden bg-[#0b0b0c] py-16 text-white md:py-24">
       <div className="container mx-auto grid items-center gap-12 md:grid-cols-2">
         <div>
-          <Eyebrow className="text-brand-soft">UK-wide</Eyebrow>
+          <Eyebrow className="!text-[#ff6a5f]">UK-wide</Eyebrow>
           <h2 className="h2-section text-balance">{title}</h2>
           {text && <p className="mt-5 max-w-lg text-lead leading-relaxed text-white/70">{text}</p>}
           <div className="mt-8 flex flex-wrap gap-3">
@@ -288,7 +269,19 @@ export function Faq({ title, items }: { title?: string; items: { q: string; a: s
 
 /* Closing CTA ------------------------------------------------------------ */
 
-export function ClosingCta({ title, text, quote, quoteLabel }: { title: string; text?: string; quote: string; quoteLabel: string }) {
+export function ClosingCta({
+  title,
+  text,
+  quote,
+  quoteLabel,
+  whatsapp = false,
+}: {
+  title: string;
+  text?: string;
+  quote: string;
+  quoteLabel: string;
+  whatsapp?: boolean;
+}) {
   return (
     <section className="py-16 md:py-24">
       <div className="container mx-auto">
@@ -300,6 +293,7 @@ export function ClosingCta({ title, text, quote, quoteLabel }: { title: string; 
             <a href={SITE.phoneHref} className="inline-flex h-control items-center rounded-lg border border-white/40 px-[18px] text-button font-bold uppercase text-white hover:bg-white/10">
               Call {SITE.phone}
             </a>
+            {whatsapp && <WhatsAppButton tone="dark" className="border-white/40" />}
           </div>
         </div>
       </div>

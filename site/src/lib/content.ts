@@ -42,18 +42,3 @@ export function getPage(slug: string): Page | null {
   if (!/^[a-z0-9-]+$/.test(slug) || !fs.existsSync(file)) return null;
   return JSON.parse(fs.readFileSync(file, "utf8")) as Page;
 }
-
-export interface Review {
-  id: string;
-  stars: number;
-  title: string;
-  text: string;
-  consumer_name: string;
-  created_at: string;
-  link: string;
-}
-
-export function getReviews(): Review[] {
-  const raw = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content", "reviews.json"), "utf8")) as Review[];
-  return raw.filter((r) => r.stars >= 4);
-}

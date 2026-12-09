@@ -18,7 +18,7 @@ SRC, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
 
 FIXES = {"Installtion": "Installation", "Accesories": "Accessories", "Instalation": "Installation",
-         "FAQ's": "FAQs", "focussing": "focusing",
+         "FAQ's": "FAQs", "focussing": "focusing", "Nortern": "Northern",
          # Claims we cannot back (Will, 17 Nov 2026: no accreditations; the
          # "only UK company" line has no source).
          "We\u2019re the only UK-based company using all-metal mounts, ensuring top-quality and discreet installations.":
@@ -27,10 +27,12 @@ FIXES = {"Installtion": "Installation", "Accesories": "Accessories", "Instalatio
          "Our certified experts": "Our experts", " 100% success rate.": ""}
 FLAGS = re.compile(r"£|\bcertified\b|\baccredit\w*|\bauthori[sz]ed\b|only UK-based|100% success", re.I)
 # The posts index is its own page; the other is a noindex draft. The legal
-# pages come from scripts/import-wp-legal.py and the contact page is its own
-# route (src/app/contact-us), so this script must not write them back.
+# pages come from scripts/import-wp-legal.py, and the contact, reviews and
+# locations pages are routes of their own (src/app/contact-us,
+# src/app/customer-reviews, src/app/locations), so this script must not write
+# them back.
 SKIP = {"blog", "commercial-starlink-installation-new-content", "contact-us", "privacy-policy", "terms-and-conditions",
-        "modern-slavery-statement", "support-plan-terms", "install-pros-certification-tcs"}
+        "modern-slavery-statement", "support-plan-terms", "install-pros-certification-tcs", "customer-reviews", "locations"}
 
 
 def text(s):

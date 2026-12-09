@@ -1,4 +1,4 @@
-import type { Page, Review, Section } from "@/lib/content";
+import type { Page, Section } from "@/lib/content";
 import { familyFor } from "@/lib/families";
 import { withSrc } from "@/lib/site";
 import { CardGrid, ClosingCta, Coverage, Disclaimer, Faq, Hero, Prose, ReviewsBand, Spotlight } from "./sections";
@@ -10,7 +10,7 @@ import { ScrollReveal } from "./scroll-reveal";
  * template, rebuilt: the sections arrive in the WordPress order and each kind
  * has one Editorial component.
  */
-export function ServicePage({ page, reviews }: { page: Page; reviews: Review[] }) {
+export function ServicePage({ page }: { page: Page }) {
   const fam = familyFor(page.slug);
   const quote = withSrc(fam.quote, page.slug);
   const sections = normalise(page.sections);
@@ -32,7 +32,7 @@ export function ServicePage({ page, reviews }: { page: Page; reviews: Review[] }
       {sections.map((s, i) => {
         switch (s.kind) {
           case "reviews":
-            return <ReviewsBand key={i} title={s.title} reviews={reviews} />;
+            return <ReviewsBand key={i} title={s.title} />;
           case "cards":
             cardGroups += 1;
             return <CardGrid key={i} title={s.title} subtitle={s.subtitle} items={s.items} tone={cardGroups % 2 === 0 ? "grey" : "white"} />;
