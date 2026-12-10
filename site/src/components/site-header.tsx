@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { InstallProsLogo } from "./ui/installpros-logo";
 import { notePath } from "@/lib/previous-path";
-import { NAV, SITE, TOP_LINKS, QUOTE, withSrc } from "@/lib/site";
+import { DEFAULT_QUOTE, NAV, SITE, TOP_LINKS, withSrc, type HeaderQuoteGroup } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /**
@@ -15,8 +15,9 @@ import { cn } from "@/lib/utils";
  * open on click (and close on Escape, outside click or navigation) so they
  * work the same with a mouse, a keyboard and a touch screen.
  */
-export function SiteHeader() {
+export function SiteHeader({ quotes }: { quotes: HeaderQuoteGroup[] }) {
   const pathname = usePathname();
+  const quote = quoteFor(pathname, quotes);
   const [open, setOpen] = useState<number | null>(null);
   const [sheet, setSheet] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
@@ -58,7 +59,7 @@ export function SiteHeader() {
           <InstallProsLogo className="h-auto w-32 text-black md:w-36" />
         </Link>
 
-        <nav aria-label="Main" className="hidden flex-1 items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="hidden flex-1 items-center gap-1 xl:flex">
           {NAV.map((group, i) => (
             <div key={group.label} className="relative">
               <button
@@ -117,15 +118,17 @@ export function SiteHeader() {
             <Phone className="h-4 w-4" />
             <span className="whitespace-nowrap">{SITE.phone}</span>
           </a>
-          <a
-            href={withSrc(QUOTE.residential, "header")}
-            className="hidden h-control-sm items-center rounded-md bg-primary px-4 text-button font-bold uppercase tracking-[-0.2px] text-primary-foreground transition-colors duration-quick hover:bg-brand-hover focus-ring-solid md:inline-flex"
-          >
-            Get a quote
-          </a>
+          {quote && (
+            <QuoteLink
+              href={quote.header}
+              className="hidden h-control-sm items-center whitespace-nowrap rounded-md bg-primary px-4 text-button font-bold uppercase tracking-[-0.2px] text-primary-foreground transition-colors duration-quick hover:bg-brand-hover focus-ring-solid md:inline-flex"
+            >
+              {quote.label}
+            </QuoteLink>
+          )}
           <button
             type="button"
-            className="flex h-12 w-12 items-center justify-center rounded-md text-foreground hover:bg-secondary focus-ring lg:hidden"
+            className="flex h-12 w-12 items-center justify-center rounded-md text-foreground hover:bg-secondary focus-ring xl:hidden"
             aria-label={sheet ? "Close menu" : "Open menu"}
             aria-expanded={sheet}
             onClick={() => setSheet(!sheet)}
@@ -135,15 +138,48 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {sheet && <MobileSheet />}
+      {sheet && <MobileSheet quote={quote} />}
     </header>
   );
 }
 
-function MobileSheet() {
+interface Quote {
+  label: string;
+  header: string;
+  menu: string;
+}
+
+/**
+ * The quote button for this page (see lib/header-quote.ts), tagged with the
+ * page and the button so a lead shows where it started. Null where the page
+ * should not offer a quote.
+ */
+function quoteFor(pathname: string, groups: HeaderQuoteGroup[]): Quote | null {
+  const parts = pathname.split("/").filter(Boolean);
+  const path = parts.join("/");
+  const { href, label } = groups.find((g) => g.paths.includes(path)) ?? DEFAULT_QUOTE;
+  if (!href) return null;
+  const page = parts.join("-") || "home";
+  return { label, header: withSrc(href, page, "header"), menu: withSrc(href, page, "menu") };
+}
+
+/** The funnel is another site, so a plain link; the contact page is this one. */
+function QuoteLink({ href, className, children }: { href: string; className: string; children: React.ReactNode }) {
+  return href.startsWith("http") ? (
+    <a href={href} className={className}>
+      {children}
+    </a>
+  ) : (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
+}
+
+function MobileSheet({ quote }: { quote: Quote | null }) {
   const [section, setSection] = useState<number | null>(0);
   return (
-    <div className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto bg-white lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto bg-white xl:hidden">
       <div className="container mx-auto pb-32 pt-2">
         {NAV.map((group, i) => (
           <div key={group.label} className="border-b border-border">
@@ -182,12 +218,11 @@ function MobileSheet() {
           </Link>
         ))}
         <div className="mt-8 grid gap-3">
-          <a
-            href={withSrc(QUOTE.residential, "menu")}
-            className="flex h-control items-center justify-center rounded-lg bg-primary text-button font-bold uppercase text-primary-foreground"
-          >
-            Get a quote
-          </a>
+          {quote && (
+            <QuoteLink href={quote.menu} className="flex h-control items-center justify-center rounded-lg bg-primary text-button font-bold uppercase text-primary-foreground">
+              {quote.label}
+            </QuoteLink>
+          )}
           <a href={SITE.phoneHref} className="flex h-control items-center justify-center gap-2 rounded-lg border border-border text-body font-semibold text-foreground">
             <Phone className="h-4 w-4" /> {SITE.phone}
           </a>

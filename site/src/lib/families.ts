@@ -38,7 +38,20 @@ const SECTOR_PHOTO: Record<string, string> = {
   "property-developers": "/media/sector-construction.webp",
 };
 
+/** The pages a Stripe payment link returns to. Rebuilt as confirmation pages in a later phase. */
+export const AFTER_PAYMENT = /-booking(-payment)?$/;
+
 export function familyFor(slug: string): Family {
+  const fam = byProduct(slug);
+  // Someone who has just paid is not shopping for a quote.
+  if (AFTER_PAYMENT.test(slug)) return { ...fam, quote: QUOTE.contact, quoteLabel: "Talk to us" };
+  return fam;
+}
+
+function byProduct(slug: string): Family {
+  // Support, not a sale. WordPress sent "Speak to a human" to the quote form,
+  // which then asked a customer with a fault for photos of their house.
+  if (slug === "starlink-support") return { ...STARLINK_HOME, key: "support", quote: QUOTE.contact, quoteLabel: "Speak to a human" };
   if (slug === "starlink-installation-for-boats")
     return { key: "marine", hero: "/media/hero-marine-aerial.webp", detail: "/media/install-mount-open-960.webp", quote: QUOTE.marine, quoteLabel: "Get a quote" };
   if (slug === "starlink-installation-for-cars" || slug === "starlink-installation-for-campervan")
@@ -49,7 +62,7 @@ export function familyFor(slug: string): Family {
   }
   if (slug === "amazon-leo-installation" || slug === "project-kuiper-installation")
     return { key: "leo", hero: "/media/starlink-earth-from-orbit.webp", detail: "/media/install-roof-profile-1280.webp", quote: QUOTE.contact, quoteLabel: "Ask about Leo" };
-  if (slug.startsWith("starlink-") || ["install-quote", "residential-starlink-installation", "satellite-broadband", "rural-broadband-installation"].includes(slug))
+  if (slug.startsWith("starlink-") || ["install-quote", "residential-starlink-installation", "satellite-broadband", "rural-broadband-installation", "internet-speed-test"].includes(slug))
     return STARLINK_HOME;
   if (slug === "hik-vision-installation" || slug === "outdoor-security-camera-installation")
     return { key: "cctv", hero: "/media/hikvision-hero-1620.webp", detail: "/media/hikvision-night-1920.webp", quote: QUOTE.cctv, quoteLabel: "Get a quote" };

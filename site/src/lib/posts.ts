@@ -41,6 +41,10 @@ export function allPosts(): Post[] {
       .filter((f) => f.endsWith(".json"))
       .map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Post)
       .sort((a, b) => b.date.localeCompare(a.date));
+    // A renamed or removed post must not fall back to its category's form unnoticed.
+    const slugs = new Set(cache.map((p) => p.slug));
+    const stale = Object.keys(POST_QUOTES).filter((slug) => !slugs.has(slug));
+    if (stale.length) throw new Error(`POST_QUOTES names posts that do not exist: ${stale.join(", ")}`);
   }
   return cache;
 }
@@ -68,9 +72,14 @@ export function relatedTo(post: Post, n = 3): Post[] {
   return [...same, ...others.filter((p) => !same.includes(p))].slice(0, n);
 }
 
-/** Where a post's quote button goes, by its main category. */
-export function quoteFor(post: Post): { href: string; label: string } {
-  switch (post.categories[0]) {
+export interface Quote {
+  href: string;
+  label: string;
+}
+
+/** Where the quote button goes for a blog category: its posts, and the header on its page. */
+export function quoteForCategory(slug: string): Quote {
+  switch (slug) {
     case "starlink":
       return { href: QUOTE.residential, label: "Get a quote" };
     case "home-security":
@@ -82,6 +91,36 @@ export function quoteFor(post: Post): { href: string; label: string } {
     default:
       return { href: QUOTE.contact, label: "Talk to us" };
   }
+}
+
+const BOATS: Quote = { href: QUOTE.marine, label: "Get a quote" };
+const BUSINESS: Quote = { href: QUOTE.commercial, label: "Get a quote" };
+const TALK: Quote = { href: QUOTE.contact, label: "Talk to us" };
+
+/**
+ * Posts whose category would send readers to the wrong form. The funnel's
+ * Starlink form is for homes only (it does not ask what is being installed),
+ * so the Starlink posts about boats and businesses name their own.
+ */
+const POST_QUOTES: Record<string, Quote> = {
+  "can-starlink-be-used-on-a-yacht": BOATS,
+  "how-to-get-internet-at-sea-starlink-maritime-explained": BOATS,
+  "is-starlink-suitable-for-boats": BOATS,
+  "can-one-starlink-connection-serve-multiple-units-or-a-site-office-and-when-shouldnt-it": BUSINESS,
+  "industries-benefiting-most-from-starlink-in-the-uk": BUSINESS,
+  "starlink-for-construction-sites-getting-connectivity-up-before-the-rest-of-the-infrastructure": BUSINESS,
+  "starlink-for-events-temporary-high-speed-internet-without-the-cabling-headache": BUSINESS,
+  "starlink-for-uk-healthcare-settings-connectivity-for-gp-surgeries-clinics-and-care-homes": BUSINESS,
+  "the-business-case-for-starlink-roi-for-rural-and-semi-rural-companies": BUSINESS,
+  // About Wi-Fi in business premises, which has no form of its own.
+  "the-complete-guide-to-commercial-wi-fi-installation-what-uk-businesses-need-to-know": TALK,
+  // Filed under business security in WordPress, but it is about screens.
+  "what-is-digital-signage-and-how-does-it-work": TALK,
+};
+
+/** Where a post's quote button goes: by its main category, unless the post is listed above. */
+export function quoteFor(post: Post): Quote {
+  return POST_QUOTES[post.slug] ?? quoteForCategory(post.categories[0]);
 }
 
 const DATE = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });

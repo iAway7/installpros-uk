@@ -68,6 +68,10 @@ EDITS = [
      ", you are getting <strong>guaranteed uptime</strong>.", ", you get a connection planned for the event."),
     ("starlink-for-events-temporary-high-speed-internet-without-the-cabling-headache",
      " with 0% obstructions.", " with a clear view of the sky."),
+    # The last link to the old shared quote form; the events page has the quote button for this reader.
+    ("starlink-for-events-temporary-high-speed-internet-without-the-cabling-headache",
+     '<a href="/contact-details/">Get a free quote today</a>',
+     '<a href="/starlink-installation-for-events/">Get a free quote today</a>'),
     ("what-are-the-common-uses-of-home-automation-a-expert-guide",
      "How Install Pros® is Leading the UK Smart Home Revolution", "How Install Pros® Can Help"),
     ("what-is-amazon-leo",

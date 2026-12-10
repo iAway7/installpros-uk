@@ -12,6 +12,8 @@ export const SITE = {
   phoneHref: "tel:02033977003",
   hours: "Mon to Fri, 8am to 5pm",
   email: "admin@installpros.co.uk",
+  /** Where the WordPress thank-you pages asked people to email their photos. */
+  salesEmail: "sales@installpros.co.uk",
   whatsapp: "https://wa.me/447446112343",
   disclaimer:
     "We are independent installers of Starlink™ and Amazon LEO™ and have no affiliation to Starlink™, SpaceX™ or Amazon™.",
@@ -48,9 +50,13 @@ export const OFFICES = [
 
 /**
  * Quote forms live on the funnel (get.installpros.co.uk), which already feeds
- * the lead pipeline. `src` says which page sent the visitor. Never utm_source
- * on an internal link: it restarts the GA4 session and overwrites the real
- * acquisition source.
+ * the lead pipeline. `src` says which page sent the visitor, and the funnel
+ * keeps it in the lead's source URL. Never utm_source on an internal link: it
+ * restarts the GA4 session and overwrites the real acquisition source.
+ *
+ * WordPress sent most of its buttons to /contact-details/, one shared form
+ * that kept no record of the page someone came from. That address now
+ * forwards to the funnel (next.config.mjs).
  */
 const FUNNEL = "https://get.installpros.co.uk";
 export const QUOTE = {
@@ -63,10 +69,34 @@ export const QUOTE = {
   contact: "/contact-us/",
 } as const;
 
-export function withSrc(href: string, src: string) {
+/**
+ * `spot` names the button when it is not one in the page itself: the header or
+ * the phone menu. The page name is encoded because, on a page that does not
+ * exist, the header takes it from whatever address was typed.
+ */
+export function withSrc(href: string, src: string, spot?: string) {
   if (!href.startsWith("http")) return href;
-  return `${href}${href.includes("?") ? "&" : "?"}src=site-${src}`;
+  return `${href}${href.includes("?") ? "&" : "?"}src=site-${encodeURIComponent(src)}${spot ? `_${spot}` : ""}`;
 }
+
+/** A WhatsApp chat that opens with the first message written, so the team can see what the photos are for. */
+export function whatsappUrl(message: string) {
+  return `${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
+/**
+ * The header's quote button follows the page: on a security page it opens the
+ * security form, not the Starlink one. Each group is one destination and the
+ * pages that use it (see lib/header-quote.ts), by path with no slash at either
+ * end; every other page gets the default. An empty href means no button, for
+ * pages reached after a form or a payment.
+ */
+export interface HeaderQuoteGroup {
+  href: string;
+  label: string;
+  paths: string[];
+}
+export const DEFAULT_QUOTE = { href: QUOTE.residential, label: "Get a quote" } as const;
 
 export interface NavLink {
   label: string;

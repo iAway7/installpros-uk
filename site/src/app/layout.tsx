@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { headerQuoteGroups } from "@/lib/header-quote";
 import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -39,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <SiteHeader />
+        <SiteHeader quotes={headerQuoteGroups()} />
         <main id="main">{children}</main>
         <SiteFooter />
       </body>
