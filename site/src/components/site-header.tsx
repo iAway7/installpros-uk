@@ -46,14 +46,28 @@ export function SiteHeader({ quotes }: { quotes: HeaderQuoteGroup[] }) {
     };
   }, []);
 
+  // The sheet only shows below xl, so the page is only locked below xl: if
+  // the window grows past it with the sheet open, the page scrolls again.
   useEffect(() => {
-    document.documentElement.style.overflow = sheet ? "hidden" : "";
+    const root = document.documentElement;
+    root.classList.toggle("max-xl:overflow-hidden", sheet);
+    return () => root.classList.remove("max-xl:overflow-hidden");
   }, [sheet]);
+
+  // A link to the page you are on changes no address, so the effect above
+  // never runs for it: close the menus on the click itself.
+  const closeOnSamePage = (e: React.MouseEvent<HTMLElement>) => {
+    const link = (e.target as HTMLElement).closest("a");
+    if (link && link.origin === window.location.origin && link.pathname === window.location.pathname) {
+      setOpen(null);
+      setSheet(false);
+    }
+  };
 
   return (
     // Solid white, no backdrop-filter: a backdrop-filter makes the header the
     // containing block for position:fixed, which collapsed the phone menu sheet.
-    <header className="sticky top-0 z-50 border-b border-border bg-white">
+    <header onClick={closeOnSamePage} className="sticky top-0 z-50 border-b border-border bg-white">
       <div ref={navRef} className="container mx-auto flex h-[72px] items-center gap-6">
         <Link href="/" className="flex min-h-[48px] shrink-0 items-center" aria-label="Install Pros, home">
           <InstallProsLogo className="h-auto w-32 text-black md:w-36" />

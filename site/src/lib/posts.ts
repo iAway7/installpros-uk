@@ -116,6 +116,8 @@ const POST_QUOTES: Record<string, Quote> = {
   "the-complete-guide-to-commercial-wi-fi-installation-what-uk-businesses-need-to-know": TALK,
   // Filed under business security in WordPress, but it is about screens.
   "what-is-digital-signage-and-how-does-it-work": TALK,
+  // Filed under home security in WordPress, but it is about smart home tech in general.
+  "how-smart-home-tech-can-help-elderly-or-disabled-residents-live-independently": TALK,
 };
 
 /** Where a post's quote button goes: by its main category, unless the post is listed above. */
