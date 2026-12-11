@@ -1,6 +1,7 @@
 {
  "slug": "install-pros-certification-tcs",
  "path": "/install-pros-certification-tcs/",
+ "eyebrow": "Legal",
  "title": "Certification Programme Terms & Conditions",
  "seo": {
   "title": "Certification Programme Terms & Conditions | Install Pros®",
@@ -25,6 +26,7 @@
    "value": "England & Wales"
   }
  ],
+ "offers": [],
  "cta": {
   "href": "https://eu.docusign.net/Member/PowerFormSigning.aspx?PowerFormId=75a98e3e-7e47-4009-ba5d-af3a81470fde&env=eu&acct=05b34493-dfe4-47f4-9587-57f697a00925&v=2",
   "label": "Sign the SLA",
@@ -39,6 +41,7 @@
    }
   ]
  },
+ "heading": null,
  "toc": [
   {
    "id": "1-definitions",

@@ -38,17 +38,7 @@ const SECTOR_PHOTO: Record<string, string> = {
   "property-developers": "/media/sector-construction.webp",
 };
 
-/** The pages a Stripe payment link returns to. Rebuilt as confirmation pages in a later phase. */
-export const AFTER_PAYMENT = /-booking(-payment)?$/;
-
 export function familyFor(slug: string): Family {
-  const fam = byProduct(slug);
-  // Someone who has just paid is not shopping for a quote.
-  if (AFTER_PAYMENT.test(slug)) return { ...fam, quote: QUOTE.contact, quoteLabel: "Talk to us" };
-  return fam;
-}
-
-function byProduct(slug: string): Family {
   // Support, not a sale. WordPress sent "Speak to a human" to the quote form,
   // which then asked a customer with a fault for photos of their house.
   if (slug === "starlink-support") return { ...STARLINK_HOME, key: "support", quote: QUOTE.contact, quoteLabel: "Speak to a human" };

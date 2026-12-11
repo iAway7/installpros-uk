@@ -1,6 +1,7 @@
 {
  "slug": "modern-slavery-statement",
  "path": "/modern-slavery-statement/",
+ "eyebrow": "Legal",
  "title": "Modern Slavery Statement",
  "seo": {
   "title": "Modern Slavery Statement | Install Pros®",
@@ -8,7 +9,9 @@
  },
  "intro": null,
  "meta": [],
+ "offers": [],
  "cta": null,
+ "heading": null,
  "toc": [
   {
    "id": "1-our-commitment",

@@ -205,7 +205,6 @@ export const NAV: NavGroup[] = [
         links: [
           { label: "Ajax", href: "/ajax-vision-installation/" },
           { label: "Hikvision", href: "/hik-vision-installation/" },
-          { label: "Support plan", href: "/installpros-security-support-plan/" },
         ],
       },
     ],

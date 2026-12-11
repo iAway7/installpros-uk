@@ -27,14 +27,19 @@ FIXES = {"Installtion": "Installation", "Accesories": "Accessories", "Instalatio
          "Our certified experts": "Our experts", " 100% success rate.": ""}
 FLAGS = re.compile(r"£|\bcertified\b|\baccredit\w*|\bauthori[sz]ed\b|only UK-based|100% success", re.I)
 # The posts index is its own page; the other is a noindex draft. The legal
-# pages come from scripts/import-wp-legal.py, and the contact, reviews,
-# locations and thank-you pages are routes of their own (src/app/contact-us,
-# src/app/customer-reviews, src/app/locations, src/app/thank-you*), so this
-# script must not write them back.
+# pages come from scripts/import-wp-legal.py (the extended warranty and the
+# security care plan are terms too, so they go there), and the contact,
+# reviews, locations, thank-you and after-payment pages are routes of their
+# own (src/app/contact-us, src/app/customer-reviews, src/app/locations,
+# src/app/thank-you*, src/app/*-booking*), so this script must not write them
+# back.
 SKIP = {"blog", "commercial-starlink-installation-new-content", "contact-us", "privacy-policy", "terms-and-conditions",
         "modern-slavery-statement", "support-plan-terms", "install-pros-certification-tcs", "customer-reviews", "locations",
+        "10-year-extended-warranty", "installpros-security-support-plan",
         # /contact-details/ forwards to the funnel (next.config.mjs).
-        "contact-details", "thank-you", "thank-you-marine", "thank-you-security", "thank-you-game-simulators"}
+        "contact-details", "thank-you", "thank-you-marine", "thank-you-security", "thank-you-game-simulators",
+        "starlink-booking-payment", "starlink-install-booking", "starlink-survey-booking", "networking-booking-payment",
+        "security-booking-payment"}
 
 
 def text(s):

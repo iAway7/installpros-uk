@@ -1,5 +1,7 @@
 import { allSlugs } from "./content";
-import { AFTER_PAYMENT, familyFor } from "./families";
+import { AFTER_PAYMENT } from "./after-payment";
+import { familyFor } from "./families";
+import { legalSlugs } from "./legal";
 import { allPosts, categories, quoteFor, quoteForCategory } from "./posts";
 import { DEFAULT_QUOTE, type HeaderQuoteGroup } from "./site";
 import { THANK_YOU } from "./thank-you";
@@ -27,9 +29,13 @@ export function headerQuoteGroups(): HeaderQuoteGroup[] {
   for (const slug of allSlugs()) {
     if (slug === "home") continue;
     const fam = familyFor(slug);
-    // No button after a payment: the page's own links back to the team are enough.
-    if (AFTER_PAYMENT.test(slug)) add(slug, "", "");
-    else add(slug, fam.quote, fam.quoteLabel);
+    add(slug, fam.quote, fam.quoteLabel);
+  }
+  // Terms that belong to one product (the security care plan) keep that
+  // product's button; the general ones keep the default.
+  for (const slug of legalSlugs()) {
+    const fam = familyFor(slug);
+    if (fam.key !== "other") add(slug, fam.quote, fam.quoteLabel);
   }
   for (const post of allPosts()) {
     const quote = quoteFor(post);
@@ -40,8 +46,9 @@ export function headerQuoteGroups(): HeaderQuoteGroup[] {
     const quote = quoteForCategory(cat.slug);
     add(`category/${cat.slug}`, quote.href, quote.label);
   }
-  // Nor after a quote form: they have just asked for one.
-  for (const slug of Object.keys(THANK_YOU)) add(slug, "", "");
+  // No button after a quote form (they have just asked for one) or after a
+  // payment (the page's own links back to the team are enough).
+  for (const slug of [...Object.keys(THANK_YOU), ...Object.keys(AFTER_PAYMENT)]) add(slug, "", "");
 
   cache = Array.from(groups.values());
   return cache;

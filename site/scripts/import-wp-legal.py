@@ -1,6 +1,7 @@
 """Turn the WordPress legal pages into content/legal/<slug>.json: privacy
-policy, terms and conditions, modern slavery statement, support plan terms and
-the certification programme terms.
+policy, terms and conditions, modern slavery statement, support plan terms,
+the certification programme terms, the extended warranty and the security
+care plan terms.
 
   python3 -I scripts/import-wp-legal.py ../../wp-backup
 
@@ -17,10 +18,19 @@ the only changes, and fidelity checks should find nothing else:
     dash-led lines become lists. The letter of a lettered sub-clause ("a)" to
     "h)") goes in a span.mark of its own, so CSS can hang it in a gutter
   - bare email addresses become mailto links
-  - em dashes go (house rule): one by one in EDITS, and in PATTERNS where the
-    same phrase repeats. The import stops if an edit or pattern no longer
-    matches, or if a dash is left anywhere on the page
+  - em dashes, and en dashes used the same way, go (house rule): one by one in
+    EDITS, and in PATTERNS where the same phrase repeats. The import stops if
+    an edit or pattern no longer matches, or if a dash is left on the page
   - one typo, in EDITS: "England and Wales.." loses a full stop
+  - quotes and apostrophes are curled, as WordPress prints them: its text
+    widget curls the straight ones each time it shows a page, so the stored
+    text has both kinds and visitors only ever saw curly ones. Not in the
+    certification terms, which WordPress prints as typed (an HTML widget).
+    The import stops where WordPress would print something else: an
+    apostrophe after a number (a prime), a quote straight after a tag, a quote
+    typed as an entity. WordPress also prints " - " as an en dash; here the
+    hyphen stays as typed. Its other swaps (three dots, double hyphens,
+    " (tm)", 2x4) have nothing to change in this text
   - terms and conditions: the first paragraph (who and when) becomes the
     intro, and "Last updated: <date>" a meta row
   - certification terms (a whole HTML page in one Elementor widget): the top
@@ -31,11 +41,35 @@ the only changes, and fidelity checks should find nothing else:
     distribution cells become a list with a colon after each label, the fee
     label is lowercased, and the two "SIGN THE SLA NOW" banners keep their
     text with a "Sign the SLA" button
+  - support plan terms: the plan name above the prices ("Install Pros Support
+    Plan") and the "Terms and Conditions" heading over the text give way to
+    the h1, the page title
+  - extended warranty: its first heading ("Extended Warranty") gives way to
+    the h1, the page title. "Extended Warranty Terms and Conditions" stays
+    above the text as its heading, outside the contents list, and the rules
+    between sections are dropped
+  - security care plan terms: the document's own first lines head the page.
+    "SECURITY DIVISION" is the label above the h1 (sentence case in the file;
+    the page prints labels in capitals), the bold title line is the h1, in
+    place of the WordPress page title ("Security Support Plan T&C's"), and the
+    italic line under it is the intro. The empty bold tag that opened each
+    list item is dropped
+  - the price boxes above the support plan terms and the extended warranty
+    become `offers`: a name, a price and a button to the client's own Stripe
+    payment link, in WordPress order. "For just £15pm+VAT" is spelt out as
+    "£15" and "+ VAT per month", and "GET SUPPORT" is "Get support". The
+    badges over the names are left out ("NO HIDDEN COSTS - ZERO FUSS -
+    EVERYTHING COVERED" sits above a list of exclusions; "ADVANCED SUPPORT";
+    "MOST POPULAR"), and "Annual Cover 20% Discount" is "Annual Cover": 150 a
+    year against 15 a month is 16.7% off. The text of the terms keeps its own
+    "(20% discount)", word for word. In WordPress the prices were also links
+    (both plan prices to the warranty's payment page); here only the buttons
+    link. The import stops if a priced box has another kind of link, if two
+    offers share a link, or if WordPress hides an offer or a text block on
+    some screens
   - left out: the chat, call and email boxes after the modern slavery
-    statement and the support plan terms (the site footer has the same
-    details), and the plan prices and two Stripe "Get support" links above the
-    support plan terms, until the client confirms the plan is still sold (no
-    WordPress page linked to those terms)
+    statement, the support plan terms and the extended warranty (the site
+    footer has the same details)
 """
 import html, json, os, re, sys
 from html.parser import HTMLParser
@@ -73,6 +107,27 @@ DOCS = {
         "description": "The terms of the Install Pros Support Plan: what it covers, call-outs, fair usage, minimum term, cancellation and liability.",
         "levels": {"h1": None},
         "editors": [1],  # the first text block is only the plan name above the prices
+        "above": "Install Pros Support Plan",
+        "dropped": "Terms and Conditions",
+        "offers": 2,
+    },
+    "10-year-extended-warranty": {
+        "id": "1536",
+        "title": "10 Year Extended Warranty",
+        "description": "The Install Pros® extended warranty and its terms and conditions: scope of cover, inclusions, exclusions, claims and transfers.",
+        "levels": {"h1": None},
+        "editors": [1],  # the first text block is only "Extended Warranty" above the price
+        "above": "Extended Warranty",
+        "heading": "Extended Warranty Terms and Conditions",
+        "eyebrow": None,  # a product with its terms, not only a legal page
+        "offers": 1,
+    },
+    "installpros-security-support-plan": {
+        "id": "3196",
+        "title": "InstallPros Care Plan - Terms & Conditions",
+        "description": "The terms of the InstallPros Care Plan for security and CCTV systems: free support, Annual Care, 5-Year Protection, call-outs, fees, cancellation and liability.",
+        "levels": {},
+        "header": True,  # label, title and note are the first three lines of the text
     },
     "install-pros-certification-tcs": {
         "id": "2944",
@@ -137,6 +192,49 @@ def rewrite_href(href):
     return href
 
 
+# Offer names as the boxes show them (see the docstring). Every key must be found.
+OFFER_NAMES = {"Annual Cover 20% Discount": "Annual Cover"}
+PERIODS = {None: "+ VAT", "pm": "+ VAT per month", "pa": "+ VAT per year"}
+
+
+def offers(ws, want):
+    """The price boxes above the terms. A box is an icon, three headings (badge,
+    name, price) and a button whose link is a Stripe payment link, which is
+    what keeps the chat, call and email boxes further down out of it."""
+    out, heads, used = [], [], set()
+    for w in ws:
+        kind, s = w["widgetType"], w["settings"]
+        if kind == "icon":
+            heads = []
+        elif kind == "heading":
+            heads.append(plain(s.get("title")))
+        elif kind == "button":
+            href = ((s.get("link") or {}).get("url") or "").strip()
+            if not re.fullmatch(r"https://buy\.stripe\.com/[A-Za-z0-9]+", href):
+                if "stripe" in href or (len(heads) == 3 and heads[2].startswith("For just")):
+                    sys.exit(f"a priced box whose button is not a plain Stripe payment link: {href}")
+                continue
+            if w.get("hidden"):
+                sys.exit(f"an offer box that WordPress hides on some screens: {heads}")
+            if len(heads) != 3:
+                sys.exit(f"offer box with {len(heads)} headings, not 3: {heads}")
+            _badge, name, price = heads
+            m = re.fullmatch(r"For just (£[\d,]+)(pm|pa)?\+VAT", price)
+            if not m:
+                sys.exit(f"offer price not understood: {price}")
+            if name in OFFER_NAMES:
+                used.add(name)
+                name = OFFER_NAMES[name]
+            label = plain(s.get("text"))
+            out.append({"name": name, "price": m.group(1), "terms": PERIODS[m.group(2)],
+                        "label": label.capitalize() if label.isupper() else label, "href": href})
+    if len(out) != want:
+        sys.exit(f"{len(out)} offers found, {want} expected")
+    if len({o["href"] for o in out}) != len(out):
+        sys.exit("two offers share one payment link")
+    return out, used
+
+
 class Body(HTMLParser):
     """Rebuilds the HTML from an allowlist with no styles. Tags not listed are
     dropped and their text kept; `levels` renames headings (None drops one,
@@ -152,6 +250,7 @@ class Body(HTMLParser):
         self.levels = levels
         self.out, self.stack = [], []
         self.skip = 0  # depth inside a dropped heading
+        self.dropped = []  # its text, so a caller can check what went
         self.heading = None
 
     def handle_starttag(self, tag, attrs):
@@ -215,6 +314,8 @@ class Body(HTMLParser):
             self.heading = None
 
     def handle_data(self, data):
+        if self.skip:
+            self.dropped.append(data)
         if not self.skip:
             self.out.append(html.escape(data.replace(" ", " "), quote=False))
 
@@ -317,18 +418,68 @@ def certification(src):
 
 # --- Load the Elementor data ---------------------------------------------------
 want = {d["id"]: slug for slug, d in DOCS.items()}
+BLOCK = re.compile(r"</?(?:p|li|ul|ol|h[1-6]|table|tr|td|th|blockquote|div)\b")
+
+
+def curl(body, slug):
+    """Quotes as WordPress prints them (wptexturize): an apostrophe inside or
+    after a word, and double quotes by what stands before them. Only in the
+    text, never inside a tag. Stops on a mark it cannot place the way WordPress
+    does; the main loop also stops on a quote straight after a tag or typed as
+    an entity, which this function cannot see."""
+    out, prev, depth = [], "", 0
+    for part in re.split(r"(<[^>]+>)", body):
+        if part.startswith("<"):
+            if BLOCK.match(part):
+                if depth:
+                    sys.exit(f"{slug}: a quote is opened and not closed before {part}")
+                prev = ""
+            out.append(part)
+            continue
+        text = []
+        for i, ch in enumerate(part):
+            before = part[i - 1] if i else prev
+            after = part[i + 1] if i + 1 < len(part) else ""
+            if ch == "'":
+                if before.isdigit() and not after.isalpha():
+                    sys.exit(f"{slug}: an apostrophe after a number, which WordPress prints as a prime: {part[max(0, i - 30):i + 30]}")
+                if before.isalnum():
+                    ch = "’"
+                else:
+                    sys.exit(f"{slug}: an apostrophe that does not follow a word: {part[max(0, i - 30):i + 30]}")
+            elif ch == '"':
+                opening = before == "" or before.isspace() or before in "(["
+                if opening and after and not after.isspace():
+                    ch, depth = "“", depth + 1
+                elif not opening and depth:
+                    ch, depth = "”", depth - 1
+                else:
+                    sys.exit(f"{slug}: a double quote that does not open or close: {part[max(0, i - 30):i + 30]}")
+            text.append(ch)
+        part = "".join(text)
+        if part:
+            prev = part[-1]
+        out.append(part)
+    if depth:
+        sys.exit(f"{slug}: a quote is left open at the end")
+    return "".join(out)
+
+
 widgets = {}
 
 
-def walk(node, acc):
+def walk(node, acc, hidden=False):
     if isinstance(node, dict):
+        s = node.get("settings")
+        hidden = hidden or (isinstance(s, dict) and any(k.startswith("hide_") and v for k, v in s.items()))
         if node.get("widgetType"):
+            node["hidden"] = hidden
             acc.append(node)
         for v in node.values():
-            walk(v, acc)
+            walk(v, acc, hidden)
     elif isinstance(node, list):
         for v in node:
-            walk(v, acc)
+            walk(v, acc, hidden)
 
 
 for d in rows("postmeta"):
@@ -338,20 +489,37 @@ for d in rows("postmeta"):
         walk(json.loads(d["meta_value"]), acc)
         widgets[want[pid]] = acc
 
+names_used, pages = set(), []
 for slug, doc in DOCS.items():
     ws = widgets[slug]
     intro, meta, banners = None, [], []
+    title, eyebrow = doc["title"], doc.get("eyebrow", "Legal")
+    boxes, used = offers(ws, doc.get("offers", 0))
+    names_used |= used
     if slug == "install-pros-certification-tcs":
         src, intro, meta, banners = certification(next(w for w in ws if w["widgetType"] == "html")["settings"]["html"])
     else:
-        eds = [w["settings"]["editor"] for w in ws if w["widgetType"] == "text-editor"]
+        tw = [w for w in ws if w["widgetType"] == "text-editor"]
+        if any(w["hidden"] for w in tw):
+            sys.exit(f"{slug}: a text block that WordPress hides on some screens")
+        eds = [w["settings"]["editor"] for w in tw]
+        if "editors" in doc and (len(eds) != 2 or plain(eds[0]) != doc["above"]):
+            sys.exit(f"{slug}: expected two text blocks, the first only {doc['above']!r}: {[plain(e)[:40] for e in eds]}")
         src = "".join(eds[i] for i in doc.get("editors", range(len(eds))))
     src = re.sub(r"<!--.*?-->", "", src, flags=re.S)
+    if slug != "install-pros-certification-tcs":
+        if re.search(r"&(?:quot|apos|#0*39|#x0*27|#0*34|#x0*22);", re.sub(r"<[^>]+>", "", src)):
+            sys.exit(f"{slug}: a quote written as an entity, which WordPress does not curl")
+        m = re.search(r".{0,30}(?:>'|</\w+>\"(?!\s)).{0,30}", src)
+        if m:
+            sys.exit(f"{slug}: a quote straight after a tag, which WordPress prints as an opening mark: {m.group(0)}")
 
     parser = Body(doc["levels"])
     parser.feed(src)
     parser.close()
     body = parser.result()
+    if plain(" ".join(parser.dropped)) != (doc.get("heading") or doc.get("dropped") or ""):
+        sys.exit(f"{slug}: the heading above the text is not the one dropped: {plain(' '.join(parser.dropped))}")
 
     for eslug, old, new in EDITS:
         if eslug == slug:
@@ -365,6 +533,9 @@ for slug, doc in DOCS.items():
                 sys.exit(f"pattern not found in {slug}: {pat}")
 
     body, toc = tidy(body)
+    if slug != "install-pros-certification-tcs":
+        body = curl(body, slug)
+        toc = [{"id": t["id"], "text": curl(t["text"], slug)} for t in toc]
     # Bare email addresses become mailto links; ones already in a link stay put.
     body = "".join(part if part.startswith("<a ") else
                    re.sub(r"\b([\w.+-]+@[\w-]+(?:\.[\w-]+)+)\b", r'<a href="mailto:\1">\1</a>', part)
@@ -378,19 +549,32 @@ for slug, doc in DOCS.items():
         intro, meta = plain(m.group(1)), [{"label": "Last updated", "value": plain(m.group(2))}]
         body = body[m.end():]
 
+    if doc.get("header"):
+        # The document's own first three lines: its label, its title, its note.
+        m = re.match(r"<p>([^<]+)</p>\s*<p><strong>([^<]+)</strong></p>\s*<p><em>([^<]+)</em></p>\s*", body)
+        if not m or html.unescape(m.group(2)) != title:
+            sys.exit(f"{slug}: header lines not found")
+        eyebrow, intro = html.unescape(m.group(1)), html.unescape(m.group(3))
+        eyebrow = eyebrow.capitalize() if eyebrow.isupper() else eyebrow
+        body = body[m.end():]
+
     page = {
         "slug": slug,
         "path": f"/{slug}/",
-        "title": doc["title"],
-        "seo": {"title": f"{doc['title']} | Install Pros®", "description": doc["description"]},
+        "eyebrow": eyebrow,
+        "title": title,
+        "seo": {"title": f"{title} | Install Pros®", "description": doc["description"]},
         "intro": intro,
         "meta": meta,
+        "offers": boxes,
         "cta": {"href": SLA, "label": "Sign the SLA", "banners": banners} if banners else None,
+        "heading": doc.get("heading"),
         "toc": toc,
         "html": body,
     }
     # Everything that reaches the page, not only the body.
-    seen = " ".join([plain(body), intro or "", doc["title"], doc["description"]]
+    seen = " ".join([plain(body), intro or "", title, eyebrow or "", doc.get("heading") or "", doc["description"]]
+                    + [f"{o['name']} {o['price']} {o['terms']} {o['label']}" for o in boxes]
                     + [f"{m['label']} {m['value']}" for m in meta]
                     + [f"{b['title']} {b['text']}" for b in banners]
                     + ([page["cta"]["label"]] if page["cta"] else []))
@@ -398,5 +582,10 @@ for slug, doc in DOCS.items():
     if left:
         sys.exit(f"dash left in {slug}: {left}")
 
-    json.dump(page, open(os.path.join(OUT, slug + ".json"), "w"), indent=1, ensure_ascii=False)
-    print(f"{slug}: {len(plain(body).split())} words, {len(toc)} sections")
+    pages.append(page)
+    print(f"{slug}: {len(plain(body).split())} words, {len(toc)} sections, {len(boxes)} offers")
+
+if names_used != set(OFFER_NAMES):
+    sys.exit(f"offer names not found: {set(OFFER_NAMES) - names_used}")
+for page in pages:
+    json.dump(page, open(os.path.join(OUT, page["slug"] + ".json"), "w"), indent=1, ensure_ascii=False)

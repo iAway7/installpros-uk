@@ -1,0 +1,46 @@
+{
+ "slug": "10-year-extended-warranty",
+ "path": "/10-year-extended-warranty/",
+ "eyebrow": null,
+ "title": "10 Year Extended Warranty",
+ "seo": {
+  "title": "10 Year Extended Warranty | Install Pros®",
+  "description": "The Install Pros® extended warranty and its terms and conditions: scope of cover, inclusions, exclusions, claims and transfers."
+ },
+ "intro": null,
+ "meta": [],
+ "offers": [
+  {
+   "name": "Get an additional 5 Year Warranty",
+   "price": "£640",
+   "terms": "+ VAT",
+   "label": "Buy Extended Warranty",
+   "href": "https://buy.stripe.com/bIYbMPcbyaOocrC5oh"
+  }
+ ],
+ "cta": null,
+ "heading": "Extended Warranty Terms and Conditions",
+ "toc": [
+  {
+   "id": "1-scope-of-cover",
+   "text": "1. Scope of Cover"
+  },
+  {
+   "id": "2-inclusions",
+   "text": "2. Inclusions"
+  },
+  {
+   "id": "3-exclusions",
+   "text": "3. Exclusions"
+  },
+  {
+   "id": "4-claims-procedure",
+   "text": "4. Claims Procedure"
+  },
+  {
+   "id": "5-transfer-and-validity",
+   "text": "5. Transfer and Validity"
+  }
+ ],
+ "html": "<p><strong>Effective from the date of original installation</strong></p>\n<h2 id=\"1-scope-of-cover\">1. Scope of Cover</h2>\n<p>This extended warranty applies to all eligible equipment supplied and installed by us. It comprises a 5-year standard warranty and an additional 5-year extended warranty, providing a total of 10 years’ coverage from the installation date.</p>\n<p>The warranty covers equipment faults, installation workmanship, and a range of post-installation support services.</p>\n<h2 id=\"2-inclusions\">2. Inclusions</h2>\n<h3>2.1 Equipment Warranty</h3>\n<ul>\n<li><p>Covers manufacturer defects in supplied equipment for the duration of the warranty.</p>\n</li>\n<li><p>Includes all parts and labour for repair or replacement of faulty items.</p>\n</li>\n<li><p>No callout fees apply for faults covered under this warranty.</p>\n</li>\n</ul>\n<h3>2.2 Installation Workmanship</h3>\n<ul>\n<li><p>Covers faults arising from our installation or setup process.</p>\n</li>\n<li><p>Includes remedial works where required.</p>\n</li>\n</ul>\n<h3>2.3 Relocation</h3>\n<ul>\n<li><p>One relocation of the installed system is included, to any location within the UK.</p>\n</li>\n<li><p>Relocation must be booked with a minimum of 7 working days’ notice.</p>\n</li>\n<li><p>Subject to a standard risk and access assessment at the new site.</p>\n</li>\n</ul>\n<h3>2.4 Ongoing Support</h3>\n<ul>\n<li><p>Access to 24/7 technical support for diagnostic assistance and issue resolution.</p>\n</li>\n<li><p>Priority response for service requests made under this warranty.</p>\n</li>\n</ul>\n<h2 id=\"3-exclusions\">3. Exclusions</h2>\n<p>This warranty does not cover:</p>\n<ul>\n<li><p>Damage caused by misuse, negligence, tampering, or unauthorised modifications.</p>\n</li>\n<li><p>Incidents resulting from external causes such as lightning, fire, or flood.</p>\n</li>\n<li><p>Consumable items or optional accessories not supplied as part of the original installation.</p>\n</li>\n<li><p>Work carried out by third parties without our prior approval.</p>\n</li>\n</ul>\n<h2 id=\"4-claims-procedure\">4. Claims Procedure</h2>\n<p>To make a claim under this warranty, the customer must:</p>\n<ol>\n<li><p>Contact our support team via telephone or email, quoting the original installation reference.</p>\n</li>\n<li><p>Provide a clear description of the issue and supporting photos where applicable.</p>\n</li>\n<li><p>Allow reasonable access to the equipment for inspection and resolution.</p>\n</li>\n</ol>\n<p>All claims will be reviewed in line with these terms and any applicable manufacturer guidelines.</p>\n<h2 id=\"5-transfer-and-validity\">5. Transfer and Validity</h2>\n<ul>\n<li><p>The warranty is linked to the installed system and may be transferred to a new property owner if the equipment remains in situ.</p>\n</li>\n<li><p>The included relocation service is non-transferable and can only be used by the original purchaser.</p>\n</li>\n<li><p>Warranty cover commences from the date of completed installation and is subject to continued compliance with these terms.</p>\n</li>\n<li><p>Unauthorised interference or removal of the equipment may invalidate this warranty.</p>\n</li>\n</ul>\n<p>For full assistance or to raise a service request, please contact our team directly.</p>"
+}

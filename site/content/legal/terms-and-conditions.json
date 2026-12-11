@@ -1,6 +1,7 @@
 {
  "slug": "terms-and-conditions",
  "path": "/terms-and-conditions/",
+ "eyebrow": "Legal",
  "title": "Terms and Conditions",
  "seo": {
   "title": "Terms and Conditions | Install Pros®",
@@ -13,7 +14,9 @@
    "value": "31 March 2026"
   }
  ],
+ "offers": [],
  "cta": null,
+ "heading": null,
  "toc": [
   {
    "id": "1-who-we-are",
